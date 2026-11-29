@@ -463,47 +463,106 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="w-full border-t border-[#E4D5B7] dark:border-[#443525] py-6 text-xs text-[#5C4D3C] dark:text-[#D8C39E] bg-[#FFFDF7]/60 dark:bg-[#1A140E]/60">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <div className="space-y-1">
-            <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7] text-xs sm:text-sm">
-              Ancient Jyotish Wisdom, Modern AI Precision.
-            </p>
-            <p className="text-[#B87314] dark:text-[#D4AF37] text-xs sm:text-sm font-medium">
-              {language === 'hi'
-                ? 'संदीप के. त्रिपाठी — ज्योतिष शोधकर्ता एवं ऐप डेवलपर (वैदिक एवं केपी ज्योतिष शोध में 10+ वर्षों का अनुभव)'
-                : 'Sandeep K. Tripathi — Astrology Researcher & App Developer (10+ years of experience in Vedic & KP Jyotish research)'}
-            </p>
-            <p className="text-[11px] text-[#574838] dark:text-[#A89886] pt-0.5">
-              © {new Date().getFullYear()} VedicWisdom (vedicwisdom.world). High-Precision Astrological Intelligence. All rights reserved.
-            </p>
+      <footer className="w-full border-t border-[#E4D5B7] dark:border-[#443525] py-8 text-xs text-[#5C4D3C] dark:text-[#D8C39E] bg-[#FFFDF7]/90 dark:bg-[#1A140E]/90">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start pb-6 border-b border-[#E4D5B7]/60 dark:border-[#443525]/60">
+            {/* Column 1: Brand & Attribution */}
+            <div className="space-y-2 text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start gap-2">
+                <span className="font-serif text-base font-bold text-[#231A12] dark:text-[#FFFDF7]">
+                  VedicWisdom PRO
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] font-semibold">
+                  Rule-Based Jyotish & AI
+                </span>
+              </div>
+              <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7] text-xs sm:text-sm">
+                Ancient Jyotish Wisdom, Modern AI Precision.
+              </p>
+              <p className="text-[#B87314] dark:text-[#D4AF37] text-xs sm:text-sm font-medium leading-relaxed">
+                {language === 'hi'
+                  ? 'संदीप के. त्रिपाठी — ज्योतिष शोधकर्ता एवं ऐप डेवलपर (वैदिक एवं केपी ज्योतिष शोध में 10+ वर्षों का अनुभव)'
+                  : 'Sandeep K. Tripathi — Astrology Researcher & App Developer (10+ years of experience in Vedic & KP Jyotish research)'}
+              </p>
+              <p className="text-[11px] text-[#574838] dark:text-[#A89886]">
+                Authentic Ephemeris Calculations & Rule-Based Vedic/KP Insights.
+              </p>
+            </div>
+
+            {/* Column 2: Dedicated Contact Us Block */}
+            <div className="rounded-xl p-4 bg-[#FAF4E6]/60 dark:bg-[#231A12]/60 border border-[#E4D5B7] dark:border-[#443525] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h3 className="font-serif font-bold text-sm text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
+                  <span className="text-[#B87314] dark:text-[#D4AF37]">✦</span>
+                  {language === 'hi' ? 'संपर्क करें (Contact Us)' : 'Contact Us'}
+                </h3>
+                <span className="text-[11px] font-medium text-[#B87314] dark:text-[#D4AF37]">
+                  {language === 'hi' ? 'संदीप के. त्रिपाठी' : 'Sandeep K. Tripathi'}
+                </span>
+              </div>
+              <p className="text-[11px] text-[#574838] dark:text-[#A89886]">
+                {language === 'hi'
+                  ? 'शोध, तकनीकी परामर्श अथवा सहायता हेतु संपर्क करें:'
+                  : 'For research inquiries, technical assistance, or collaboration:'}
+              </p>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <a
+                  href="tel:+919039757766"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-xs font-semibold text-[#231A12] dark:text-[#FFFDF7] hover:border-[#B87314] dark:hover:border-[#D4AF37] hover:text-[#B87314] dark:hover:text-[#D4AF37] transition shadow-xs"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+                  <span>+91 9039757766</span>
+                </a>
+                <a
+                  href="https://wa.me/919039757766"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-xs font-semibold text-[#231A12] dark:text-[#FFFDF7] hover:border-[#4A6B53] hover:text-[#4A6B53] dark:hover:border-emerald-400 dark:hover:text-emerald-300 transition shadow-xs"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-[#4A6B53] dark:text-emerald-400" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href="mailto:ask.sandeepktripathi@gmail.com"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-xs font-semibold text-[#231A12] dark:text-[#FFFDF7] hover:border-[#B87314] dark:hover:border-[#D4AF37] hover:text-[#B87314] dark:hover:text-[#D4AF37] transition shadow-xs"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+                  <span>ask.sandeepktripathi@gmail.com</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Minimal Legal Links */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-medium text-[#5C4D3C] dark:text-[#D8C39E]">
-            <button
-              type="button"
-              onClick={() => openLegalModal('privacy')}
-              className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
-            >
-              {language === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'}
-            </button>
-            <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
-            <button
-              type="button"
-              onClick={() => openLegalModal('terms')}
-              className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
-            >
-              {language === 'hi' ? 'उपयोग की शर्तें' : 'Terms of Use'}
-            </button>
-            <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
-            <button
-              type="button"
-              onClick={() => openLegalModal('disclaimer')}
-              className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
-            >
-              {language === 'hi' ? 'अस्वीकरण (Disclaimer)' : 'Disclaimer'}
-            </button>
+          {/* Bottom Bar: Copyright & Legal Links */}
+          <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-[11px] text-[#574838] dark:text-[#A89886]">
+            <p>
+              © {new Date().getFullYear()} VedicWisdom (vedicwisdom.world). High-Precision Astrological Intelligence. All rights reserved.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 font-medium text-[#5C4D3C] dark:text-[#D8C39E]">
+              <button
+                type="button"
+                onClick={() => openLegalModal('privacy')}
+                className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
+              >
+                {language === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'}
+              </button>
+              <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
+              <button
+                type="button"
+                onClick={() => openLegalModal('terms')}
+                className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
+              >
+                {language === 'hi' ? 'उपयोग की शर्तें' : 'Terms of Use'}
+              </button>
+              <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
+              <button
+                type="button"
+                onClick={() => openLegalModal('disclaimer')}
+                className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
+              >
+                {language === 'hi' ? 'अस्वीकरण (Disclaimer)' : 'Disclaimer'}
+              </button>
+            </div>
           </div>
         </div>
       </footer>

@@ -34,6 +34,23 @@ interface GeoPlaceItem {
   timezone: number;
 }
 
+const SAMPLE_DEMO_CHART_INPUT: ChartInput = {
+  name: 'Rahul Sharma',
+  gender: 'male',
+  dateOfBirth: '1995-10-18',
+  timeOfBirth: '14:30:00',
+  placeName: 'New Delhi, Delhi, India',
+  latitude: 28.6139,
+  longitude: 77.209,
+  timezone: 5.5,
+  ayanamsa: 'LAHIRI',
+  isHorary: false,
+  horaryNumber: 1,
+  language: 'hi',
+  whatsapp: '',
+  phone: '',
+};
+
 export default function KundliForm() {
   const { input, setInput, computeChart, language, saveCurrentChart, savedCharts, loadSavedChart } =
     useAstrologyStore();
@@ -250,6 +267,17 @@ export default function KundliForm() {
     }
   };
 
+  const handleLoadSampleChart = () => {
+    const sampleInput: ChartInput = {
+      ...SAMPLE_DEMO_CHART_INPUT,
+      language,
+    };
+    setLocalInput(sampleInput);
+    setCityQuery(sampleInput.placeName);
+    setInput(sampleInput);
+    computeChart(sampleInput);
+  };
+
   const handleSave = async () => {
     saveCurrentChart();
     if (user?.isLoggedIn && localInput.dateOfBirth) {
@@ -293,6 +321,17 @@ export default function KundliForm() {
         </div>
 
         <div className="flex items-center gap-2">
+          {/* Quick Demo Helper: Try Sample Chart */}
+          <button
+            type="button"
+            onClick={handleLoadSampleChart}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FAF4E6] dark:bg-[#2A1F16] hover:bg-[#F3E8D2] dark:hover:bg-[#34261B] text-[#B87314] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] transition shadow-xs"
+            title={language === 'hi' ? 'नमूना कुंडली लोड करें' : 'Load sample birth details to test'}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+            <span>{language === 'hi' ? 'उदाहरण कुंडली देखें' : 'Try Sample Chart'}</span>
+          </button>
+
           {/* Save Chart Button */}
           <button
             type="button"
@@ -374,7 +413,7 @@ export default function KundliForm() {
               required
               value={localInput.name}
               onChange={(e) => setLocalInput({ ...localInput, name: e.target.value })}
-              placeholder={language === 'hi' ? 'नाम लिखें (उदा. राहुल शर्मा)' : 'e.g. Rahul Verma'}
+              placeholder={language === 'hi' ? 'पूरा नाम लिखें' : 'Enter full name'}
               className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
             />
           </div>
@@ -385,19 +424,20 @@ export default function KundliForm() {
               <span>
                 {language === 'hi'
                   ? 'व्हाट्सएप नंबर (वैकल्पिक)'
-                  : 'WhatsApp Number (Optional — for report updates)'}
+                  : 'WhatsApp Number (Optional)'}
               </span>
             </label>
             <input
               id="whatsapp"
               aria-label={language === 'hi' ? 'व्हाट्सएप नंबर (वैकल्पिक)' : 'WhatsApp Number (Optional)'}
               type="tel"
+              required={false}
               value={localInput.whatsapp || ''}
               onChange={(e) => {
                 const val = e.target.value;
                 setLocalInput({ ...localInput, whatsapp: val, phone: val });
               }}
-              placeholder={language === 'hi' ? '+91 9876543210 (वैकल्पिक)' : '+91 9876543210 (Optional)'}
+              placeholder={language === 'hi' ? 'वैकल्पिक (जैसे 9876543210)' : 'Optional (e.g. 9876543210)'}
               className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] font-mono transition"
             />
           </div>
@@ -498,8 +538,8 @@ export default function KundliForm() {
               onFocus={() => setShowCityDropdown(true)}
               placeholder={
                 language === 'hi'
-                  ? 'शहर, कस्बा या गाँव खोजें (उदा. मुंबई, दिल्ली, इंदौर, भोपाल, लखनऊ)...'
-                  : 'Search city, town, or village (e.g. Mumbai, Delhi, London)...'
+                  ? 'शहर खोजें या GPS दबाएं...'
+                  : 'Search city or click GPS...'
               }
               className="w-full pl-10 pr-10 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
             />
@@ -565,8 +605,8 @@ export default function KundliForm() {
               aria-label={t('latitude', language)}
               type="number"
               step="0.0001"
-              value={localInput.latitude || ''}
-              placeholder="0.0000"
+              value={localInput.latitude && Number(localInput.latitude) !== 0 ? localInput.latitude : ''}
+              placeholder="Lat"
               onChange={(e) =>
                 setLocalInput({ ...localInput, latitude: parseFloat(e.target.value) || 0 })
               }
@@ -580,8 +620,8 @@ export default function KundliForm() {
               aria-label={t('longitude', language)}
               type="number"
               step="0.0001"
-              value={localInput.longitude || ''}
-              placeholder="0.0000"
+              value={localInput.longitude && Number(localInput.longitude) !== 0 ? localInput.longitude : ''}
+              placeholder="Lon"
               onChange={(e) =>
                 setLocalInput({ ...localInput, longitude: parseFloat(e.target.value) || 0 })
               }
@@ -595,7 +635,8 @@ export default function KundliForm() {
               aria-label={t('timezone', language)}
               type="number"
               step="0.25"
-              value={localInput.timezone || 5.5}
+              value={(Number(localInput.latitude) !== 0 || Number(localInput.longitude) !== 0) && localInput.timezone ? localInput.timezone : ''}
+              placeholder="UTC"
               onChange={(e) =>
                 setLocalInput({ ...localInput, timezone: parseFloat(e.target.value) || 0 })
               }
