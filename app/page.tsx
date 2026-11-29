@@ -37,6 +37,10 @@ import {
   Mail,
   MessageSquare,
   Loader2,
+  Globe,
+  Building2,
+  Scale,
+  FileText,
 } from 'lucide-react';
 
 // Code-split below-the-fold heavy computation & canvas components for 90%+ PageSpeed
@@ -93,6 +97,111 @@ const ReportView = dynamic(() => import('@/components/ReportView'), {
 const SampleAnalysisModal = dynamic(() => import('@/components/SampleAnalysisModal'), {
   ssr: false,
 });
+
+const UPCOMING_SERVICES = [
+  {
+    id: 'corporate-wealth',
+    icon: TrendingUp,
+    badgeText: { en: 'Coming Soon', hi: 'शीघ्र उपलब्ध' },
+    title: {
+      en: 'Corporate, Startup & Wealth Scale Audit',
+      hi: 'कॉर्पोरेट, स्टार्टअप एवं वेल्थ ग्रोथ ऑडिट',
+    },
+    description: {
+      en: 'Executive chart analysis for founders, investors, and business owners—evaluating partnership synergy, capital expansion windows, debt restructuring, and leadership transitions.',
+      hi: 'उद्यमियों, निवेशकों और व्यापार मालिकों के लिए विशेष कुंडली ऑडिट—व्यापारिक साझेदारी, पूंजी विस्तार, निवेश के सही समय और बड़े निर्णयों का गहन विश्लेषण।',
+    },
+    tag: {
+      en: 'Business & Finance',
+      hi: 'व्यापार व वित्त',
+    },
+  },
+  {
+    id: 'global-relocation',
+    icon: Globe,
+    badgeText: { en: 'Coming Soon', hi: 'शीघ्र उपलब्ध' },
+    title: {
+      en: 'Global Relocation, NRI Visa & Foreign Settlement',
+      hi: 'विदेश निवास, PR/वीज़ा एवं ग्लोबल करियर विश्लेषण',
+    },
+    description: {
+      en: 'Precision KP 3rd/9th/12th cuspal sub-lord and Dasha timing analysis for international job offers, permanent residency (PR), overseas business, and relocation stability.',
+      hi: 'विदेश में नौकरी, स्थायी निवास (PR/वीज़ा), विदेशी व्यापार और स्थान परिवर्तन की सटीक समय-सीमा हेतु केपी (KP) एवं दशा-आधारित विश्लेषण।',
+    },
+    tag: {
+      en: 'Immigration & Career',
+      hi: 'विदेश यात्रा व करियर',
+    },
+  },
+  {
+    id: 'energy-vastu',
+    icon: Building2,
+    badgeText: { en: 'Coming Soon', hi: 'शीघ्र उपलब्ध' },
+    title: {
+      en: 'Non-Demolition Commercial & Residential Energy Vastu',
+      hi: 'बिना तोड़-फोड़ कमर्शियल एवं आवासीय एनर्जी वास्तु',
+    },
+    description: {
+      en: 'Precision directional zone mapping, entrance evaluation, and zero-demolition MahaVastu balancing protocols for factories, offices, clinics, and luxury residences.',
+      hi: 'फैक्ट्री, कॉर्पोरेट कार्यालय, क्लिनिक और आवास के लिए दिशा-चक्र परीक्षण, मुख्य द्वार विश्लेषण और बिना किसी तोड़-फोड़ के उन्नत वास्तु संतुलन।',
+    },
+    tag: {
+      en: 'AstroVastu Dynamics',
+      hi: 'एस्ट्रो-वास्तु ऊर्जा संतुलन',
+    },
+  },
+  {
+    id: 'muhurta-timing',
+    icon: Scale,
+    badgeText: { en: 'Coming Soon', hi: 'शीघ्र उपलब्ध' },
+    title: {
+      en: 'High-Precision Muhurta & Legal/Property Timing',
+      hi: 'शुभ मुहूर्त, प्रॉपर्टी एवं कानूनी निर्णय समय-निर्धारण',
+    },
+    description: {
+      en: 'Electional astrology (Muhurta) and Ruling Planets verification for high-value real estate acquisitions, company incorporation, major surgeries, and legal settlements.',
+      hi: 'बड़ी संपत्ति की खरीद, नई कंपनी के पंजीकरण, महत्वपूर्ण चिकित्सा प्रक्रियाओं और कानूनी मामलों के अनुकूल परिणाम हेतु सटीक मुहूर्त व ग्रह-बल गणना।',
+    },
+    tag: {
+      en: 'Timing & Legal Strategy',
+      hi: 'मुहूर्त व कानूनी रणनीति',
+    },
+  },
+  {
+    id: 'marriage-longevity',
+    icon: Heart,
+    badgeText: { en: 'Coming Soon', hi: 'शीघ्र उपलब्ध' },
+    title: {
+      en: 'Vedic Kundli Matching & Marriage Longevity',
+      hi: 'वैदिक कुंडली मिलान एवं वैवाहिक सामंजस्य विश्लेषण',
+    },
+    description: {
+      en: 'Comprehensive Ashtakoota Guna Milan paired with KP 7th Cuspal Sub-Lord verification, Manglik cancellation rules, and long-term Dasha compatibility for marriage decisions.',
+      hi: 'अष्टकूट गुण मिलान के साथ केपी (KP) 7वें भाव के सब-लॉर्ड, मांगलिक परिहार नियमों और दीर्घकालिक दशा तालमेल का गहन वैवाहिक विश्लेषण।',
+    },
+    tag: {
+      en: 'Relationship Compatibility',
+      hi: 'वैवाहिक सामंजस्य व दीर्घायु',
+    },
+  },
+  {
+    id: 'horary-dossier',
+    icon: FileText,
+    badgeText: { en: 'Coming Soon', hi: 'शीघ्र उपलब्ध' },
+    title: {
+      en: 'Horary 1–249 Prashna & Illustrated Executive Dossier',
+      hi: 'प्रश्न कुंडली 1–249 एवं विस्तृत PDF रिपोर्ट',
+    },
+    description: {
+      en: 'Instant KP Prashna (1–249) decision engine for urgent high-stakes queries alongside downloadable multi-page D1/D9/KP Cuspal & 20-year Dasha PDF dossiers.',
+      hi: 'तात्कालिक महत्वपूर्ण प्रश्नों के त्वरित उत्तर हेतु 1–249 केपी प्रश्न इंजन तथा लग्न, नवमांश, कस्पल तालिका व 20-वर्षीय दशा सहित विस्तृत PDF रिपोर्ट।',
+    },
+    tag: {
+      en: 'High-Stakes Decision Engine',
+      hi: 'त्वरित प्रश्न व संपूर्ण डोजियर',
+    },
+  },
+];
 
 export default function Home() {
   const { kpMatrix, language } = useAstrologyStore();
@@ -461,6 +570,69 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* Section 7: Upcoming Specialized Modules (Coming Soon) */}
+        <section className="w-full pt-8 pb-4">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#B87314] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] mb-2.5 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+              <span>
+                {language === 'hi' ? 'उच्च-स्तरीय परामर्श सुइट' : 'High-Value Advisory Suite'}
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+              {language === 'hi' ? 'आगामी विशेष प्रीमियम मॉड्यूल' : 'Upcoming Specialized Modules'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#574838] dark:text-[#D8C39E] mt-1.5">
+              {language === 'hi'
+                ? 'उच्च-स्तरीय एवं सटीक गणनाओं पर आधारित सेवाएं शीघ्र उपलब्ध होंगी'
+                : 'High-precision analytical engines currently under calibration'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {UPCOMING_SERVICES.map((service) => {
+              const IconComponent = service.icon;
+              return (
+                <div
+                  key={service.id}
+                  className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] dark:hover:border-[#B87314] shadow-sandalwood transition-all duration-300"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-[#FAF4E6] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] flex items-center justify-center text-[#B87314] dark:text-[#D4AF37] group-hover:scale-105 transition-transform">
+                        <IconComponent className="w-5 h-5 text-[#B87314] dark:text-[#D4AF37]" />
+                      </div>
+                      <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#B87314] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] tracking-wide">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B87314] dark:bg-[#D4AF37] animate-pulse" />
+                        <span>{language === 'hi' ? service.badgeText.hi : service.badgeText.en}</span>
+                      </div>
+                    </div>
+
+                    <div className="mb-1 text-[11px] font-semibold text-[#B87314] dark:text-[#D4AF37] uppercase tracking-wider">
+                      {language === 'hi' ? service.tag.hi : service.tag.en}
+                    </div>
+
+                    <h3 className="text-base font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] leading-snug mb-2.5">
+                      {language === 'hi' ? service.title.hi : service.title.en}
+                    </h3>
+
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A3B2C] dark:text-[#E4D5B7]">
+                      {language === 'hi' ? service.description.hi : service.description.en}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-[#E4D5B7]/50 dark:border-[#443525]/50 flex items-center justify-between text-[11px] text-[#574838] dark:text-[#A89886] font-medium">
+                    <span>{language === 'hi' ? 'विशेषज्ञ परामर्श' : 'Executive Advisory'}</span>
+                    <span className="text-[#B87314] dark:text-[#D4AF37] font-semibold group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-0.5">
+                      ✦ {language === 'hi' ? 'कैलिब्रेशन जारी' : 'In Calibration'}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </main>
 
       <footer className="w-full border-t border-[#E4D5B7] dark:border-[#443525] py-8 text-xs text-[#5C4D3C] dark:text-[#D8C39E] bg-[#FFFDF7]/90 dark:bg-[#1A140E]/90">
