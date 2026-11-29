@@ -183,7 +183,7 @@ export function downloadConsultationPdfDossier(data: ConsultationReportData): vo
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  doc.setTextColor(92, 77, 60); // #5C4D3C
+  doc.setTextColor(63, 46, 29); // #3F2E1D
   doc.text('Classical Jyotish & KP Astrological Consultation Dossier', margin, 18);
 
   doc.setFontSize(8);

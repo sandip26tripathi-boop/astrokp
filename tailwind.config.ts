@@ -11,43 +11,47 @@ const config: Config = {
     extend: {
       colors: {
         sandalwood: {
-          bg: '#FAF4E6',          // Warm Sandalwood Ivory (Primary Page Background)
-          card: '#FFFDF7',        // Pure Cream Silk (Elevated Card & Chat Container Surface)
-          panel: '#F3E8D2',       // Soft Chandan Sand (Secondary Panel / Sidebar / Input Field Surface)
-          border: '#E4D5B7',      // Warm Sand Border
-          borderMuted: '#D8C39E',  // Soft Umber / Client Chat Border
-          text: '#231A12',        // Deep Espresso Charcoal (Primary Headings & Body Text)
-          textSub: '#5C4D3C',     // Warm Umber Brown (Secondary Subtitles & Labels)
-          textMuted: '#574838',   // Darkened Warm Umber Taupe for WCAG AA (>= 4.5:1 on #FAF4E6)
-          accent: '#B87314',      // Royal Saffron-Gold / Haldi-Chandan (Primary CTA)
-          accentHover: '#9A5E0D', // Royal Saffron Hover
-          accentText: '#FFFDF7',  // Button Text
-          gold: '#D4AF37',        // Antique Metallic Gold (Borders & Active Highlights)
-          sage: '#4A6B53',        // Muted Pastel Sage Green (Prosperity/Positive Status Accent)
-          terracotta: '#C2592B',  // Deep Kumkum Terracotta (Warm Alert/Highlight)
+          bg: '#FAF6EE',          // Soft Warm Ivory (Primary Page Background)
+          card: '#FFFDF9',        // Clean Cream Silk (Elevated Card & Container Surface)
+          panel: '#F3E9D6',       // Soft Sandalwood Ivory (Secondary Panel & Input Field Surface)
+          border: '#D9C6A5',      // Warm Sand Border
+          borderMuted: '#C2AE8B',  // Soft Umber Border
+          text: '#24180C',        // Deep Espresso Charcoal (Primary Headings & Body Text)
+          textSub: '#3F2E1D',     // Rich Walnut (Secondary Subtitles & Descriptions)
+          textMuted: '#5E4B38',   // Clear Slate-Brown for WCAG AAA (>= 7:1)
+          bronze: '#5C3A16',      // Rich Matte Deep Bronze / Antique Teak (Primary Action)
+          bronzeHover: '#472C10', // Deep Bronze Hover
+          bronzeBorder: '#7A5428',// Matte Bronze Border for Secondary Buttons
+          accent: '#5C3A16',      // Primary Action
+          accentHover: '#472C10',
+          accentText: '#FFFDF9',  // Button Text
+          gold: '#B08942',        // Brushed Gold
+          goldBorder: '#7A5428',
+          sage: '#4A6B53',        // Muted Sage
+          terracotta: '#C2592B',  // Muted Terracotta
         },
         cosmic: {
-          obsidian: '#1A140E',    // Deep Sandalwood Warm Espresso for dark mode
-          deep: '#231A12',
-          card: '#2A1F16',
+          obsidian: '#16120E',    // Deep Warm Charcoal for dark mode surface
+          deep: '#211B15',        // Rich Walnut Card Surface
+          card: '#211B15',
           cardBorder: '#443525',
-          royalIndigo: '#2D1F15',
-          neonBlue: '#D4AF37',
-          gold: '#B87314',
-          goldLight: '#D4AF37',
-          goldMuted: '#9A5E0D',
+          royalIndigo: '#211B15',
+          neonBlue: '#CFA649',
+          gold: '#CFA649',        // Brushed Matte Champagne Gold
+          goldLight: '#DFB85C',
+          goldMuted: '#B89242',
           ruby: '#C2592B',
           emerald: '#4A6B53',
-          amethyst: '#A89886',
+          amethyst: '#E6D7C3',
         },
         ivory: {
-          bg: '#FAF4E6',
-          card: '#FFFDF7',
-          cardBorder: '#E4D5B7',
-          text: '#231A12',
-          textMuted: '#5C4D3C',
-          gold: '#B87314',
-          goldBorder: '#D4AF37',
+          bg: '#FAF6EE',
+          card: '#FFFDF9',
+          cardBorder: '#D9C6A5',
+          text: '#24180C',
+          textMuted: '#3F2E1D',
+          gold: '#5C3A16',
+          goldBorder: '#7A5428',
         },
       },
       fontFamily: {

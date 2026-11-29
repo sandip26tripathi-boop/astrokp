@@ -37,31 +37,31 @@ export default function LegalModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#E4D5B7] dark:border-[#443525] flex items-center justify-between bg-[#F3E8D2]/60 dark:bg-[#231A12]/60">
+        <div className="p-4 sm:p-5 border-b border-[#D9C6A5] dark:border-[#443525] flex items-center justify-between bg-[#F3E9D6]/60 dark:bg-[#211B15]/60">
           <div className="flex items-center gap-2">
             <span className="text-lg">📜</span>
-            <h3 className="text-base sm:text-lg font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+            <h3 className="text-base sm:text-lg font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">
               {isHi ? 'कानूनी एवं नीतिगत विवरण' : 'Legal & Policy Information'}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-[#5C4D3C] hover:text-[#231A12] dark:text-[#D8C39E] dark:hover:text-white hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center p-1 rounded-lg text-[#3F2E1D] hover:text-[#24180C] dark:text-[#E6D7C3] dark:hover:text-white hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex border-b border-[#E4D5B7] dark:border-[#443525] bg-[#FAF4E6] dark:bg-[#15100B] p-1.5 gap-1.5 text-xs font-semibold overflow-x-auto">
+        <div className="flex border-b border-[#D9C6A5] dark:border-[#443525] bg-[#FAF6EE] dark:bg-[#16120E] p-1.5 gap-1.5 text-xs font-semibold overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('privacy')}
-            className={`flex-1 min-w-[120px] py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${
+            className={`min-h-[40px] flex-1 min-w-[120px] py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${
               activeTab === 'privacy'
-                ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#231A12]'
+                ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -71,10 +71,10 @@ export default function LegalModal({
           <button
             type="button"
             onClick={() => setActiveTab('terms')}
-            className={`flex-1 min-w-[120px] py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${
+            className={`min-h-[40px] flex-1 min-w-[120px] py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${
               activeTab === 'terms'
-                ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#231A12]'
+                ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
             }`}
           >
             <FileText className="w-3.5 h-3.5 shrink-0" />
@@ -84,10 +84,10 @@ export default function LegalModal({
           <button
             type="button"
             onClick={() => setActiveTab('disclaimer')}
-            className={`flex-1 min-w-[100px] py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5 ${
+            className={`min-h-[40px] flex-1 min-w-[100px] py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5 ${
               activeTab === 'disclaimer'
-                ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#231A12]'
+                ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
@@ -112,7 +112,7 @@ export default function LegalModal({
                 <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7]">
                   {isHi ? '🔒 डेटा सुरक्षा प्रतिज्ञा:' : '🔒 Data Protection Commitment:'}
                 </p>
-                <ul className="list-disc pl-4 space-y-1 text-[#5C4D3C] dark:text-[#D8C39E]">
+                <ul className="list-disc pl-4 space-y-1 text-[#3F2E1D] dark:text-[#E6D7C3]">
                   <li>
                     {isHi
                       ? 'आपका व्यक्तिगत डेटा, जन्म विवरण या फ़ोन नंबर कभी भी किसी तीसरे पक्ष (Third Party) के साथ बेचा, साझा या किराए पर नहीं दिया जाता है।'
@@ -140,7 +140,7 @@ export default function LegalModal({
                   : 'VedicWisdom is a personal, non-commercial astrological guidance platform. By accessing or utilizing this website, you acknowledge and agree to the following conditions:'}
               </p>
               <div className="p-3.5 rounded-xl bg-[#F3E8D2]/60 dark:bg-[#2A1F16]/60 border border-[#E4D5B7] dark:border-[#443525] space-y-1.5 text-xs">
-                <ul className="list-disc pl-4 space-y-1 text-[#5C4D3C] dark:text-[#D8C39E]">
+                <ul className="list-disc pl-4 space-y-1 text-[#3F2E1D] dark:text-[#E6D7C3]">
                   <li>
                     {isHi
                       ? 'सटीक कस्पल व ग्रहीय फलादेश हेतु उपयोगकर्ता स्वयं सही एवं प्रामाणिक जन्म विवरण दर्ज करने के लिए पूर्णतः उत्तरदायी हैं।'
@@ -171,7 +171,7 @@ export default function LegalModal({
                 <p className="font-semibold text-[#B87314] dark:text-[#D4AF37]">
                   {isHi ? '⚠️ महत्वपूर्ण वैधानिक सूचना:' : '⚠️ Important Advisory:'}
                 </p>
-                <p className="text-[#5C4D3C] dark:text-[#D8C39E] leading-relaxed">
+                <p className="text-[#3F2E1D] dark:text-[#E6D7C3] leading-relaxed">
                   {isHi
                     ? 'यह विश्लेषण केवल शैक्षणिक व सामान्य मार्गदर्शन के उद्देश्य से प्रस्तुत किया गया है। यह किसी भी प्रकार की वित्तीय गारंटी, कानूनी सलाह अथवा चिकित्सकीय (स्वास्थ्य) उपचार का विकल्प नहीं है। किसी भी बड़े जीवन या वित्तीय निर्णय से पूर्व संबंधित योग्य एवं प्रमाणित विशेषज्ञों से व्यक्तिगत परामर्श अवश्य लें।'
                     : 'This system is created solely for educational, personal reflection, and exploratory purposes. Astrological timings do not constitute guaranteed financial, medical, psychiatric, or legal advice. For any life-altering professional decisions, always consult licensed, qualified practitioners.'}

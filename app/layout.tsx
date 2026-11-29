@@ -61,8 +61,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAF4E6' },
-    { media: '(prefers-color-scheme: dark)', color: '#1A140E' },
+    { media: '(prefers-color-scheme: light)', color: '#FAF6EE' },
+    { media: '(prefers-color-scheme: dark)', color: '#16120E' },
   ],
 };
 
@@ -120,10 +120,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className="min-h-screen antialiased bg-ivory-bg text-ivory-text dark:bg-cosmic-obsidian dark:text-slate-100 overflow-x-hidden max-w-full w-full selection:bg-amber-500 selection:text-black">
+      <body suppressHydrationWarning className="min-h-screen antialiased bg-[#FAF6EE] text-[#24180C] dark:bg-[#16120E] dark:text-[#FFFDF9] overflow-x-hidden max-w-full w-full selection:bg-[#5C3A16] selection:text-[#FFFDF9] dark:selection:bg-[#CFA649] dark:selection:text-[#16120E]">
         {/* Server-Rendered Semantic Fallback for Search Engines and Non-JS Crawlers */}
         <noscript>
-          <div style={{ padding: '24px', textAlign: 'center', backgroundColor: '#FAF4E6', color: '#231A12', fontFamily: 'serif' }}>
+          <div style={{ padding: '24px', textAlign: 'center', backgroundColor: '#FAF6EE', color: '#24180C', fontFamily: 'serif' }}>
             <h1 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '8px' }}>
               VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision
             </h1>
@@ -133,7 +133,7 @@ export default function RootLayout({
             <p style={{ maxWidth: '700px', margin: '0 auto 12px auto', lineHeight: '1.6' }}>
               शास्त्रीय वैदिक ज्योतिष की गहराई, आधुनिक AI की सटीकता। सटीक खगोलीय गणना, कस्पल सब-लॉर्ड विश्लेषण एवं वास्तविक समय गोचर।
             </p>
-            <a href="https://www.vedicwisdom.world/" style={{ color: '#B87314', fontWeight: 'bold' }}>
+            <a href="https://www.vedicwisdom.world/" style={{ color: '#5C3A16', fontWeight: 'bold' }}>
               https://www.vedicwisdom.world/
             </a>
           </div>

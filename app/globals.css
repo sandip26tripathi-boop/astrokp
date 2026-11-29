@@ -4,21 +4,23 @@
 
 @layer base {
   :root {
-    --background: 250 244 230;     /* #FAF4E6 Warm Sandalwood Ivory */
-    --foreground: 35 26 18;        /* #231A12 Deep Espresso Charcoal */
-    --card: 255 253 247;           /* #FFFDF7 Pure Cream Silk */
-    --card-border: 228 213 183;    /* #E4D5B7 Warm Sand Border */
-    --accent-gold: 184 115 20;     /* #B87314 Royal Saffron-Gold */
-    --accent-metallic: 212 175 55; /* #D4AF37 Antique Metallic Gold */
+    --background: 250 246 238;     /* #FAF6EE Soft Warm Ivory */
+    --foreground: 36 24 12;        /* #24180C Deep Espresso Charcoal */
+    --card: 255 253 249;           /* #FFFDF9 Clean Cream Silk */
+    --card-border: 217 198 165;    /* #D9C6A5 Warm Sand Border */
+    --accent-bronze: 92 58 22;     /* #5C3A16 Rich Matte Deep Bronze */
+    --accent-gold: 176 137 66;     /* #B08942 Brushed Gold */
+    --border-bronze: 122 84 40;    /* #7A5428 Matte Bronze Border */
   }
 
   .dark {
-    --background: 26 20 14;        /* #1A140E Warm Sandalwood Espresso */
-    --foreground: 250 244 230;     /* #FAF4E6 Sandalwood Ivory */
-    --card: 35 26 18;              /* #231A12 Deep Espresso Card */
-    --card-border: 68 53 37;       /* #443525 Warm Sandalwood Border */
-    --accent-gold: 212 175 55;     /* #D4AF37 Metallic Gold */
-    --accent-metallic: 184 115 20;
+    --background: 22 18 14;        /* #16120E Deep Warm Charcoal */
+    --foreground: 255 253 249;     /* #FFFDF9 Warm Cream */
+    --card: 33 27 21;              /* #211B15 Rich Walnut Card */
+    --card-border: 68 53 37;       /* #443525 Warm Border */
+    --accent-bronze: 207 166 73;   /* #CFA649 Brushed Champagne Gold */
+    --accent-gold: 184 146 66;     /* #B89242 Brushed Gold */
+    --border-bronze: 184 146 66;
   }
 
   html,
@@ -29,7 +31,7 @@
   }
 
   body {
-    @apply bg-sandalwood-bg text-sandalwood-text dark:bg-cosmic-obsidian dark:text-sandalwood-bg transition-colors duration-300 font-sans antialiased selection:bg-[#B87314] selection:text-[#FFFDF7];
+    @apply bg-[#FAF6EE] text-[#24180C] dark:bg-[#16120E] dark:text-[#FFFDF9] transition-colors duration-300 font-sans antialiased selection:bg-[#5C3A16] selection:text-[#FFFDF9] dark:selection:bg-[#CFA649] dark:selection:text-[#16120E];
   }
 }
 

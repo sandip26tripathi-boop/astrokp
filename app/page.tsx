@@ -47,8 +47,8 @@ import {
 const ChartViewer = dynamic(() => import('@/components/ChartViewer'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-64 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
-      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+    <div className="w-full h-64 flex flex-col items-center justify-center bg-[#FFFDF9] dark:bg-[#211B15] rounded-2xl border border-[#D9C6A5] dark:border-[#443525] p-6 text-center text-xs text-[#5E4B38] dark:text-[#A89886]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#5C3A16] dark:text-[#CFA649] mb-2" />
       <p>Loading Kundli Charts...</p>
     </div>
   ),
@@ -57,8 +57,8 @@ const ChartViewer = dynamic(() => import('@/components/ChartViewer'), {
 const EventChecklist = dynamic(() => import('@/components/EventChecklist'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
-      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF9] dark:bg-[#211B15] rounded-2xl border border-[#D9C6A5] dark:border-[#443525] p-6 text-center text-xs text-[#5E4B38] dark:text-[#A89886]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#5C3A16] dark:text-[#CFA649] mb-2" />
       <p>Loading Event Checklist...</p>
     </div>
   ),
@@ -67,8 +67,8 @@ const EventChecklist = dynamic(() => import('@/components/EventChecklist'), {
 const BTRWorkspace = dynamic(() => import('@/components/BTRWorkspace'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
-      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF9] dark:bg-[#211B15] rounded-2xl border border-[#D9C6A5] dark:border-[#443525] p-6 text-center text-xs text-[#5E4B38] dark:text-[#A89886]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#5C3A16] dark:text-[#CFA649] mb-2" />
       <p>Loading BTR Workspace...</p>
     </div>
   ),
@@ -77,8 +77,8 @@ const BTRWorkspace = dynamic(() => import('@/components/BTRWorkspace'), {
 const KPDataTable = dynamic(() => import('@/components/KPDataTable'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
-      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF9] dark:bg-[#211B15] rounded-2xl border border-[#D9C6A5] dark:border-[#443525] p-6 text-center text-xs text-[#5E4B38] dark:text-[#A89886]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#5C3A16] dark:text-[#CFA649] mb-2" />
       <p>Loading Cuspal Tables...</p>
     </div>
   ),
@@ -87,8 +87,8 @@ const KPDataTable = dynamic(() => import('@/components/KPDataTable'), {
 const ReportView = dynamic(() => import('@/components/ReportView'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-72 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
-      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+    <div className="w-full h-72 flex flex-col items-center justify-center bg-[#FFFDF9] dark:bg-[#211B15] rounded-2xl p-6 text-center text-xs text-[#5E4B38] dark:text-[#A89886]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#5C3A16] dark:text-[#CFA649] mb-2" />
       <p>Preparing High-Precision PDF Report...</p>
     </div>
   ),
@@ -223,12 +223,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-x-hidden w-full max-w-full bg-[#FAF4E6] dark:bg-[#1A140E] text-[#231A12] dark:text-[#FAF4E6] selection:bg-[#B87314] selection:text-[#FFFDF7]">
+    <div className="min-h-screen flex flex-col relative overflow-x-hidden w-full max-w-full bg-[#FAF6EE] dark:bg-[#16120E] text-[#24180C] dark:text-[#FFFDF9] selection:bg-[#5C3A16] selection:text-[#FFFDF9]">
       {/* Background Sandalwood Warm Radial Glows */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] max-w-[100vw] h-[550px] bg-gradient-to-b from-[#B87314]/10 via-[#D4AF37]/5 to-transparent blur-3xl" />
-        <div className="absolute top-[800px] -left-40 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl" />
-        <div className="absolute top-[1400px] -right-40 w-96 h-96 bg-[#B87314]/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] max-w-[100vw] h-[550px] bg-gradient-to-b from-[#5C3A16]/10 via-[#B08942]/5 to-transparent blur-3xl" />
+        <div className="absolute top-[800px] -left-40 w-96 h-96 bg-[#B08942]/10 rounded-full blur-3xl" />
+        <div className="absolute top-[1400px] -right-40 w-96 h-96 bg-[#5C3A16]/10 rounded-full blur-3xl" />
       </div>
 
       {/* Real-time Ruling Planets HUD Header Banner */}
@@ -261,8 +261,8 @@ export default function Home() {
 
         {/* Hero Section */}
         <div className="text-center space-y-2.5 sm:space-y-4 max-w-3xl mx-auto pt-1 sm:pt-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] shadow-sm animate-fade-in max-w-full flex-wrap justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-[#B87314]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-semibold bg-[#F3E9D6] text-[#5C3A16] dark:bg-[#28211A] dark:text-[#CFA649] border border-[#B08942] dark:border-[#B89242] shadow-sm animate-fade-in max-w-full flex-wrap justify-center">
+            <Sparkles className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
             <span>
               {language === 'hi'
                 ? 'प्रामाणिक वैदिक ज्योतिष एवं AI इंटेलिजेंस'
@@ -271,39 +271,39 @@ export default function Home() {
           </div>
 
           <div className="space-y-1.5 sm:space-y-2">
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-serif tracking-tight text-[#231A12] dark:text-[#FFFDF7] leading-snug sm:leading-tight">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold font-serif tracking-tight text-[#24180C] dark:text-[#FFFDF9] leading-snug sm:leading-tight">
               Ancient Jyotish Wisdom,{' '}
               <span className="gold-gradient-text">Modern AI Precision</span>.
             </h1>
-            <p className="text-base sm:text-xl md:text-2xl font-serif font-bold text-[#5C4D3C] dark:text-[#D4AF37] tracking-wide leading-relaxed">
+            <p className="text-base sm:text-xl md:text-2xl font-serif font-bold text-[#3F2E1D] dark:text-[#CFA649] tracking-wide leading-relaxed">
               शास्त्रीय ज्योतिष की गहराई, आधुनिक AI की सटीकता।
             </p>
           </div>
 
-          <p className="text-sm sm:text-base text-[#5C4D3C] dark:text-[#D8C39E] max-w-2xl mx-auto leading-relaxed px-1">
+          <p className="text-sm sm:text-base text-[#3F2E1D] dark:text-[#E6D7C3] max-w-2xl mx-auto leading-relaxed px-1">
             {language === 'hi'
               ? 'सटीक खगोलीय गणना और शास्त्रीय वैदिक एवं केपी (KP) विश्लेषण आधारित VedicWisdom फलादेश।'
               : 'Authentic Ephemeris Calculations & Rule-Based Vedic/KP Insights powered by VedicWisdom.'}
           </p>
 
           {/* Quick Metrics Bar & Sample Analysis Trigger */}
-          <div className="pt-2 sm:pt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-[#5C4D3C] dark:text-[#D8C39E]">
+          <div className="pt-2 sm:pt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold text-[#3F2E1D] dark:text-[#E6D7C3]">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B87314]" />
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5C3A16] dark:text-[#CFA649]" />
               <span>{language === 'hi' ? 'वैदिक अयनांश' : 'Vedic Ayanamsa'}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B87314]" />
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5C3A16] dark:text-[#CFA649]" />
               <span>{language === 'hi' ? 'लग्न व भाव कस्प्स' : 'D1 & Bhava Cusps'}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B87314]" />
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5C3A16] dark:text-[#CFA649]" />
               <span>{language === 'hi' ? 'वैदिकविज़डम AI मार्गदर्शक' : 'VedicWisdom AI Guide'}</span>
             </div>
             <button
               type="button"
               onClick={() => setShowSampleModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B87314]/10 hover:bg-[#B87314]/20 border border-[#B87314]/30 text-[#B87314] dark:text-[#D4AF37] font-bold text-xs transition active:scale-95 shadow-sm"
+              className="min-h-[38px] flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] font-bold text-xs transition active:scale-95 shadow-sm"
             >
               <span>👁️</span>
               <span>{language === 'hi' ? 'उदाहरण विश्लेषण देखें' : 'View Sample Analysis'}</span>
@@ -322,11 +322,11 @@ export default function Home() {
         <div className="w-full space-y-4 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#24180C] dark:text-[#FFFDF9] flex items-center gap-2">
                 <PanditJiIcon size={28} />
                 {language === 'hi' ? 'वैदिकविज़डम AI मार्गदर्शक' : 'VedicWisdom AI Guide'}
               </h2>
-              <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E]">
+              <p className="text-xs sm:text-sm text-[#3F2E1D] dark:text-[#E6D7C3]">
                 {language === 'hi'
                   ? 'शास्त्रीय ज्योतिष नियमों पर आधारित विश्लेषणात्मक AI सहायक।'
                   : 'AI-powered analytical assistant based on classical Jyotish rules.'}
@@ -335,9 +335,9 @@ export default function Home() {
 
             <button
               onClick={() => setShowReport(true)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F3E8D2] hover:bg-[#E4D5B7] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] transition"
+              className="min-h-[46px] flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] border border-[#B08942] dark:border-[#B89242] shadow-sm transition active:scale-[0.98]"
             >
-              <Download className="w-3.5 h-3.5 text-[#B87314]" />
+              <Download className="w-4 h-4 text-[#FFFDF9] dark:text-[#16120E]" />
               {t('exportPdf', language)}
             </button>
           </div>
@@ -362,21 +362,21 @@ export default function Home() {
                 ? 'गणनाएं देखें'
                 : 'View Calculations'
             }
-            className="w-full text-left flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] cursor-pointer transition shadow-sandalwood group select-none min-h-[44px]"
+            className="w-full text-left flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] dark:bg-[#211B15] border-[1.5px] border-[#7A5428] dark:border-[#B89242] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] cursor-pointer transition shadow-sm group select-none min-h-[46px]"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] flex items-center justify-center shrink-0 border border-[#E4D5B7] dark:border-[#443525] group-hover:scale-105 transition-transform">
-                <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#B87314]" />
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#F3E9D6] text-[#5C3A16] dark:bg-[#28211A] dark:text-[#CFA649] flex items-center justify-center shrink-0 border border-[#B08942] dark:border-[#B89242] group-hover:scale-105 transition-transform">
+                <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#5C3A16] dark:text-[#CFA649]" />
               </div>
               <div>
-                <h2 className="text-base sm:text-xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
+                <h2 className="text-base sm:text-xl font-bold font-serif text-[#24180C] dark:text-[#FFFDF9] flex items-center gap-2">
                   <span>
                     {language === 'hi'
                       ? 'विस्तृत कुंडली चक्र एवं ज्योतिषीय गणनाएं'
                       : 'Kundli Charts & Astrological Calculations'}
                   </span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E] mt-0.5">
+                <p className="text-xs sm:text-sm text-[#3F2E1D] dark:text-[#E6D7C3] mt-0.5">
                   {language === 'hi'
                     ? 'D1 राशि चक्र, केपी प्लासिडस कस्प्स, ग्रह स्थितियां एवं इवेंट वेरिफिकेशन देखने के लिए खोलें'
                     : 'Click to view D1 Rashi, KP Placidus Cusps, Planet Longitudes & Event Verification'}
@@ -385,15 +385,15 @@ export default function Home() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="min-h-[36px] flex items-center text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525]">
+              <span className="min-h-[46px] flex items-center text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] text-[#24180C] dark:text-[#F9F3E6] border-[1.5px] border-[#7A5428] dark:border-[#B89242]">
                 {showCalculations
                   ? (language === 'hi' ? 'गणनाएं छुपाएं ▲' : 'Hide Calculations ▲')
                   : (language === 'hi' ? 'गणनाएं देखें ▼' : 'View Calculations ▼')}
               </span>
               {showCalculations ? (
-                <ChevronUp className="w-5 h-5 text-[#B87314]" />
+                <ChevronUp className="w-5 h-5 text-[#5C3A16] dark:text-[#CFA649]" />
               ) : (
-                <ChevronDown className="w-5 h-5 text-[#B87314]" />
+                <ChevronDown className="w-5 h-5 text-[#5C3A16] dark:text-[#CFA649]" />
               )}
             </div>
           </button>
@@ -401,15 +401,15 @@ export default function Home() {
           {showCalculations && (
             <div className="mt-4 space-y-6 animate-fade-in">
               {/* Tab Navigation inside calculations */}
-              <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#E4D5B7] dark:border-[#443525]">
-                <div className="flex items-center flex-wrap gap-1.5 p-1 rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525]">
+              <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[#D9C6A5] dark:border-[#443525]">
+                <div className="flex items-center flex-wrap gap-2 p-1.5 rounded-2xl bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525]">
                   <button
                     type="button"
                     onClick={() => setActiveCalcTab('chart')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${
+                    className={`min-h-[46px] flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl transition ${
                       activeCalcTab === 'chart'
-                        ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                        : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                        ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+                        : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
                     }`}
                   >
                     <Compass className="w-4 h-4" />
@@ -419,10 +419,10 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => setActiveCalcTab('events')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${
+                    className={`min-h-[46px] flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl transition ${
                       activeCalcTab === 'events'
-                        ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                        : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                        ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+                        : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
                     }`}
                   >
                     <CheckCircle2 className="w-4 h-4" />
@@ -432,10 +432,10 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => setActiveCalcTab('matrix')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${
+                    className={`min-h-[46px] flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl transition ${
                       activeCalcTab === 'matrix'
-                        ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                        : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                        ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+                        : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
                     }`}
                   >
                     <Layers className="w-4 h-4" />
@@ -445,10 +445,10 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => setActiveCalcTab('btr')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${
+                    className={`min-h-[46px] flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl transition ${
                       activeCalcTab === 'btr'
-                        ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                        : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                        ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+                        : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
                     }`}
                   >
                     <Sliders className="w-4 h-4" />
@@ -489,14 +489,14 @@ export default function Home() {
 
         {/* Section 5: Legal Disclaimer Box */}
         <div className="w-full pt-4">
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F3E8D2]/40 dark:bg-[#1A140E]/60 border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FAF4E6] space-y-2 shadow-sm">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#B87314] dark:text-[#D4AF37]">
-              <ShieldAlert className="w-4 h-4 shrink-0 text-[#B87314]" />
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F3E9D6]/60 dark:bg-[#16120E]/80 border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] space-y-2 shadow-sm">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#5C3A16] dark:text-[#CFA649]">
+              <ShieldAlert className="w-4 h-4 shrink-0 text-[#5C3A16] dark:text-[#CFA649]" />
               <span>
                 {language === 'hi' ? 'महत्वपूर्ण कानूनी अस्वीकरण (Legal Disclaimer)' : 'Important Legal Disclaimer'}
               </span>
             </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-[#5C4D3C] dark:text-[#D8C39E]">
+            <p className="text-xs sm:text-sm leading-relaxed text-[#3F2E1D] dark:text-[#E6D7C3]">
               {language === 'hi'
                 ? '⚠️ यह रिपोर्ट, कुंडली गणनाएं एवं सभी भविष्यवाणियां आर्टिफिशियल इंटेलिजेंस (AI Generated) तथा वैदिक व कस्पल ज्योतिष के प्रामाणिक गणितीय नियमों पर आधारित एल्गोरिदम द्वारा स्वतः जनरेट की गई हैं। यह केवल शोध, अध्ययन एवं सामान्य मार्गदर्शन के उद्देश्य से प्रस्तुत की गई हैं। किसी भी महत्वपूर्ण जीवन निर्णय, विवाह, करियर, कानूनी या स्वास्थ्य (चिकित्सा) संबंधी मामलों में शत-प्रतिशत सटीक व अंतिम मार्गदर्शन हेतु अनुभवी एवं प्रमाणित विशेषज्ञ ज्योतिषी (Expert Astrologer) से व्यक्तिगत परामर्श अवश्य लें।'
                 : '⚠️ All astrological charts, predictive insights, and analysis presented on this platform are automatically generated through Artificial Intelligence (AI Generated) and algorithmic Vedic principles. They are intended strictly for educational, research, and general exploratory guidance. For life-altering decisions regarding health, relationships, career, legal, or financial matters, please seek individualized consultation from a qualified, certified expert astrologer.'}
@@ -506,11 +506,11 @@ export default function Home() {
 
         {/* Section 6: Research & Concept Developer Profile (Sandeep K Tripathi) */}
         <div className="w-full pt-4">
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#F3E8D2] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] border-t-4 border-t-[#D4AF37] dark:border-t-[#D4AF37] shadow-sandalwood">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] border-t-4 border-t-[#7A5428] dark:border-t-[#CFA649] shadow-sm">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
               {/* Profile Avatar / Photo */}
               <div className="relative shrink-0">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-[#B87314] via-[#D4AF37] to-[#9A5E0D] p-1 shadow-md shadow-[#B87314]/20 overflow-hidden">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-[#5C3A16] via-[#B08942] to-[#7A5428] dark:from-[#CFA649] dark:via-[#B89242] dark:to-[#472C10] p-1 shadow-md overflow-hidden">
                   <Image
                     src="/images/sandeep-tripathi.webp"
                     alt={language === 'hi' ? 'संदीप के. त्रिपाठी' : 'Sandeep K. Tripathi'}
@@ -522,46 +522,46 @@ export default function Home() {
                     className="w-full h-full object-cover rounded-xl"
                   />
                 </div>
-                <div className="absolute -bottom-2 -right-1 px-2.5 py-0.5 rounded-full bg-[#B87314] text-[#FFFDF7] text-[10px] font-extrabold shadow-md uppercase tracking-wider">
+                <div className="absolute -bottom-2 -right-1 px-2.5 py-0.5 rounded-full bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] text-[10px] font-extrabold shadow-md uppercase tracking-wider">
                   {language === 'hi' ? 'संस्थापक' : 'FOUNDER'}
                 </div>
               </div>
 
               {/* Developer Info */}
               <div className="flex-1 space-y-2">
-                <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+                <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">
                   {language === 'hi'
                     ? 'संरचना एवं परिकल्पना: संदीप के. त्रिपाठी'
                     : 'Architected by Sandeep K. Tripathi'}
                 </h3>
-                <p className="text-xs sm:text-sm font-semibold text-[#B87314] dark:text-[#D4AF37] tracking-wide">
+                <p className="text-xs sm:text-sm font-semibold text-[#5C3A16] dark:text-[#CFA649] tracking-wide">
                   {language === 'hi'
                     ? 'संदीप के. त्रिपाठी — ज्योतिष शोधकर्ता एवं ऐप डेवलपर'
                     : 'Sandeep K. Tripathi — Astrology Researcher & App Developer'}
                 </p>
-                <p className="text-[11px] sm:text-xs text-[#574838] dark:text-[#A89886] font-medium">
+                <p className="text-[11px] sm:text-xs text-[#5E4B38] dark:text-[#A89886] font-medium">
                   {language === 'hi'
                     ? '(वैदिक एवं केपी ज्योतिष शोध में 10+ वर्षों का अनुभव)'
                     : '(10+ years of experience in Vedic & KP Jyotish research)'}
                 </p>
 
-                <p className="text-sm sm:text-base text-[#231A12] dark:text-[#FAF4E6] leading-relaxed max-w-3xl">
+                <p className="text-sm sm:text-base text-[#24180C] dark:text-[#FFFDF9] leading-relaxed max-w-3xl">
                   {language === 'hi'
                     ? 'शास्त्रीय वैदिक, के.पी. (KP) एवं पाराशरी ज्योतिष के साथ-साथ स्थानिक ऊर्जा विज्ञान (एस्ट्रो-वास्तु) में वर्षों के गहन शोध पर आधारित। संदीप के. त्रिपाठी द्वारा परिकल्पित यह प्रणाली प्राचीन खगोलीय गणित और आधुनिक बुद्धिमत्ता का समन्वय करती है—जो जीवन और व्यवसाय के महत्वपूर्ण निर्णयों के लिए तर्कसंगत और सटीक अंतर्दृष्टि प्रदान करती है।'
                     : 'Built upon years of rigorous research in classical Vedic, KP, and Parashari astrology alongside spatial energy dynamics (AstroVastu). Conceived by Sandeep K. Tripathi to bridge ancient astronomical mathematics with modern computational intelligence—delivering structured, logic-driven insights for strategic life and executive decisions.'}
                 </p>
 
                 {/* Expertise Badges */}
-                <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7]">
-                  <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF7] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] shadow-sm flex items-center gap-1">
+                <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9]">
+                  <span className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] shadow-sm flex items-center gap-1.5">
                     <span>🔭</span>
                     <span>{language === 'hi' ? 'वैदिक व के.पी. ज्योतिष अनुसंधान' : 'Vedic & KP Astrological Research'}</span>
                   </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF7] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] shadow-sm flex items-center gap-1">
+                  <span className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] shadow-sm flex items-center gap-1.5">
                     <span>🏛️</span>
                     <span>{language === 'hi' ? 'एस्ट्रो-वास्तु ऊर्जा संतुलन' : 'AstroVastu Energy Dynamics'}</span>
                   </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF7] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] shadow-sm flex items-center gap-1">
+                  <span className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] shadow-sm flex items-center gap-1.5">
                     <span>📈</span>
                     <span>{language === 'hi' ? 'वेल्थ एवं बिज़नेस ग्रोथ' : 'Wealth & Business Growth'}</span>
                   </span>
@@ -574,16 +574,16 @@ export default function Home() {
         {/* Section 7: Upcoming Specialized Modules (Coming Soon) */}
         <section className="w-full pt-8 pb-4">
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#B87314] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] mb-2.5 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F3E9D6] dark:bg-[#28211A] text-[#5C3A16] dark:text-[#CFA649] border border-[#B08942] dark:border-[#B89242] mb-2.5 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
               <span>
                 {language === 'hi' ? 'उच्च-स्तरीय परामर्श सुइट' : 'High-Value Advisory Suite'}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+            <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">
               {language === 'hi' ? 'आगामी विशेष प्रीमियम मॉड्यूल' : 'Upcoming Specialized Modules'}
             </h2>
-            <p className="text-xs sm:text-sm text-[#574838] dark:text-[#D8C39E] mt-1.5">
+            <p className="text-xs sm:text-sm text-[#3F2E1D] dark:text-[#E6D7C3] mt-1.5">
               {language === 'hi'
                 ? 'उच्च-स्तरीय एवं सटीक गणनाओं पर आधारित सेवाएं शीघ्र उपलब्ध होंगी'
                 : 'High-precision analytical engines currently under calibration'}
@@ -596,35 +596,35 @@ export default function Home() {
               return (
                 <div
                   key={service.id}
-                  className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] dark:hover:border-[#B87314] shadow-sandalwood transition-all duration-300"
+                  className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] hover:border-[#7A5428] dark:hover:border-[#B89242] shadow-sm transition-all duration-300"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-[#FAF4E6] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] flex items-center justify-center text-[#B87314] dark:text-[#D4AF37] group-hover:scale-105 transition-transform">
-                        <IconComponent className="w-5 h-5 text-[#B87314] dark:text-[#D4AF37]" />
+                      <div className="w-10 h-10 rounded-xl bg-[#FAF6EE] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] flex items-center justify-center text-[#5C3A16] dark:text-[#CFA649] group-hover:scale-105 transition-transform">
+                        <IconComponent className="w-5 h-5 text-[#5C3A16] dark:text-[#CFA649]" />
                       </div>
-                      <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#B87314] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] tracking-wide">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B87314] dark:bg-[#D4AF37] animate-pulse" />
+                      <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#F3E9D6] dark:bg-[#28211A] text-[#5C3A16] dark:text-[#CFA649] border border-[#B08942] dark:border-[#B89242] tracking-wide">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#5C3A16] dark:bg-[#CFA649] animate-pulse" />
                         <span>{language === 'hi' ? service.badgeText.hi : service.badgeText.en}</span>
                       </div>
                     </div>
 
-                    <div className="mb-1 text-[11px] font-semibold text-[#B87314] dark:text-[#D4AF37] uppercase tracking-wider">
+                    <div className="mb-1 text-[11px] font-semibold text-[#5C3A16] dark:text-[#CFA649] uppercase tracking-wider">
                       {language === 'hi' ? service.tag.hi : service.tag.en}
                     </div>
 
-                    <h3 className="text-base font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] leading-snug mb-2.5">
+                    <h3 className="text-base font-bold font-serif text-[#24180C] dark:text-[#FFFDF9] leading-snug mb-2.5">
                       {language === 'hi' ? service.title.hi : service.title.en}
                     </h3>
 
-                    <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A3B2C] dark:text-[#E4D5B7]">
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F2E1D] dark:text-[#E6D7C3]">
                       {language === 'hi' ? service.description.hi : service.description.en}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#E4D5B7]/50 dark:border-[#443525]/50 flex items-center justify-between text-[11px] text-[#574838] dark:text-[#A89886] font-medium">
+                  <div className="mt-4 pt-3 border-t border-[#D9C6A5]/50 dark:border-[#443525]/50 flex items-center justify-between text-[11px] text-[#5E4B38] dark:text-[#A89886] font-medium">
                     <span>{language === 'hi' ? 'विशेषज्ञ परामर्श' : 'Executive Advisory'}</span>
-                    <span className="text-[#B87314] dark:text-[#D4AF37] font-semibold group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-0.5">
+                    <span className="text-[#5C3A16] dark:text-[#CFA649] font-semibold group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-0.5">
                       ✦ {language === 'hi' ? 'कैलिब्रेशन जारी' : 'In Calibration'}
                     </span>
                   </div>
@@ -635,70 +635,70 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="w-full border-t border-[#E4D5B7] dark:border-[#443525] py-8 text-xs text-[#5C4D3C] dark:text-[#D8C39E] bg-[#FFFDF7]/90 dark:bg-[#1A140E]/90">
+      <footer className="w-full border-t border-[#D9C6A5] dark:border-[#443525] py-8 text-xs text-[#3F2E1D] dark:text-[#E6D7C3] bg-[#FFFDF9]/95 dark:bg-[#16120E]/95">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start pb-6 border-b border-[#E4D5B7]/60 dark:border-[#443525]/60">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start pb-6 border-b border-[#D9C6A5]/60 dark:border-[#443525]/60">
             {/* Column 1: Brand & Attribution */}
             <div className="space-y-2 text-center md:text-left">
               <div className="flex items-center justify-center md:justify-start gap-2">
-                <span className="font-serif text-base font-bold text-[#231A12] dark:text-[#FFFDF7]">
+                <span className="font-serif text-base font-bold text-[#24180C] dark:text-[#FFFDF9]">
                   VedicWisdom PRO
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] font-semibold">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F3E9D6] text-[#5C3A16] dark:bg-[#28211A] dark:text-[#CFA649] border border-[#B08942] dark:border-[#B89242] font-semibold">
                   Rule-Based Jyotish & AI
                 </span>
               </div>
-              <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7] text-xs sm:text-sm">
+              <p className="font-semibold text-[#24180C] dark:text-[#FFFDF9] text-xs sm:text-sm">
                 Ancient Jyotish Wisdom, Modern AI Precision.
               </p>
-              <p className="text-[#B87314] dark:text-[#D4AF37] text-xs sm:text-sm font-medium leading-relaxed">
+              <p className="text-[#5C3A16] dark:text-[#CFA649] text-xs sm:text-sm font-semibold leading-relaxed">
                 {language === 'hi'
                   ? 'संदीप के. त्रिपाठी — ज्योतिष शोधकर्ता एवं ऐप डेवलपर (वैदिक एवं केपी ज्योतिष शोध में 10+ वर्षों का अनुभव)'
                   : 'Sandeep K. Tripathi — Astrology Researcher & App Developer (10+ years of experience in Vedic & KP Jyotish research)'}
               </p>
-              <p className="text-[11px] text-[#574838] dark:text-[#A89886]">
+              <p className="text-[11px] text-[#5E4B38] dark:text-[#A89886]">
                 Authentic Ephemeris Calculations & Rule-Based Vedic/KP Insights.
               </p>
             </div>
 
             {/* Column 2: Dedicated Contact Us Block */}
-            <div className="rounded-xl p-4 bg-[#FAF4E6]/60 dark:bg-[#231A12]/60 border border-[#E4D5B7] dark:border-[#443525] space-y-2.5">
+            <div className="rounded-2xl p-4 sm:p-5 bg-[#FAF6EE] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] space-y-2.5">
               <div className="flex items-center justify-between">
-                <h3 className="font-serif font-bold text-sm text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
-                  <span className="text-[#B87314] dark:text-[#D4AF37]">✦</span>
+                <h3 className="font-serif font-bold text-sm text-[#24180C] dark:text-[#FFFDF9] flex items-center gap-1.5">
+                  <span className="text-[#5C3A16] dark:text-[#CFA649]">✦</span>
                   {language === 'hi' ? 'संपर्क करें (Contact Us)' : 'Contact Us'}
                 </h3>
-                <span className="text-[11px] font-medium text-[#B87314] dark:text-[#D4AF37]">
+                <span className="text-[11px] font-semibold text-[#5C3A16] dark:text-[#CFA649]">
                   {language === 'hi' ? 'संदीप के. त्रिपाठी' : 'Sandeep K. Tripathi'}
                 </span>
               </div>
-              <p className="text-[11px] text-[#574838] dark:text-[#A89886]">
+              <p className="text-[11px] text-[#3F2E1D] dark:text-[#E6D7C3]">
                 {language === 'hi'
                   ? 'शोध, तकनीकी परामर्श अथवा सहायता हेतु संपर्क करें:'
                   : 'For research inquiries, technical assistance, or collaboration:'}
               </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href="tel:+919039757766"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-xs font-semibold text-[#231A12] dark:text-[#FFFDF7] hover:border-[#B87314] dark:hover:border-[#D4AF37] hover:text-[#B87314] dark:hover:text-[#D4AF37] transition shadow-xs"
+                  className="min-h-[46px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-xs font-bold text-[#24180C] dark:text-[#F9F3E6] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] transition shadow-xs"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+                  <Phone className="w-4 h-4 text-[#5C3A16] dark:text-[#CFA649]" />
                   <span>+91 9039757766</span>
                 </a>
                 <a
                   href="https://wa.me/919039757766"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-xs font-semibold text-[#231A12] dark:text-[#FFFDF7] hover:border-[#4A6B53] hover:text-[#4A6B53] dark:hover:border-emerald-400 dark:hover:text-emerald-300 transition shadow-xs"
+                  className="min-h-[46px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#2E6B47] dark:border-[#4E9F70] text-xs font-bold text-[#1E4D31] dark:text-[#7FD4A2] hover:bg-[#E8F3EC] dark:hover:bg-[#1E3828] transition shadow-xs"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#4A6B53] dark:text-emerald-400" />
+                  <MessageSquare className="w-4 h-4 text-[#2E6B47] dark:text-[#7FD4A2]" />
                   <span>WhatsApp</span>
                 </a>
                 <a
                   href="mailto:ask.sandeepktripathi@gmail.com"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-xs font-semibold text-[#231A12] dark:text-[#FFFDF7] hover:border-[#B87314] dark:hover:border-[#D4AF37] hover:text-[#B87314] dark:hover:text-[#D4AF37] transition shadow-xs"
+                  className="min-h-[46px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-xs font-bold text-[#24180C] dark:text-[#F9F3E6] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] transition shadow-xs"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+                  <Mail className="w-4 h-4 text-[#5C3A16] dark:text-[#CFA649]" />
                   <span>ask.sandeepktripathi@gmail.com</span>
                 </a>
               </div>
@@ -706,31 +706,31 @@ export default function Home() {
           </div>
 
           {/* Bottom Bar: Copyright & Legal Links */}
-          <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-[11px] text-[#574838] dark:text-[#A89886]">
+          <div className="pt-4 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-[11px] text-[#5E4B38] dark:text-[#A89886]">
             <p>
               © {new Date().getFullYear()} VedicWisdom (vedicwisdom.world). High-Precision Astrological Intelligence. All rights reserved.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 font-medium text-[#5C4D3C] dark:text-[#D8C39E]">
+            <div className="flex flex-wrap items-center justify-center gap-3 font-semibold text-[#3F2E1D] dark:text-[#E6D7C3]">
               <button
                 type="button"
                 onClick={() => openLegalModal('privacy')}
-                className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
+                className="hover:text-[#5C3A16] dark:hover:text-[#CFA649] hover:underline transition min-h-[36px] flex items-center px-1"
               >
                 {language === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'}
               </button>
-              <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
+              <span className="text-[#D9C6A5] dark:text-[#443525]">•</span>
               <button
                 type="button"
                 onClick={() => openLegalModal('terms')}
-                className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
+                className="hover:text-[#5C3A16] dark:hover:text-[#CFA649] hover:underline transition min-h-[36px] flex items-center px-1"
               >
                 {language === 'hi' ? 'उपयोग की शर्तें' : 'Terms of Use'}
               </button>
-              <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
+              <span className="text-[#D9C6A5] dark:text-[#443525]">•</span>
               <button
                 type="button"
                 onClick={() => openLegalModal('disclaimer')}
-                className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
+                className="hover:text-[#5C3A16] dark:hover:text-[#CFA649] hover:underline transition min-h-[36px] flex items-center px-1"
               >
                 {language === 'hi' ? 'अस्वीकरण (Disclaimer)' : 'Disclaimer'}
               </button>

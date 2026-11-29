@@ -15,22 +15,22 @@ export default function GlobalError({
 
   return (
     <html lang="hi">
-      <body className="bg-[#FAF4E6] text-[#231A12] min-h-screen flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-[#FFFDF7] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-2xl">
-          <div className="w-14 h-14 mx-auto rounded-full bg-[#B87314]/10 border border-[#D4AF37] flex items-center justify-center text-2xl">
+      <body className="bg-[#FAF6EE] text-[#24180C] min-h-screen flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-[#FFFDF9] border-[1.5px] border-[#7A5428] rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-2xl">
+          <div className="w-14 h-14 mx-auto rounded-full bg-[#5C3A16]/10 border border-[#B08942] flex items-center justify-center text-2xl">
             🛡️
           </div>
-          <h2 className="text-xl font-bold font-serif text-[#231A12]">
+          <h2 className="text-xl font-bold font-serif text-[#24180C]">
             VedicWisdom Auto-Recovery
           </h2>
-          <p className="text-xs text-[#5C4D3C] leading-relaxed">
+          <p className="text-xs text-[#3F2E1D] leading-relaxed">
             वैदिक विज़डम के वैश्विक अभिभावक ने सिस्टम को सुरक्षित बनाए रखा है। कृपया एप्लिकेशन पुनः लोड करें।
           </p>
-          <div className="pt-2 flex flex-col gap-2">
+          <div className="pt-2 flex flex-col gap-2.5">
             <button
               type="button"
               onClick={() => reset()}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#B87314] text-[#FFFDF7] font-bold text-xs shadow-md hover:bg-[#9A5E0D] transition"
+              className="w-full min-h-[46px] py-2.5 px-4 rounded-xl bg-[#5C3A16] text-[#FFFDF9] font-bold text-xs sm:text-sm shadow-sm hover:bg-[#472C10] border border-[#B08942] transition"
             >
               रीसेट करें (Reset & Recover)
             </button>
@@ -39,7 +39,7 @@ export default function GlobalError({
               onClick={() => {
                 window.location.href = '/';
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#FFFDF7] border border-[#D4AF37] text-[#231A12] font-semibold text-xs hover:bg-[#F3E8D2] transition"
+              className="w-full min-h-[46px] py-2.5 px-4 rounded-xl bg-[#FFFDF9] border-[1.5px] border-[#7A5428] text-[#24180C] font-semibold text-xs sm:text-sm hover:bg-[#F3E9D6] transition"
             >
               मुख्य पृष्ठ पर जाएं (Reload Home)
             </button>

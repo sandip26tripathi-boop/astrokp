@@ -302,19 +302,19 @@ export default function KundliForm() {
   );
 
   return (
-    <div className="w-full max-w-full overflow-hidden relative bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] rounded-2xl p-4 sm:p-6 shadow-sandalwood">
+    <div className="w-full max-w-full overflow-hidden relative bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] rounded-2xl p-4 sm:p-6 shadow-sandalwood">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between pb-5 border-b border-[#E4D5B7] dark:border-[#443525] gap-3">
+      <div className="flex flex-wrap items-center justify-between pb-5 border-b border-[#D9C6A5] dark:border-[#443525] gap-3">
         <div className="flex items-center space-x-3">
           <TriangleLogo size="md" />
           <div>
-            <h2 className="text-xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
+            <h2 className="text-xl font-bold font-serif text-[#24180C] dark:text-[#FFFDF9] flex items-center gap-2">
               {t('birthDetails', language)}
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] font-semibold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#F3E9D6] text-[#5C3A16] dark:bg-[#28211A] dark:text-[#CFA649] border border-[#B08942] dark:border-[#B89242] font-semibold">
                 Live Geocoding Active
               </span>
             </h2>
-            <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E]">
+            <p className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3]">
               High-Precision Placidus Semi-Arc Cusps & Auto-Timezone
             </p>
           </div>
@@ -325,30 +325,30 @@ export default function KundliForm() {
           <button
             type="button"
             onClick={handleLoadSampleChart}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FAF4E6] dark:bg-[#2A1F16] hover:bg-[#F3E8D2] dark:hover:bg-[#34261B] text-[#B87314] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] transition shadow-xs"
+            className="min-h-[46px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] text-[#24180C] dark:text-[#F9F3E6] border-[1.5px] border-[#7A5428] dark:border-[#B89242] transition shadow-xs"
             title={language === 'hi' ? 'नमूना कुंडली लोड करें' : 'Load sample birth details to test'}
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#B87314] dark:text-[#D4AF37]" />
+            <Sparkles className="w-4 h-4 text-[#5C3A16] dark:text-[#CFA649]" />
             <span>{language === 'hi' ? 'उदाहरण कुंडली देखें' : 'Try Sample Chart'}</span>
           </button>
 
-          {/* Save Chart Button */}
+          {/* Save Chart Button (Primary Action) */}
           <button
             type="button"
             onClick={handleSave}
             disabled={isSavingToVault || !localInput.dateOfBirth}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all disabled:opacity-50 ${
+            className={`min-h-[46px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-xs disabled:opacity-50 ${
               vaultSuccessNotice
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-700 dark:text-emerald-300'
-                : 'bg-[#F3E8D2] hover:bg-[#E4D5B7] text-[#231A12] dark:bg-[#2A1F16] dark:text-[#FFFDF7] border-[#E4D5B7] dark:border-[#443525]'
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500 text-emerald-800 dark:text-emerald-300'
+                : 'bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] border border-[#B08942] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] dark:font-bold'
             }`}
           >
             {isSavingToVault ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#B87314]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#FFFDF9] dark:text-[#16120E]" />
             ) : vaultSuccessNotice ? (
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             ) : (
-              <Bookmark className="w-3.5 h-3.5 text-[#B87314]" />
+              <Bookmark className="w-4 h-4 text-[#FFFDF9] dark:text-[#16120E]" />
             )}
             <span>
               {vaultSuccessNotice
@@ -363,9 +363,9 @@ export default function KundliForm() {
           <button
             type="button"
             onClick={() => setShowVaultModal(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FFFDF7] dark:bg-[#2A1F16] hover:bg-[#F3E8D2] dark:hover:bg-[#34261B] text-[#231A12] dark:text-[#FFFDF7] border border-[#D4AF37] transition shadow-sm"
+            className="min-h-[46px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] text-[#24180C] dark:text-[#F9F3E6] border-[1.5px] border-[#7A5428] dark:border-[#B89242] transition shadow-xs"
           >
-            <span>📂</span>
+            <span className="text-base">📂</span>
             <span>
               {language === 'hi' ? 'सेव कुंडलियाँ' : 'Saved Kundlis'} (
               {savedKundlis.length > 0 ? savedKundlis.length : savedCharts.length})
@@ -402,8 +402,8 @@ export default function KundliForm() {
         {/* Name, WhatsApp & Gender */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div className="md:col-span-2">
-            <label htmlFor="fullName" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-[#B87314]" />
+            <label htmlFor="fullName" className="block text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] mb-1.5 flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
               {t('fullName', language)}
             </label>
             <input
@@ -414,12 +414,12 @@ export default function KundliForm() {
               value={localInput.name}
               onChange={(e) => setLocalInput({ ...localInput, name: e.target.value })}
               placeholder={language === 'hi' ? 'पूरा नाम लिखें' : 'Enter full name'}
-              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+              className="w-full min-h-[46px] px-3.5 sm:px-4 py-2.5 text-[15px] sm:text-base font-medium rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] dark:placeholder:text-[#A89886] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] transition"
             />
           </div>
 
           <div>
-            <label htmlFor="whatsapp" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
+            <label htmlFor="whatsapp" className="block text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] mb-1.5 flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-[#4A6B53]" />
               <span>
                 {language === 'hi'
@@ -438,12 +438,12 @@ export default function KundliForm() {
                 setLocalInput({ ...localInput, whatsapp: val, phone: val });
               }}
               placeholder={language === 'hi' ? 'वैकल्पिक (जैसे 9876543210)' : 'Optional (e.g. 9876543210)'}
-              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] font-mono transition"
+              className="w-full min-h-[46px] px-3.5 sm:px-4 py-2.5 text-[15px] sm:text-base font-medium rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] dark:placeholder:text-[#A89886] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] font-mono transition"
             />
           </div>
 
           <div>
-            <label htmlFor="gender" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5">
+            <label htmlFor="gender" className="block text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] mb-1.5">
               {t('gender', language)}
             </label>
             <select
@@ -453,7 +453,7 @@ export default function KundliForm() {
               onChange={(e) =>
                 setLocalInput({ ...localInput, gender: e.target.value as 'male' | 'female' | 'other' })
               }
-              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+              className="w-full min-h-[46px] px-3.5 sm:px-4 py-2.5 text-[15px] sm:text-base font-medium rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] transition"
             >
               <option value="male">{t('male', language)}</option>
               <option value="female">{t('female', language)}</option>
@@ -465,8 +465,8 @@ export default function KundliForm() {
         {/* Date & Time */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="dateOfBirth" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#B87314]" />
+            <label htmlFor="dateOfBirth" className="block text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] mb-1.5 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
               {t('dateOfBirth', language)}
             </label>
             <input
@@ -476,13 +476,13 @@ export default function KundliForm() {
               required
               value={localInput.dateOfBirth}
               onChange={(e) => setLocalInput({ ...localInput, dateOfBirth: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+              className="w-full min-h-[46px] px-3.5 sm:px-4 py-2.5 text-[15px] sm:text-base font-medium rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] transition"
             />
           </div>
 
           <div>
-            <label htmlFor="timeOfBirth" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#B87314]" />
+            <label htmlFor="timeOfBirth" className="block text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] mb-1.5 flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
               {t('timeOfBirth', language)} (24-Hour)
             </label>
             <input
@@ -493,7 +493,7 @@ export default function KundliForm() {
               step="1"
               value={localInput.timeOfBirth}
               onChange={(e) => setLocalInput({ ...localInput, timeOfBirth: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+              className="w-full min-h-[46px] px-3.5 sm:px-4 py-2.5 text-[15px] sm:text-base font-medium rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] transition"
             />
           </div>
         </div>
@@ -501,8 +501,8 @@ export default function KundliForm() {
         {/* Dynamic Place Autocomplete & GPS Detection */}
         <div className="relative">
           <div className="flex items-center justify-between mb-1.5">
-            <label htmlFor="birthPlace" className="text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#B87314]" />
+            <label htmlFor="birthPlace" className="text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
               {t('birthPlace', language)}
             </label>
 
@@ -511,16 +511,16 @@ export default function KundliForm() {
               onClick={handleDetectCurrentLocation}
               disabled={isDetectingLocation}
               aria-label="Use Current GPS Location"
-              className="text-[11px] font-semibold text-[#B87314] hover:text-[#9A5E0D] dark:text-[#D4AF37] flex items-center gap-1 transition"
+              className="min-h-[46px] flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] text-[#24180C] dark:text-[#F9F3E6] border-[1.5px] border-[#7A5428] dark:border-[#B89242] transition shadow-xs"
             >
               {isDetectingLocation ? (
                 <>
-                  <Loader2 className="w-3 h-3 animate-spin" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span>Locating GPS...</span>
                 </>
               ) : (
                 <>
-                  <Navigation className="w-3 h-3" />
+                  <Navigation className="w-3.5 h-3.5" />
                   <span>Use Current GPS Location</span>
                 </>
               )}
@@ -541,39 +541,39 @@ export default function KundliForm() {
                   ? 'शहर खोजें या GPS दबाएं...'
                   : 'Search city or click GPS...'
               }
-              className="w-full pl-10 pr-10 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+              className="w-full min-h-[46px] pl-10 pr-10 py-2.5 text-[15px] sm:text-base font-medium rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] dark:placeholder:text-[#A89886] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] transition"
             />
-            <Search className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-[#5E4B38] dark:text-[#A89886] absolute left-3.5 top-3.5" />
 
             {isSearchingPlaces && (
-              <Loader2 className="w-4 h-4 text-[#B87314] animate-spin absolute right-3.5 top-3.5" />
+              <Loader2 className="w-4 h-4 text-[#5C3A16] dark:text-[#CFA649] animate-spin absolute right-3.5 top-3.5" />
             )}
           </div>
 
           {/* Autocomplete Dropdown List */}
           {showCityDropdown && cityResults.length > 0 && (
-            <div className="absolute z-30 w-full mt-1.5 max-h-56 overflow-y-auto rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] shadow-2xl py-1 divide-y divide-[#E4D5B7] dark:divide-[#443525]">
+            <div className="absolute z-30 w-full mt-1.5 max-h-56 overflow-y-auto rounded-xl bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] shadow-2xl py-1 divide-y divide-[#D9C6A5] dark:divide-[#443525]">
               {cityResults.map((city, idx) => (
                 <button
                   type="button"
                   key={idx}
                   onClick={() => selectCity(city)}
-                  className="w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] text-[#231A12] dark:text-[#FFFDF7] transition"
+                  className="w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] text-[#24180C] dark:text-[#FFFDF9] transition"
                 >
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#B87314] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649] shrink-0" />
                     <div>
-                      <span className="font-semibold text-[#231A12] dark:text-[#FFFDF7] block">
+                      <span className="font-semibold text-[#24180C] dark:text-[#FFFDF9] block">
                         {city.name}
                       </span>
-                      <span className="text-[10px] text-[#5C4D3C] dark:text-[#D8C39E]">
+                      <span className="text-[11px] text-[#3F2E1D] dark:text-[#E6D7C3]">
                         {city.state ? `${city.state}, ` : ''}{city.country}
                       </span>
                     </div>
                   </div>
-                  <div className="text-right shrink-0 font-mono text-[10px] text-[#5C4D3C] dark:text-[#D8C39E]">
+                  <div className="text-right shrink-0 font-mono text-[11px] text-[#3F2E1D] dark:text-[#E6D7C3]">
                     <div>{city.latitude.toFixed(2)}°N, {city.longitude.toFixed(2)}°E</div>
-                    <div className="text-[#B87314] dark:text-[#D4AF37] font-bold">
+                    <div className="text-[#5C3A16] dark:text-[#CFA649] font-bold">
                       UTC {city.timezone >= 0 ? `+${city.timezone}` : city.timezone}
                     </div>
                   </div>
@@ -582,11 +582,11 @@ export default function KundliForm() {
             </div>
           )}
           {/* Active coordinates status badge */}
-          <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#5C4D3C] dark:text-[#D8C39E] font-mono">
+          <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#3F2E1D] dark:text-[#E6D7C3] font-mono">
             {Number(localInput.latitude) !== 0 || Number(localInput.longitude) !== 0 ? (
               <>
-                <span>📍 Lat: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.latitude).toFixed(2)}°</strong>, Lon: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.longitude).toFixed(2)}°</strong>, TZ: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.timezone) >= 0 ? `+${localInput.timezone}` : localInput.timezone}</strong></span>
-                <span className="text-[10px] text-[#4A6B53] font-semibold flex items-center gap-1">✓ {language === 'hi' ? 'सक्रिय निर्देशांक' : 'Active Coordinates'}</span>
+                <span>📍 Lat: <strong className="text-[#5C3A16] dark:text-[#CFA649]">{Number(localInput.latitude).toFixed(2)}°</strong>, Lon: <strong className="text-[#5C3A16] dark:text-[#CFA649]">{Number(localInput.longitude).toFixed(2)}°</strong>, TZ: <strong className="text-[#5C3A16] dark:text-[#CFA649]">{Number(localInput.timezone) >= 0 ? `+${localInput.timezone}` : localInput.timezone}</strong></span>
+                <span className="text-[11px] text-[#4A6B53] font-semibold flex items-center gap-1">✓ {language === 'hi' ? 'सक्रिय निर्देशांक' : 'Active Coordinates'}</span>
               </>
             ) : (
               <span className="text-[#C2592B] dark:text-amber-400 font-sans text-xs">
@@ -597,9 +597,9 @@ export default function KundliForm() {
         </div>
 
         {/* Lat / Lon / Timezone coordinates preview with manual adjustment */}
-        <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-[#F3E8D2]/40 dark:bg-[#1A140E]/60 border border-[#E4D5B7] dark:border-[#443525] text-[11px] text-[#5C4D3C] dark:text-[#D8C39E]">
+        <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-[#F3E9D6]/60 dark:bg-[#16120E]/80 border border-[#D9C6A5] dark:border-[#443525] text-[13px] text-[#3F2E1D] dark:text-[#E6D7C3]">
           <div>
-            <label htmlFor="latitude" className="text-[#574838] dark:text-[#D8C39E] block">{t('latitude', language)}</label>
+            <label htmlFor="latitude" className="text-[#3F2E1D] dark:text-[#E6D7C3] font-semibold block">{t('latitude', language)}</label>
             <input
               id="latitude"
               aria-label={t('latitude', language)}
@@ -610,11 +610,11 @@ export default function KundliForm() {
               onChange={(e) =>
                 setLocalInput({ ...localInput, latitude: parseFloat(e.target.value) || 0 })
               }
-              className="w-full bg-transparent font-mono text-[#231A12] dark:text-[#D4AF37] font-semibold focus:outline-none"
+              className="w-full min-h-[38px] bg-transparent font-mono text-[#24180C] dark:text-[#CFA649] font-semibold text-sm focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="longitude" className="text-[#574838] dark:text-[#D8C39E] block">{t('longitude', language)}</label>
+            <label htmlFor="longitude" className="text-[#3F2E1D] dark:text-[#E6D7C3] font-semibold block">{t('longitude', language)}</label>
             <input
               id="longitude"
               aria-label={t('longitude', language)}
@@ -625,11 +625,11 @@ export default function KundliForm() {
               onChange={(e) =>
                 setLocalInput({ ...localInput, longitude: parseFloat(e.target.value) || 0 })
               }
-              className="w-full bg-transparent font-mono text-[#231A12] dark:text-[#D4AF37] font-semibold focus:outline-none"
+              className="w-full min-h-[38px] bg-transparent font-mono text-[#24180C] dark:text-[#CFA649] font-semibold text-sm focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="timezone" className="text-[#574838] dark:text-[#D8C39E] block">{t('timezone', language)}</label>
+            <label htmlFor="timezone" className="text-[#3F2E1D] dark:text-[#E6D7C3] font-semibold block">{t('timezone', language)}</label>
             <input
               id="timezone"
               aria-label={t('timezone', language)}
@@ -640,7 +640,7 @@ export default function KundliForm() {
               onChange={(e) =>
                 setLocalInput({ ...localInput, timezone: parseFloat(e.target.value) || 0 })
               }
-              className="w-full bg-transparent font-mono text-[#231A12] dark:text-[#D4AF37] font-semibold focus:outline-none"
+              className="w-full min-h-[38px] bg-transparent font-mono text-[#24180C] dark:text-[#CFA649] font-semibold text-sm focus:outline-none"
             />
           </div>
         </div>
@@ -648,8 +648,8 @@ export default function KundliForm() {
         {/* Ayanamsa & Horary Switch */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div>
-            <label htmlFor="ayanamsa" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-[#B87314]" />
+            <label htmlFor="ayanamsa" className="block text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] mb-1.5 flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
               {t('ayanamsa', language)}
             </label>
             <select
@@ -659,7 +659,7 @@ export default function KundliForm() {
               onChange={(e) =>
                 setLocalInput({ ...localInput, ayanamsa: e.target.value as AyanamsaType })
               }
-              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition font-medium"
+              className="w-full min-h-[46px] px-3.5 sm:px-4 py-2.5 text-[15px] sm:text-base font-medium rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] transition"
             >
               <option value="LAHIRI">{t('lahiriAyanamsa', language)}</option>
               <option value="KP_NEW">{t('kpNewAyanamsa', language)}</option>
@@ -669,8 +669,8 @@ export default function KundliForm() {
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="isHorary" className="text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#B87314]" />
+              <label htmlFor="isHorary" className="text-xs sm:text-sm font-semibold text-[#24180C] dark:text-[#FFFDF9] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
                 {t('horaryToggle', language)}
               </label>
               <input
@@ -679,7 +679,7 @@ export default function KundliForm() {
                 type="checkbox"
                 checked={localInput.isHorary}
                 onChange={(e) => setLocalInput({ ...localInput, isHorary: e.target.checked })}
-                className="w-4 h-4 rounded text-[#B87314] focus:ring-[#D4AF37] cursor-pointer"
+                className="w-4 h-4 rounded text-[#5C3A16] focus:ring-[#7A5428] cursor-pointer"
               />
             </div>
 
@@ -698,42 +698,42 @@ export default function KundliForm() {
                       horaryNumber: Math.min(249, Math.max(1, parseInt(e.target.value, 10) || 1)),
                     })
                   }
-                  className="w-full px-3.5 py-2 text-sm rounded-xl bg-[#F3E8D2] border border-[#B87314]/40 text-[#231A12] dark:text-[#FFFDF7] font-semibold focus:outline-none"
+                  className="w-full min-h-[46px] px-3.5 py-2 text-sm rounded-xl bg-[#F3E9D6] border border-[#7A5428] text-[#24180C] dark:text-[#FFFDF9] font-semibold focus:outline-none"
                 />
                 {currentHorarySeg && (
-                  <p className="text-[10px] text-[#B87314] dark:text-[#D4AF37] leading-tight">
+                  <p className="text-[11px] text-[#5C3A16] dark:text-[#CFA649] leading-tight">
                     Seed #{currentHorarySeg.number}: Sign {currentHorarySeg.sign} ({currentHorarySeg.signLord}) •
                     Star {currentHorarySeg.star} ({currentHorarySeg.starLord}) • Sub-Lord: <strong>{currentHorarySeg.subLord}</strong>
                   </p>
                 )}
               </div>
             ) : (
-              <p className="text-[11px] text-[#5C4D3C] dark:text-[#D8C39E] py-2">
+              <p className="text-[11px] sm:text-xs text-[#3F2E1D] dark:text-[#E6D7C3] py-2">
                 Standard Natal Horoscope calculated from exact Local Mean Time & Placidus Cusps.
               </p>
             )}
           </div>
         </div>
 
-        {/* Submit Button */}
+        {/* Submit Button (Primary Action) */}
         <button
           type="submit"
           disabled={isGenerating}
-          className="w-full mt-3 py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] shadow-lg shadow-[#B87314]/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-80"
+          className="min-h-[48px] sm:min-h-[52px] w-full mt-3 py-3.5 px-6 rounded-xl font-bold text-base sm:text-lg bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] border border-[#B08942] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-80"
         >
           {isGenerating ? (
             <>
-              <Compass className="w-4 h-4 animate-spin" />
+              <Compass className="w-5 h-5 animate-spin" />
               <span>{language === 'hi' ? 'गणना हो रही है...' : 'Calculating Kundli...'}</span>
             </>
           ) : generatedSuccess ? (
             <>
-              <CheckCircle2 className="w-4 h-4 text-emerald-950" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
               <span>{language === 'hi' ? 'कुंडली तैयार हो गई!' : 'Kundli Generated Successfully!'}</span>
             </>
           ) : (
             <>
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-5 h-5 text-[#FFFDF9] dark:text-[#16120E]" />
               <span>{t('generateKundli', language)}</span>
             </>
           )}
@@ -741,7 +741,7 @@ export default function KundliForm() {
 
         {/* Subtle Plain-Language Privacy & Data Storage Disclosure */}
         <div className="mt-3 text-center">
-          <p className="text-[11px] sm:text-xs text-[#574838] dark:text-[#A89886] leading-relaxed max-w-2xl mx-auto flex items-center justify-center gap-1.5">
+          <p className="text-[11px] sm:text-xs text-[#3F2E1D] dark:text-[#E6D7C3] leading-relaxed max-w-2xl mx-auto flex items-center justify-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#4A6B53] shrink-0" />
             <span>
               {language === 'hi'

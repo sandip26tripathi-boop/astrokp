@@ -135,7 +135,7 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
                   {savedKundlis.length}
                 </span>
               </h3>
-              <p className="text-[11px] sm:text-xs text-[#5C4D3C] dark:text-[#D8C39E]">
+              <p className="text-[11px] sm:text-xs text-[#3F2E1D] dark:text-[#E6D7C3]">
                 {language === 'hi'
                   ? 'आपके खाते में सुरक्षित बहु-कुंडली संग्रह'
                   : 'Multi-Chart Account Vault synced with Cloud Firestore'}
@@ -146,7 +146,7 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#5C4D3C] hover:text-[#231A12] dark:text-[#D8C39E] dark:hover:text-white hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center p-1.5 rounded-lg text-[#3F2E1D] hover:text-[#24180C] dark:text-[#E6D7C3] dark:hover:text-white hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -163,15 +163,15 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
         {/* Action bar for logged in users: Save current chart button */}
         {user?.isLoggedIn && input.dateOfBirth && (
           <div className="px-4 pt-3 flex items-center justify-between gap-2">
-            <span className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] font-medium truncate">
+            <span className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3] font-medium truncate">
               {language === 'hi' ? 'सक्रिय कुंडली:' : 'Active Chart:'}{' '}
-              <strong className="text-[#231A12] dark:text-[#FFFDF7]">{input.name || 'Native'}</strong> ({input.dateOfBirth})
+              <strong className="text-[#24180C] dark:text-[#FFFDF9]">{input.name || 'Native'}</strong> ({input.dateOfBirth})
             </span>
             <button
               type="button"
               onClick={handleSaveCurrentActive}
               disabled={isSavingCurrent}
-              className="shrink-0 px-3 py-1.5 rounded-xl bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] font-bold text-xs transition flex items-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-70"
+              className="shrink-0 min-h-[44px] px-4 py-2 rounded-xl bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] border border-[#B08942] dark:border-[#B89242] font-bold text-xs transition flex items-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-70"
             >
               {isSavingCurrent ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -187,15 +187,15 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
           {!user?.isLoggedIn ? (
             <div className="p-6 sm:p-8 rounded-2xl bg-[#F3E8D2]/40 dark:bg-[#2A1F16]/40 border border-[#E4D5B7] dark:border-[#443525] text-center space-y-3">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#B87314]/10 border border-[#D4AF37] flex items-center justify-center text-xl">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#5C3A16]/10 dark:bg-[#CFA649]/10 border border-[#B08942] dark:border-[#B89242] flex items-center justify-center text-xl">
                 🔒
               </div>
-              <h4 className="text-sm sm:text-base font-bold text-[#231A12] dark:text-[#FFFDF7]">
+              <h4 className="text-sm sm:text-base font-bold text-[#24180C] dark:text-[#FFFDF9]">
                 {language === 'hi'
                   ? 'अपनी कुंडलियाँ सुरक्षित रखने हेतु लॉगिन करें'
                   : 'Sign in to access your Kundli Vault'}
               </h4>
-              <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] max-w-md mx-auto leading-relaxed">
+              <p className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3] max-w-md mx-auto leading-relaxed">
                 {language === 'hi'
                   ? 'Google से लॉगिन करके आप अपने परिवार व ग्राहकों की सभी कुंडलियाँ एक ही स्थान पर सुरक्षित रख सकते हैं और कभी भी पुनः लोड कर सकते हैं।'
                   : 'Sign in with Google to safely preserve multiple charts for family and clients in your private account vault.'}
@@ -208,22 +208,22 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
                   } catch (e) {}
                 }}
                 disabled={isLoading}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] border-2 border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] font-bold text-xs shadow-md hover:bg-[#F3E8D2] transition active:scale-95"
+                className="min-h-[46px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] font-bold text-xs shadow-sm hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] transition active:scale-95"
               >
                 <span>Google (Gmail) से लॉगिन करें</span>
               </button>
             </div>
           ) : savedKundlis.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-[#F3E8D2]/40 dark:bg-[#2A1F16]/40 border border-[#E4D5B7] dark:border-[#443525] text-center space-y-2">
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#B87314]/10 border border-[#D4AF37] flex items-center justify-center text-xl">
+            <div className="p-8 rounded-2xl bg-[#F3E9D6]/40 dark:bg-[#211B15]/40 border border-[#D9C6A5] dark:border-[#443525] text-center space-y-2">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#5C3A16]/10 dark:bg-[#CFA649]/10 border border-[#B08942] dark:border-[#B89242] flex items-center justify-center text-xl">
                 📜
               </div>
-              <h4 className="text-sm sm:text-base font-bold text-[#231A12] dark:text-[#FFFDF7]">
+              <h4 className="text-sm sm:text-base font-bold text-[#24180C] dark:text-[#FFFDF9]">
                 {language === 'hi'
                   ? 'अभी तक कोई कुंडली सेव नहीं है'
                   : 'No saved Kundlis in your vault'}
               </h4>
-              <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] max-w-sm mx-auto">
+              <p className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3] max-w-sm mx-auto">
                 {language === 'hi'
                   ? 'जन्म विवरण फॉर्म में विवरण भरकर ऊपर "वर्तमान कुंडली सेव करें" पर क्लिक करें।'
                   : 'Enter birth details and click "Save Current Chart" to store it here.'}
@@ -243,8 +243,8 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
                     onClick={() => handleLoadChart(record)}
                     className={`p-3.5 sm:p-4 rounded-xl border transition-all cursor-pointer relative group flex flex-col justify-between ${
                       isCurrentActive
-                        ? 'bg-[#F3E8D2] dark:bg-[#2A1F16] border-[#B87314] shadow-md'
-                        : 'bg-[#FFFDF7] dark:bg-[#231A12] border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] hover:shadow-md'
+                        ? 'bg-[#F3E9D6] dark:bg-[#28211A] border-[#7A5428] dark:border-[#B89242] shadow-md'
+                        : 'bg-[#FFFDF9] dark:bg-[#211B15] border-[#D9C6A5] dark:border-[#443525] hover:border-[#7A5428] dark:hover:border-[#B89242] hover:shadow-md'
                     }`}
                   >
                     <div>
@@ -264,7 +264,7 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
                       </div>
 
                       {/* DOB & TOB */}
-                      <div className="space-y-1 text-xs text-[#5C4D3C] dark:text-[#D8C39E] mb-2">
+                      <div className="space-y-1 text-xs text-[#3F2E1D] dark:text-[#E6D7C3] mb-2">
                         <div className="flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5 text-[#574838] dark:text-[#A89886]" />
                           <span>{record.dob}</span>

@@ -82,7 +82,7 @@ function parseInlineMarkdown(text: string): React.ReactNode {
     }
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
       return (
-        <em key={index} className="italic text-[#5C4D3C] dark:text-[#D8C39E]">
+        <em key={index} className="italic text-[#3F2E1D] dark:text-[#E6D7C3]">
           {part.slice(1, -1)}
         </em>
       );
@@ -685,20 +685,20 @@ export default function AstrologyChat() {
 
   return (
     <div
-      className={`w-full max-w-full overflow-hidden bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] rounded-2xl shadow-sandalwood flex flex-col transition-all duration-300 ${
+      className={`w-full max-w-full overflow-hidden bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] rounded-2xl shadow-sandalwood flex flex-col transition-all duration-300 ${
         isExpanded ? 'min-h-[750px]' : 'min-h-[580px]'
       }`}
     >
       {/* Header */}
-      <div className="p-4 border-b border-[#E4D5B7] dark:border-[#443525] flex items-center justify-between">
+      <div className="p-4 border-b border-[#D9C6A5] dark:border-[#443525] flex items-center justify-between">
         <div className="flex items-center gap-3">
           <PanditJiIcon size={40} />
           <div>
-            <h3 className="text-base sm:text-lg font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
+            <h3 className="text-base sm:text-lg font-bold font-serif text-[#24180C] dark:text-[#FFFDF9] flex items-center gap-2">
               {language === 'hi' ? 'वैदिकविज़डम AI मार्गदर्शक' : 'VedicWisdom AI Guide'}
               <span className="w-2 h-2 rounded-full bg-[#4A6B53] animate-pulse" />
             </h3>
-            <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E]">
+            <p className="text-xs sm:text-sm text-[#3F2E1D] dark:text-[#E6D7C3]">
               {language === 'hi'
                 ? 'शास्त्रीय ज्योतिष नियमों पर आधारित विश्लेषणात्मक AI सहायक।'
                 : 'AI-powered analytical assistant based on classical Jyotish rules.'}
@@ -706,13 +706,13 @@ export default function AstrologyChat() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           {/* Send Report on WhatsApp Trigger */}
           <button
             type="button"
             onClick={() => setShowWhatsAppReportModal(true)}
             aria-label={language === 'hi' ? 'व्हाट्सएप पर रिपोर्ट प्राप्त करें' : 'Send Report on WhatsApp'}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#4A6B53]/10 hover:bg-[#4A6B53]/20 border border-[#4A6B53]/30 text-[#4A6B53] dark:text-emerald-400 font-bold text-xs transition shadow-sm"
+            className="min-h-[46px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] font-semibold text-xs sm:text-sm transition shadow-xs"
             title={language === 'hi' ? 'व्हाट्सएप पर रिपोर्ट प्राप्त करें' : 'Send Report on WhatsApp'}
           >
             <span>📲</span>
@@ -726,7 +726,7 @@ export default function AstrologyChat() {
             onClick={clearChat}
             aria-label={language === 'hi' ? 'चैट इतिहास साफ़ करें' : 'Clear Chat History'}
             title="Clear Chat History"
-            className="p-1.5 rounded-lg text-[#574838] dark:text-[#A89886] hover:text-[#C2592B] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+            className="min-h-[46px] min-w-[46px] p-2 rounded-xl text-[#5E4B38] dark:text-[#A89886] hover:text-[#C2592B] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] transition flex items-center justify-center border border-transparent hover:border-[#D9C6A5] dark:hover:border-[#443525]"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -776,15 +776,15 @@ export default function AstrologyChat() {
           </span>
         </div>
         {input.dateOfBirth && (
-          <div className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] font-medium">
+          <div className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3] font-medium">
             {input.dateOfBirth} | {input.timeOfBirth || '12:00'} | {input.placeName || (language === 'hi' ? 'भारत' : 'India')}
           </div>
         )}
       </div>
 
       {/* Preset Inquiry Chips */}
-      <div className="p-3 border-b border-[#E4D5B7] dark:border-[#443525] bg-[#FAF4E6]/50 dark:bg-[#1A140E]/30 overflow-x-auto">
-        <div className="flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap">
+      <div className="p-3.5 border-b border-[#D9C6A5] dark:border-[#443525] bg-[#FAF6EE]/80 dark:bg-[#16120E]/50 overflow-x-auto">
+        <div className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm whitespace-nowrap">
           {PRESET_CHIPS.map((chip) => {
             const Icon = chip.icon;
             const label = language === 'hi' ? chip.labelHi : chip.labelEn;
@@ -796,9 +796,9 @@ export default function AstrologyChat() {
                 type="button"
                 disabled={isLoading}
                 onClick={() => handleSend(prompt)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDF7] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] hover:text-[#B87314] font-medium transition disabled:opacity-50 text-xs sm:text-sm shadow-sm hover:bg-[#F3E8D2]"
+                className="min-h-[46px] flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] text-[#24180C] dark:text-[#F9F3E6] font-semibold text-xs sm:text-sm shadow-xs transition disabled:opacity-50"
               >
-                <Icon className="w-3.5 h-3.5 text-[#B87314]" />
+                <Icon className="w-4 h-4 text-[#5C3A16] dark:text-[#CFA649]" />
                 <span>{label}</span>
               </button>
             );
@@ -816,7 +816,7 @@ export default function AstrologyChat() {
               className={`flex items-start gap-3 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
             >
               {isUser ? (
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold bg-[#B87314] text-[#FFFDF7]">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E]">
                   <User className="w-4 h-4" />
                 </div>
               ) : (
@@ -824,10 +824,10 @@ export default function AstrologyChat() {
               )}
 
               <div
-                className={`max-w-[88%] sm:max-w-[85%] rounded-2xl p-3.5 sm:p-4 text-sm sm:text-base leading-relaxed ${
+                className={`max-w-[88%] sm:max-w-[85%] rounded-2xl p-4 text-[15px] sm:text-base leading-relaxed ${
                   isUser
-                    ? 'bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#231A12] dark:text-[#FFFDF7] border border-[#D8C39E] dark:border-[#443525]'
-                    : 'bg-[#FFFDF7] dark:bg-[#1A140E] text-[#231A12] dark:text-[#FAF4E6] border border-[#E4D5B7] dark:border-[#443525] shadow-sm'
+                    ? 'bg-[#F3E9D6] dark:bg-[#28211A] text-[#24180C] dark:text-[#FFFDF9] border border-[#D9C6A5] dark:border-[#443525]'
+                    : 'bg-[#FFFDF9] dark:bg-[#16120E] text-[#24180C] dark:text-[#FFFDF9] border border-[#D9C6A5] dark:border-[#443525] shadow-xs'
                 }`}
               >
                 {isUser ? (
@@ -845,9 +845,7 @@ export default function AstrologyChat() {
                 )}
                 <div
                   suppressHydrationWarning
-                  className={`text-[10.5px] sm:text-xs mt-1.5 ${
-                    isUser ? 'text-[#574838] dark:text-[#A89886]' : 'text-[#574838] dark:text-[#A89886]'
-                  }`}
+                  className="text-xs mt-1.5 text-[#5E4B38] dark:text-[#A89886]"
                 >
                   {isMounted && msg.timestamp
                     ? new Date(msg.timestamp).toLocaleTimeString([], {
@@ -864,9 +862,9 @@ export default function AstrologyChat() {
         {streamingText && (
           <div className="flex items-start gap-3 animate-fade-in">
             <PanditJiIcon size={28} />
-            <div className="max-w-[88%] sm:max-w-[85%] rounded-2xl p-3.5 sm:p-4 text-sm sm:text-base leading-relaxed bg-[#FFFDF7] dark:bg-[#1A140E] text-[#231A12] dark:text-[#FAF4E6] border border-[#E4D5B7] dark:border-[#443525] shadow-sm">
+            <div className="max-w-[88%] sm:max-w-[85%] rounded-2xl p-4 text-[15px] sm:text-base leading-relaxed bg-[#FFFDF9] dark:bg-[#16120E] text-[#24180C] dark:text-[#FFFDF9] border border-[#D9C6A5] dark:border-[#443525] shadow-xs">
               <div className="whitespace-pre-wrap">{streamingText}</div>
-              <span className="inline-block w-1.5 h-3 ml-1 bg-[#B87314] animate-pulse rounded-full align-middle" />
+              <span className="inline-block w-1.5 h-3.5 ml-1 bg-[#5C3A16] dark:bg-[#CFA649] animate-pulse rounded-full align-middle" />
             </div>
           </div>
         )}
@@ -874,8 +872,8 @@ export default function AstrologyChat() {
         {isLoading && !streamingText && (
           <div className="flex items-start gap-3 animate-fade-in">
             <PanditJiIcon size={28} />
-            <div className="bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl p-3 sm:p-3.5 text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E] flex items-center gap-2 border border-[#E4D5B7] dark:border-[#443525]">
-              <Sparkles className="w-4 h-4 text-[#B87314] animate-spin" />
+            <div className="bg-[#FFFDF9] dark:bg-[#16120E] rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm text-[#3F2E1D] dark:text-[#E6D7C3] flex items-center gap-2 border border-[#D9C6A5] dark:border-[#443525]">
+              <Sparkles className="w-4 h-4 text-[#5C3A16] dark:text-[#CFA649] animate-spin" />
               <span>{language === 'hi' ? 'वैदिकविज़डम AI गणना कर रहा है...' : 'VedicWisdom AI Guide is evaluating kundli coordinates...'}</span>
             </div>
           </div>
@@ -883,16 +881,16 @@ export default function AstrologyChat() {
 
         {/* Post-Consultation WhatsApp Report Prompt */}
         {chatMessages.filter((m) => m.role === 'user').length >= 1 && !isLoading && !streamingText && (
-          <div className="mt-2 p-3 sm:p-3.5 rounded-2xl bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#D4AF37] shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs animate-fade-in">
+          <div className="mt-2 p-3.5 sm:p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#16120E] border-[1.5px] border-[#7A5428] dark:border-[#B89242] shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs animate-fade-in">
             <div className="flex items-center gap-2">
               <span className="text-base sm:text-lg">📲</span>
               <div>
-                <p className="font-bold text-[#231A12] dark:text-[#FFFDF7]">
+                <p className="font-bold text-[#24180C] dark:text-[#FFFDF9]">
                   {language === 'hi'
                     ? 'परामर्श सारांश व्हाट्सएप पर प्राप्त करें'
                     : 'Get Full Consultation on WhatsApp'}
                 </p>
-                <p className="text-[10.5px] sm:text-xs text-[#5C4D3C] dark:text-[#D8C39E]">
+                <p className="text-[11px] sm:text-xs text-[#3F2E1D] dark:text-[#E6D7C3]">
                   {language === 'hi'
                     ? 'अपनी संपूर्ण जन्मकुंडली व चैट उत्तरों की ब्रांडेड रिपोर्ट प्राप्त करें।'
                     : 'Receive your customized birth chart & answers directly.'}
@@ -903,23 +901,23 @@ export default function AstrologyChat() {
             <button
               type="button"
               onClick={() => setShowWhatsAppReportModal(true)}
-              className="px-3 py-1.5 rounded-xl bg-[#4A6B53] hover:bg-[#3B5742] text-white font-bold text-xs transition shadow-sm flex items-center gap-1.5"
+              className="min-h-[46px] px-4 py-2 rounded-xl bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] border border-[#B08942] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] font-semibold text-xs transition shadow-xs flex items-center gap-1.5"
             >
-              <span>{language === 'hi' ? 'व्हाट्सएप रिपोर्ट' : 'WhatsApp Report'}</span>
-              <span>→</span>
+              <span>📲</span>
+              <span>{language === 'hi' ? 'व्हाट्सएप पर भेजें' : 'Send to WhatsApp'}</span>
             </button>
           </div>
         )}
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Sticky Mobile Input Bar with Debouncing & 44px Touch Targets */}
+      {/* Sticky Mobile Input Bar with 46px Touch Targets */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           handleSend();
         }}
-        className="sticky bottom-0 z-20 p-2 sm:p-3 border-t border-[#E4D5B7] dark:border-[#443525] flex items-center gap-1.5 sm:gap-2 bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 backdrop-blur-md w-full min-w-0"
+        className="sticky bottom-0 z-20 p-2.5 sm:p-3.5 border-t border-[#D9C6A5] dark:border-[#443525] flex items-center gap-2 sm:gap-3 bg-[#FFFDF9]/95 dark:bg-[#16120E]/95 backdrop-blur-md w-full min-w-0"
       >
         <button
           type="button"
@@ -935,10 +933,10 @@ export default function AstrologyChat() {
               : 'Start voice input'
           }
           title={isListening ? 'Stop listening' : 'Start voice input'}
-          className={`shrink-0 min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center rounded-xl border transition disabled:opacity-50 ${
+          className={`shrink-0 min-h-[46px] min-w-[46px] w-12 h-12 flex items-center justify-center rounded-xl border-[1.5px] transition disabled:opacity-50 ${
             isListening
               ? 'bg-[#C2592B] text-white border-[#C2592B] animate-pulse'
-              : 'bg-[#FFFDF7] dark:bg-[#231A12] text-[#5C4D3C] dark:text-[#D8C39E] border-[#E4D5B7] dark:border-[#443525] hover:text-[#B87314]'
+              : 'bg-[#FFFDF9] dark:bg-[#28211A] text-[#24180C] dark:text-[#F9F3E6] border-[#7A5428] dark:border-[#B89242] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21]'
           }`}
         >
           {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -962,7 +960,7 @@ export default function AstrologyChat() {
                 ? 'अपनी शंका पूछें (उदा. मेरी शादी कब होगी?)...'
                 : 'Ask specific question (e.g., When will I get married?)...'
             }
-            className="w-full min-w-0 min-h-[44px] px-3 sm:px-4 py-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] text-base sm:text-xs text-[#231A12] dark:text-[#FFFDF7] placeholder:text-[#574838] dark:placeholder:text-[#A89886] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+            className="w-full min-w-0 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[15px] sm:text-base text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] dark:placeholder:text-[#A89886] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5428] dark:focus-visible:ring-[#CFA649] transition"
           />
         </div>
 
@@ -970,7 +968,7 @@ export default function AstrologyChat() {
           type="submit"
           aria-label={language === 'hi' ? 'संदेश भेजें' : 'Send message'}
           disabled={!inputMessage.trim() || isLoading}
-          className="shrink-0 min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center rounded-xl bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] font-bold transition disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-[#B87314]/25"
+          className="shrink-0 min-h-[46px] min-w-[46px] w-12 h-12 flex items-center justify-center rounded-xl bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] border border-[#B08942] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] font-bold transition disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
         >
           <Send className="w-4 h-4" />
         </button>
@@ -988,12 +986,12 @@ export default function AstrologyChat() {
                 setShowLoginGateModal(false);
                 setTimeout(() => chatInputRef.current?.focus(), 50);
               }}
-              className="absolute right-3.5 top-3.5 p-1 rounded-lg text-[#5C4D3C] hover:text-[#231A12] dark:text-[#D8C39E] dark:hover:text-white hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center absolute right-3.5 top-3.5 p-1 rounded-lg text-[#3F2E1D] hover:text-[#24180C] dark:text-[#E6D7C3] dark:hover:text-white hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] transition"
             >
               ✕
             </button>
 
-            <div className="w-14 h-14 mx-auto rounded-full bg-[#B87314]/10 border border-[#D4AF37] flex items-center justify-center">
+            <div className="w-14 h-14 mx-auto rounded-full bg-[#5C3A16]/10 dark:bg-[#CFA649]/10 border border-[#B08942] dark:border-[#B89242] flex items-center justify-center">
               <svg className="w-7 h-7" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
@@ -1015,12 +1013,12 @@ export default function AstrologyChat() {
             </div>
 
             <div>
-              <h3 className="text-base sm:text-lg font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+              <h3 className="text-base sm:text-lg font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">
                 {language === 'hi'
                   ? 'सटीक ज्योतिषीय विश्लेषण अनलॉक करें'
                   : 'Unlock Your Astrological Guidance'}
               </h3>
-              <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E] mt-1.5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#3F2E1D] dark:text-[#E6D7C3] mt-1.5 leading-relaxed">
                 {language === 'hi'
                   ? 'अपना सटीक ज्योतिषीय विश्लेषण देखने और अपनी कुंडली सुरक्षित रखने के लिए कृपया Google (Gmail) से लॉगिन करें।'
                   : 'Sign in with Google to unlock your personalized astrological analysis and save your chart.'}

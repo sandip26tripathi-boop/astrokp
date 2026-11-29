@@ -185,7 +185,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#5C4D3C] hover:text-[#231A12] dark:text-[#D8C39E] dark:hover:text-[#FFFDF7] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center p-1.5 rounded-lg text-[#3F2E1D] hover:text-[#24180C] dark:text-[#E6D7C3] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -196,15 +196,15 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
           {user?.isLoggedIn ? (
             <div className="space-y-4">
               <div className="text-center pb-2">
-                <div className="w-16 h-16 mx-auto mb-2 rounded-full p-1 bg-gradient-to-tr from-[#B87314] to-[#D4AF37] shadow-md">
+                <div className="w-16 h-16 mx-auto mb-2 rounded-full p-1 bg-gradient-to-tr from-[#5C3A16] to-[#B08942] dark:from-[#CFA649] dark:to-[#DFB85C] shadow-md">
                   <img
                     src={user.avatar}
                     alt={user.name}
                     className="w-full h-full rounded-full object-cover bg-white"
                   />
                 </div>
-                <h4 className="font-bold text-base text-[#231A12] dark:text-[#FFFDF7]">{user.name}</h4>
-                <p className="text-xs text-[#B87314] dark:text-[#D4AF37] font-mono font-medium">
+                <h4 className="font-bold text-base text-[#24180C] dark:text-[#FFFDF9]">{user.name}</h4>
+                <p className="text-xs text-[#5C3A16] dark:text-[#CFA649] font-mono font-medium">
                   {user.email}
                 </p>
                 <div className="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold border border-emerald-500/30">
@@ -217,14 +217,14 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#F3E8D2]/50 dark:bg-[#2A1F16]/50 border border-[#E4D5B7] dark:border-[#443525] text-xs space-y-2">
-                <div className="flex justify-between text-[#5C4D3C] dark:text-[#D8C39E]">
+              <div className="p-3.5 rounded-xl bg-[#F3E9D6]/50 dark:bg-[#211B15]/50 border border-[#D9C6A5] dark:border-[#443525] text-xs space-y-2">
+                <div className="flex justify-between text-[#3F2E1D] dark:text-[#E6D7C3]">
                   <span>{language === 'hi' ? 'खाता प्रकार:' : 'Account Provider:'}</span>
-                  <span className="font-semibold text-[#231A12] dark:text-[#FFFDF7] uppercase">
+                  <span className="font-semibold text-[#24180C] dark:text-[#FFFDF9] uppercase">
                     Google (Gmail)
                   </span>
                 </div>
-                <div className="flex justify-between text-[#5C4D3C] dark:text-[#D8C39E]">
+                <div className="flex justify-between text-[#3F2E1D] dark:text-[#E6D7C3]">
                   <span>{language === 'hi' ? 'कुंडली सिंक व डेटा:' : 'Data Security:'}</span>
                   <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                     await signOut();
                     onClose();
                   }}
-                  className="w-full py-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 transition flex items-center justify-center gap-1.5"
+                  className="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 transition flex items-center justify-center gap-1.5"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>{language === 'hi' ? 'लॉगआउट करें' : 'Sign Out'}</span>
@@ -248,7 +248,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full py-2.5 rounded-xl text-xs font-bold text-[#231A12] dark:text-[#FFFDF7] bg-[#F3E8D2] dark:bg-[#2A1F16] hover:bg-[#E4D5B7] dark:hover:bg-[#443525] border border-[#E4D5B7] dark:border-[#443525] transition"
+                  className="w-full min-h-[44px] py-2.5 rounded-xl text-xs font-bold text-[#24180C] dark:text-[#FFFDF9] bg-[#F3E9D6] dark:bg-[#28211A] hover:bg-[#E8DCC6] dark:hover:bg-[#342A21] border border-[#D9C6A5] dark:border-[#443525] transition"
                 >
                   {language === 'hi' ? 'बंद करें' : 'Close'}
                 </button>
@@ -258,12 +258,12 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
             /* Sign-In Options */
             <div className="space-y-4">
               <div>
-                <h3 className="text-base sm:text-lg font-serif font-bold text-[#231A12] dark:text-[#FFFDF7]">
+                <h3 className="text-base sm:text-lg font-serif font-bold text-[#24180C] dark:text-[#FFFDF9]">
                   {language === 'hi'
                     ? 'अपने Google (Gmail) खाते से लॉगिन करें'
                     : 'Sign in with Google Account'}
                 </h3>
-                <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] mt-1 leading-relaxed">
+                <p className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3] mt-1 leading-relaxed">
                   {language === 'hi'
                     ? 'VedicWisdom पर अपनी जन्म कुंडली सुरक्षित रखने व सटीक AI फलादेश प्राप्त करने हेतु लॉगिन करें।'
                     : 'Sign in to safely save your horoscope and receive personalized AI astrological guidance.'}
@@ -282,11 +282,11 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={isGoogleSubmitting || isLoading}
-                className="w-full py-3 px-4 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border-2 border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-70"
+                className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-70"
               >
                 {isGoogleSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#B87314]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#5C3A16] dark:text-[#CFA649]" />
                     <span>
                       {language === 'hi'
                         ? 'Google से कनेक्ट हो रहा है...'
@@ -318,28 +318,28 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                         ? 'Google खाते से एक-क्लिक लॉगिन'
                         : 'One-Click Sign in with Google'}
                     </span>
-                    <ArrowRight className="w-4 h-4 text-[#B87314]" />
+                    <ArrowRight className="w-4 h-4 text-[#5C3A16] dark:text-[#CFA649]" />
                   </>
                 )}
               </button>
 
               {/* Subtle Divider */}
               <div className="relative flex py-1 items-center">
-                <div className="flex-grow border-t border-[#E4D5B7] dark:border-[#443525]" />
-                <span className="flex-shrink mx-3 text-[10.5px] uppercase tracking-wider text-[#574838] dark:text-[#A89886] font-semibold">
+                <div className="flex-grow border-t border-[#D9C6A5] dark:border-[#443525]" />
+                <span className="flex-shrink mx-3 text-[10.5px] uppercase tracking-wider text-[#5E4B38] dark:text-[#A89886] font-semibold">
                   {language === 'hi' ? 'अथवा ईमेल से' : 'or with email'}
                 </span>
-                <div className="flex-grow border-t border-[#E4D5B7] dark:border-[#443525]" />
+                <div className="flex-grow border-t border-[#D9C6A5] dark:border-[#443525]" />
               </div>
 
               {/* Form Input Alternative */}
               <form onSubmit={handleSubmitLogin} className="space-y-3">
                 <div>
-                  <label htmlFor="clientName" className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
+                  <label htmlFor="clientName" className="block text-[11px] font-semibold text-[#3F2E1D] dark:text-[#E6D7C3] mb-1">
                     {language === 'hi' ? 'आपका पूरा नाम (Full Name)' : 'Full Name'}
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3 top-2.5" />
+                    <User className="w-4 h-4 text-[#5E4B38] dark:text-[#A89886] absolute left-3 top-3.5" />
                     <input
                       id="clientName"
                       aria-label={language === 'hi' ? 'पूरा नाम' : 'Full Name'}
@@ -347,17 +347,17 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder={language === 'hi' ? 'उदा. राहुल शर्मा' : 'e.g. Rahul Sharma'}
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#F3E8D2]/40 dark:bg-[#2A1F16]/40 border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+                      className="w-full min-h-[46px] pl-9 pr-3 py-2 text-xs rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] focus:outline-none focus:ring-2 focus:ring-[#7A5428] dark:focus:ring-[#CFA649] transition"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="clientEmail" className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
+                  <label htmlFor="clientEmail" className="block text-[11px] font-semibold text-[#3F2E1D] dark:text-[#E6D7C3] mb-1">
                     {language === 'hi' ? 'Gmail पता (Gmail Address)' : 'Gmail Address'} <span className="text-amber-600">*</span>
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3 top-2.5" />
+                    <Mail className="w-4 h-4 text-[#5E4B38] dark:text-[#A89886] absolute left-3 top-3.5" />
                     <input
                       id="clientEmail"
                       aria-label="Gmail Address"
@@ -366,19 +366,19 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       placeholder="yourname@gmail.com"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#F3E8D2]/40 dark:bg-[#2A1F16]/40 border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] font-mono transition"
+                      className="w-full min-h-[46px] pl-9 pr-3 py-2 text-xs rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] focus:outline-none focus:ring-2 focus:ring-[#7A5428] dark:focus:ring-[#CFA649] font-mono transition"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="clientPhone" className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
+                  <label htmlFor="clientPhone" className="block text-[11px] font-semibold text-[#3F2E1D] dark:text-[#E6D7C3] mb-1">
                     {language === 'hi'
                       ? 'मोबाइल / WhatsApp (वैकल्पिक)'
                       : 'Phone / WhatsApp (Optional)'}
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3 top-2.5" />
+                    <Phone className="w-4 h-4 text-[#5E4B38] dark:text-[#A89886] absolute left-3 top-3.5" />
                     <input
                       id="clientPhone"
                       aria-label={language === 'hi' ? 'मोबाइल या व्हाट्सएप नंबर' : 'Phone or WhatsApp Number'}
@@ -386,7 +386,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#F3E8D2]/40 dark:bg-[#2A1F16]/40 border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+                      className="w-full min-h-[46px] pl-9 pr-3 py-2 text-xs rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] focus:outline-none focus:ring-2 focus:ring-[#7A5428] dark:focus:ring-[#CFA649] transition"
                     />
                   </div>
                 </div>
@@ -394,7 +394,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2.5 rounded-xl bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] font-bold text-xs shadow-md transition flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
+                  className="w-full min-h-[46px] py-2.5 rounded-xl bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] border border-[#B08942] dark:border-[#B89242] font-bold text-xs shadow-sm transition flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
@@ -421,8 +421,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
               )}
 
               {/* Security & Vedic Platform Notice */}
-              <div className="pt-2 border-t border-[#E4D5B7] dark:border-[#443525] text-[10.5px] text-[#574838] dark:text-[#A89886] space-y-0.5 leading-relaxed">
-                <div className="flex items-center gap-1.5 text-[#5C4D3C] dark:text-[#D8C39E] font-semibold">
+              <div className="pt-2 border-t border-[#D9C6A5] dark:border-[#443525] text-[10.5px] text-[#5E4B38] dark:text-[#A89886] space-y-0.5 leading-relaxed">
+                <div className="flex items-center gap-1.5 text-[#3F2E1D] dark:text-[#E6D7C3] font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                   <span>
                     {language === 'hi'

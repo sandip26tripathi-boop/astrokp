@@ -163,32 +163,32 @@ export default function WhatsAppReportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#231A12]/80 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#16120E]/80 backdrop-blur-sm animate-fade-in">
       <div
-        className="relative w-full max-w-lg bg-[#FFFDF7] dark:bg-[#1A140E] border-2 border-[#D4AF37] rounded-2xl shadow-2xl overflow-hidden p-5 sm:p-6 text-[#231A12] dark:text-[#FFFDF7] space-y-4 animate-scale-up"
+        className="relative w-full max-w-lg bg-[#FFFDF9] dark:bg-[#211B15] border-[1.5px] border-[#7A5428] dark:border-[#B89242] rounded-2xl shadow-2xl overflow-hidden p-5 sm:p-6 text-[#24180C] dark:text-[#FFFDF9] space-y-4 animate-scale-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute right-3.5 top-3.5 p-1.5 rounded-lg text-[#5C4D3C] hover:text-[#231A12] dark:text-[#D8C39E] dark:hover:text-white hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+          className="min-h-[40px] min-w-[40px] flex items-center justify-center absolute right-3.5 top-3.5 p-1.5 rounded-lg text-[#3F2E1D] hover:text-[#24180C] dark:text-[#E6D7C3] dark:hover:text-white hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] transition"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-3 border-b border-[#E4D5B7] dark:border-[#443525] pb-3">
-          <div className="w-10 h-10 rounded-xl bg-[#B87314]/10 border border-[#D4AF37] flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-3 border-b border-[#D9C6A5] dark:border-[#443525] pb-3">
+          <div className="w-10 h-10 rounded-xl bg-[#F3E9D6] text-[#5C3A16] dark:bg-[#28211A] dark:text-[#CFA649] border border-[#B08942] dark:border-[#B89242] flex items-center justify-center shrink-0">
             <span className="text-xl">📲</span>
           </div>
           <div>
-            <h3 className="text-base sm:text-lg font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+            <h3 className="text-base sm:text-lg font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">
               {isHi
                 ? 'व्हाट्सएप ज्योतिष परामर्श रिपोर्ट'
                 : 'WhatsApp Astrological Report'}
             </h3>
-            <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E]">
+            <p className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3]">
               {isHi
                 ? 'अपनी संपूर्ण जन्मकुंडली व चैट परामर्श को व्हाट्सएप पर प्राप्त करें'
                 : 'Receive your full Kundli summary & Q&A consultation on WhatsApp'}
@@ -197,9 +197,9 @@ export default function WhatsAppReportModal({
         </div>
 
         {/* Report Overview Preview Box */}
-        <div className="p-3.5 rounded-xl bg-[#F3E8D2]/60 dark:bg-[#2A1F16]/60 border border-[#E4D5B7] dark:border-[#443525] text-xs space-y-2">
-          <div className="flex justify-between items-center text-[#5C4D3C] dark:text-[#D8C39E]">
-            <span className="font-semibold text-[#231A12] dark:text-[#FFFDF7]">
+        <div className="p-3.5 rounded-xl bg-[#F3E9D6]/60 dark:bg-[#28211A]/60 border border-[#D9C6A5] dark:border-[#443525] text-xs space-y-2">
+          <div className="flex justify-between items-center text-[#3F2E1D] dark:text-[#E6D7C3]">
+            <span className="font-semibold text-[#24180C] dark:text-[#FFFDF9]">
               👤 {input.name || (isHi ? 'जातक' : 'Client')}
             </span>
             <span>
@@ -207,33 +207,33 @@ export default function WhatsAppReportModal({
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 border-t border-[#E4D5B7] dark:border-[#443525] text-[11px]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 border-t border-[#D9C6A5] dark:border-[#443525] text-[11px]">
             <div>
-              <span className="text-[#574838] dark:text-[#A89886] block">{isHi ? 'लग्न:' : 'Lagna:'}</span>
-              <strong className="text-[#B87314] dark:text-[#D4AF37]">{highlights.lagna}</strong>
+              <span className="text-[#5E4B38] dark:text-[#A89886] block">{isHi ? 'लग्न:' : 'Lagna:'}</span>
+              <strong className="text-[#5C3A16] dark:text-[#CFA649]">{highlights.lagna}</strong>
             </div>
             <div>
-              <span className="text-[#574838] dark:text-[#A89886] block">{isHi ? 'राशि:' : 'Rashi:'}</span>
-              <strong className="text-[#B87314] dark:text-[#D4AF37]">{highlights.rashi}</strong>
+              <span className="text-[#5E4B38] dark:text-[#A89886] block">{isHi ? 'राशि:' : 'Rashi:'}</span>
+              <strong className="text-[#5C3A16] dark:text-[#CFA649]">{highlights.rashi}</strong>
             </div>
             <div>
-              <span className="text-[#574838] dark:text-[#A89886] block">{isHi ? 'नक्षत्र:' : 'Nakshatra:'}</span>
-              <strong className="text-[#B87314] dark:text-[#D4AF37]">{highlights.nakshatra}</strong>
+              <span className="text-[#5E4B38] dark:text-[#A89886] block">{isHi ? 'नक्षत्र:' : 'Nakshatra:'}</span>
+              <strong className="text-[#5C3A16] dark:text-[#CFA649]">{highlights.nakshatra}</strong>
             </div>
           </div>
 
-          <div className="pt-1 border-t border-[#E4D5B7] dark:border-[#443525] text-[11px] flex justify-between">
-            <span className="text-[#5C4D3C] dark:text-[#D8C39E]">
+          <div className="pt-1 border-t border-[#D9C6A5] dark:border-[#443525] text-[11px] flex justify-between">
+            <span className="text-[#3F2E1D] dark:text-[#E6D7C3]">
               {isHi ? 'सक्रिय विंशोत्तरी दशा:' : 'Active Vimshottari Period:'}
             </span>
-            <strong className="text-[#231A12] dark:text-[#FFFDF7] font-mono">
+            <strong className="text-[#24180C] dark:text-[#FFFDF9] font-mono">
               {highlights.currentDasha}
             </strong>
           </div>
 
-          <div className="pt-1 text-[11px] flex justify-between items-center text-[#4A6B53] font-semibold">
+          <div className="pt-1 text-[11px] flex justify-between items-center text-[#2E6B47] dark:text-emerald-400 font-semibold">
             <span>✓ {isHi ? 'परामर्श प्रश्न सम्मिलित:' : 'Consultation turns included:'}</span>
-            <span className="px-2 py-0.5 rounded-full bg-[#4A6B53]/10 border border-[#4A6B53]/30">
+            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30">
               {questionCount} {isHi ? 'प्रश्न' : 'Questions'}
             </span>
           </div>
@@ -241,12 +241,12 @@ export default function WhatsAppReportModal({
 
         {/* WhatsApp Phone Input Field */}
         <div>
-          <label className="block text-xs font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center justify-between">
+          <label className="block text-xs font-semibold text-[#24180C] dark:text-[#FFFDF9] mb-1.5 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#4A6B53]" />
+              <Phone className="w-3.5 h-3.5 text-[#2E6B47] dark:text-emerald-400" />
               {isHi ? 'व्हाट्सएप नंबर (WhatsApp Number)' : 'Recipient WhatsApp Number'}
             </span>
-            <span className="text-[10px] text-[#574838] dark:text-[#A89886] font-normal">
+            <span className="text-[10px] text-[#5E4B38] dark:text-[#A89886] font-normal">
               {isHi ? 'देश कोड सहित (उदा. +91)' : 'With country code (+91)'}
             </span>
           </label>
@@ -258,7 +258,7 @@ export default function WhatsAppReportModal({
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
               placeholder="+91 9876543210"
-              className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] font-mono transition"
+              className="w-full min-h-[46px] px-3.5 py-2.5 text-sm rounded-xl bg-[#FFFDF9] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-[#24180C] dark:text-[#FFFDF9] placeholder:text-[#5E4B38] focus:outline-none focus:ring-2 focus:ring-[#7A5428] dark:focus:ring-[#CFA649] font-mono transition"
             />
           </div>
         </div>
@@ -284,7 +284,7 @@ export default function WhatsAppReportModal({
             type="button"
             onClick={handleSendWhatsApp}
             disabled={isSending || !phoneInput.trim()}
-            className="w-full py-3 px-4 rounded-xl bg-[#4A6B53] hover:bg-[#3B5742] text-[#FFFDF7] font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2.5 active:scale-95 disabled:opacity-50"
+            className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#2E6B47] hover:bg-[#235337] text-[#FFFDF9] font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2.5 active:scale-95 disabled:opacity-50"
           >
             {isSending ? (
               <>
@@ -307,16 +307,16 @@ export default function WhatsAppReportModal({
             type="button"
             onClick={handleDownloadPdf}
             disabled={isDownloadingPdf}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] font-bold text-xs shadow-sm transition flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
+            className="w-full min-h-[46px] py-2.5 px-4 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] font-bold text-xs shadow-sm transition flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
           >
             {isDownloadingPdf ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#B87314]" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#5C3A16] dark:text-[#CFA649]" />
                 <span>{isHi ? 'PDF तैयार हो रहा है...' : 'Compiling PDF...'}</span>
               </>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5 text-[#B87314]" />
+                <Download className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
                 <span>
                   {isHi ? '📥 संपूर्ण PDF रिपोर्ट डाउनलोड करें' : '📥 Download Printable PDF Dossier'}
                 </span>
@@ -326,7 +326,7 @@ export default function WhatsAppReportModal({
         </div>
 
         {/* Footer Attribution */}
-        <div className="pt-2 border-t border-[#E4D5B7] dark:border-[#443525] text-[10.5px] text-[#574838] dark:text-[#A89886] text-center leading-relaxed">
+        <div className="pt-2 border-t border-[#D9C6A5] dark:border-[#443525] text-[10.5px] text-[#5E4B38] dark:text-[#A89886] text-center leading-relaxed">
           <p>
             {isHi
               ? 'संरचना: संदीप के. त्रिपाठी • शास्त्रीय ज्योतिषीय शोध एवं आधुनिक AI सटीकता • vedicwisdom.world'

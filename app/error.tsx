@@ -31,20 +31,20 @@ export default function Error({
   };
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center p-4 sm:p-6 bg-[#FAF4E6] dark:bg-[#15100B] text-[#231A12] dark:text-[#FFFDF7]">
-      <div className="w-full max-w-md bg-[#FFFDF7] dark:bg-[#1A140E] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 shadow-2xl text-center space-y-4 animate-scale-up">
-        <div className="w-14 h-14 mx-auto rounded-full bg-[#B87314]/10 border border-[#D4AF37] flex items-center justify-center text-2xl">
+    <div className="min-h-[70vh] flex items-center justify-center p-4 sm:p-6 bg-[#FAF6EE] dark:bg-[#16120E] text-[#24180C] dark:text-[#FFFDF9]">
+      <div className="w-full max-w-md bg-[#FFFDF9] dark:bg-[#211B15] border-[1.5px] border-[#7A5428] dark:border-[#B89242] rounded-2xl p-6 sm:p-8 shadow-2xl text-center space-y-4 animate-scale-up">
+        <div className="w-14 h-14 mx-auto rounded-full bg-[#5C3A16]/10 dark:bg-[#CFA649]/10 border border-[#B08942] dark:border-[#B89242] flex items-center justify-center text-2xl">
           🛡️
         </div>
 
         <div>
-          <h2 className="text-lg sm:text-xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+          <h2 className="text-lg sm:text-xl font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">
             सिस्टम स्व-सुधार सक्रिय (Auto-Recovery Active)
           </h2>
-          <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E] mt-1.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#3F2E1D] dark:text-[#E6D7C3] mt-1.5 leading-relaxed">
             एक क्षणिक विसंगति उत्पन्न हुई थी। वैदिक विज़डम के स्व-उपचार इंजन ने इसे सुरक्षित रूप से नियंत्रित कर लिया है।
           </p>
-          <p className="text-[11px] text-[#574838] dark:text-[#A89886] mt-1">
+          <p className="text-[11px] text-[#5E4B38] dark:text-[#A89886] mt-1">
             A temporary glitch was safely caught by the VedicWisdom Self-Healing Guardian.
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function Error({
           <button
             type="button"
             onClick={handleSelfHealAndReset}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md active:scale-95"
+            className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] border border-[#B08942] dark:border-[#B89242] font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm active:scale-95"
           >
             <RefreshCw className="w-4 h-4" />
             <span>पुनः प्रयास करें (Auto-Recover)</span>

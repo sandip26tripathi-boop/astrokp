@@ -297,15 +297,15 @@ export default function ChartViewer() {
   };
 
   return (
-    <div className="w-full max-w-full overflow-hidden bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] rounded-2xl p-4 sm:p-6 shadow-sandalwood">
+    <div className="w-full max-w-full overflow-hidden bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] rounded-2xl p-4 sm:p-6 shadow-sm">
       {/* Top Controls */}
-      <div className="flex flex-wrap items-center justify-between pb-4 border-b border-[#E4D5B7] dark:border-[#443525] gap-3">
+      <div className="flex flex-wrap items-center justify-between pb-4 border-b border-[#D9C6A5] dark:border-[#443525] gap-3">
         <div className="flex items-center gap-2">
-          <Layers className="w-5 h-5 text-[#B87314]" />
-          <h3 className="text-lg font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
+          <Layers className="w-5 h-5 text-[#5C3A16] dark:text-[#CFA649]" />
+          <h3 className="text-lg font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">
             {t('chartViewer', language)}
           </h3>
-          <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] font-semibold border border-[#E4D5B7] dark:border-[#443525]">
+          <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#F3E9D6] text-[#5C3A16] dark:bg-[#28211A] dark:text-[#CFA649] font-semibold border border-[#B08942] dark:border-[#B89242]">
             {chartMode === 'dual'
               ? (language === 'hi' ? 'D1 राशि चक्र + केपी भाव चार्ट' : 'D1 Rashi + KP Bhava Chart')
               : chartMode === 'rashi'
@@ -317,14 +317,14 @@ export default function ChartViewer() {
         {/* Mode & Style Switchers */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Dual vs Rashi vs Bhava Mode */}
-          <div className="flex items-center p-1 rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] text-xs font-semibold">
+          <div className="flex items-center p-1 rounded-xl bg-[#FAF6EE] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525] text-xs font-semibold">
             <button
               type="button"
               onClick={() => setChartMode('dual')}
-              className={`px-3 py-1 rounded-lg transition ${
+              className={`min-h-[38px] px-3 py-1 rounded-lg transition ${
                 chartMode === 'dual'
-                  ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                  : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                  ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                  : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
               }`}
             >
               {language === 'hi' ? 'दोनों (D1 + केपी भाव)' : 'Dual View'}
@@ -332,10 +332,10 @@ export default function ChartViewer() {
             <button
               type="button"
               onClick={() => setChartMode('rashi')}
-              className={`px-2.5 py-1 rounded-lg transition ${
+              className={`min-h-[38px] px-2.5 py-1 rounded-lg transition ${
                 chartMode === 'rashi'
-                  ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                  : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                  ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                  : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
               }`}
             >
               {language === 'hi' ? 'D1 राशि चक्र' : 'D1 Rashi'}
@@ -343,10 +343,10 @@ export default function ChartViewer() {
             <button
               type="button"
               onClick={() => setChartMode('bhava')}
-              className={`px-2.5 py-1 rounded-lg transition ${
+              className={`min-h-[38px] px-2.5 py-1 rounded-lg transition ${
                 chartMode === 'bhava'
-                  ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                  : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                  ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                  : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
               }`}
             >
               {language === 'hi' ? 'केपी भाव चार्ट' : 'KP Bhava Chart'}
@@ -354,14 +354,14 @@ export default function ChartViewer() {
           </div>
 
           {/* North vs South Style */}
-          <div className="flex items-center p-1 rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525]">
+          <div className="flex items-center p-1 rounded-xl bg-[#FAF6EE] dark:bg-[#16120E] border border-[#D9C6A5] dark:border-[#443525]">
             <button
               type="button"
               onClick={() => setChartStyle('north')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 chartStyle === 'north'
-                  ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                  : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                  ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                  : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
               }`}
             >
               {t('northIndian', language)}
@@ -369,10 +369,10 @@ export default function ChartViewer() {
             <button
               type="button"
               onClick={() => setChartStyle('south')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 chartStyle === 'south'
-                  ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                  : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                  ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm font-bold'
+                  : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
               }`}
             >
               {t('southIndian', language)}

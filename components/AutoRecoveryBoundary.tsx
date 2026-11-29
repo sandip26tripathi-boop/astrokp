@@ -64,18 +64,18 @@ export default class AutoRecoveryBoundary extends Component<Props, State> {
         : 'A transient rendering issue occurred in this section. You can auto-recover without reloading the full page.';
 
       return (
-        <div className="w-full my-3 p-4 rounded-xl bg-[#FFFDF7] dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] shadow-sandalwood text-center space-y-3 animate-fade-in">
-          <div className="inline-flex p-2 rounded-full bg-[#B87314]/15 text-[#B87314] dark:text-[#D4AF37]">
+        <div className="w-full my-3 p-4 rounded-xl bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] shadow-sm text-center space-y-3 animate-fade-in">
+          <div className="inline-flex p-2 rounded-full bg-[#5C3A16]/15 text-[#5C3A16] dark:text-[#CFA649]">
             <AlertTriangle className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">{heading}</h4>
-            <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] max-w-md mx-auto mt-1">{desc}</p>
+            <h4 className="text-sm font-bold font-serif text-[#24180C] dark:text-[#FFFDF9]">{heading}</h4>
+            <p className="text-xs text-[#3F2E1D] dark:text-[#E6D7C3] max-w-md mx-auto mt-1">{desc}</p>
           </div>
           <button
             type="button"
             onClick={this.handleManualRecover}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#B87314] text-[#FFFDF7] hover:bg-[#9A5E0D] shadow-sm transition"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-[#5C3A16] text-[#FFFDF9] hover:bg-[#472C10] dark:bg-[#CFA649] dark:text-[#16120E] dark:hover:bg-[#DFB85C] border border-[#B08942] dark:border-[#B89242] shadow-sm transition"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>{isHi ? 'पुनः लोड करें (Auto-Recover)' : 'Auto-Recover'}</span>

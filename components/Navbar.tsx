@@ -85,25 +85,25 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 border-b border-[#E4D5B7] dark:border-[#443525] transition-colors shadow-sandalwood overflow-visible box-border">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 min-h-[56px] sm:min-h-[64px] py-1.5 sm:py-3 flex items-center justify-between gap-1 sm:gap-4 overflow-visible box-border">
+      <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#FFFDF9]/95 dark:bg-[#16120E]/95 border-b border-[#D9C6A5] dark:border-[#443525] transition-colors shadow-sandalwood overflow-visible box-border">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 min-h-[58px] sm:min-h-[66px] py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 overflow-visible box-border">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink min-w-0">
             <TriangleLogo size="sm" />
             <div className="min-w-0">
-              <div className="flex items-center gap-1 sm:gap-1.5">
-                <span className="font-serif font-black text-sm sm:text-xl tracking-tight text-[#231A12] dark:text-[#FFFDF7] truncate">
+              <div className="flex items-center gap-1.5">
+                <span className="font-serif font-black text-sm sm:text-xl tracking-tight text-[#24180C] dark:text-[#FFFDF9] truncate">
                   VedicWisdom
                 </span>
-                <span className="text-[7.5px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.2 rounded bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] shrink-0">
+                <span className="text-[8px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F3E9D6] text-[#5C3A16] dark:bg-[#28211A] dark:text-[#CFA649] border border-[#B08942] dark:border-[#B89242] shrink-0">
                   PRO
                 </span>
               </div>
               <div className="hidden md:block">
-                <p className="text-[9.5px] sm:text-[10px] font-medium text-[#5C4D3C] dark:text-[#D8C39E] leading-tight">
+                <p className="text-[10px] font-medium text-[#3F2E1D] dark:text-[#E6D7C3] leading-tight">
                   Ancient Jyotish Wisdom, Modern AI Precision.
                 </p>
-                <p className="text-[8.5px] sm:text-[9px] font-medium text-[#5C4D3C] dark:text-[#D4AF37]/90 leading-tight">
+                <p className="text-[9px] font-medium text-[#3F2E1D] dark:text-[#CFA649]/90 leading-tight">
                   शास्त्रीय ज्योतिष की गहराई, आधुनिक AI की सटीकता।
                 </p>
               </div>
@@ -111,17 +111,17 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Language Switcher */}
-            <div className="flex items-center rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] p-0.5 shrink-0">
+            <div className="min-h-[46px] flex items-center rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] p-1 gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setLanguage('en')}
                 aria-label="Switch language to English"
-                className={`min-h-[36px] min-w-[36px] px-2 py-1 text-xs font-semibold rounded-lg flex items-center justify-center transition ${
+                className={`min-h-[38px] min-w-[38px] px-2.5 py-1 text-xs font-bold rounded-lg flex items-center justify-center transition ${
                   language === 'en'
-                    ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                    : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                    ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+                    : 'text-[#24180C] dark:text-[#F9F3E6] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21]'
                 }`}
               >
                 EN
@@ -130,10 +130,10 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                 type="button"
                 onClick={() => setLanguage('hi')}
                 aria-label="हिंदी भाषा चुनें"
-                className={`min-h-[36px] min-w-[36px] px-2 py-1 text-xs font-semibold rounded-lg flex items-center justify-center transition ${
+                className={`min-h-[38px] min-w-[38px] px-2.5 py-1 text-xs font-bold rounded-lg flex items-center justify-center transition ${
                   language === 'hi'
-                    ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-                    : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
+                    ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+                    : 'text-[#24180C] dark:text-[#F9F3E6] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21]'
                 }`}
               >
                 हिं
@@ -145,15 +145,15 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
               type="button"
               onClick={() => setShowVaultModal(true)}
               aria-label={language === 'hi' ? 'मेरी सुरक्षित कुंडलियाँ' : 'Saved Kundlis Vault'}
-              className="flex items-center gap-1 min-h-[36px] px-2 sm:px-2.5 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] text-[10.5px] sm:text-xs font-semibold shadow-sm transition active:scale-95 shrink-0"
+              className="flex items-center gap-1.5 min-h-[46px] px-3 sm:px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] text-xs sm:text-sm font-semibold shadow-xs transition active:scale-95 shrink-0"
               title={language === 'hi' ? 'मेरी सुरक्षित कुंडलियाँ (Vault)' : 'Saved Kundlis Vault'}
             >
-              <span className="text-sm">📂</span>
+              <span className="text-base">📂</span>
               <span className="hidden sm:inline">
                 {language === 'hi' ? 'कुंडलियाँ' : 'Kundlis'}
               </span>
               {savedKundlis.length > 0 && (
-                <span className="px-1 py-0.2 rounded-full text-[9px] bg-[#B87314] text-[#FFFDF7] font-bold">
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] font-bold">
                   {savedKundlis.length}
                 </span>
               )}
@@ -161,33 +161,33 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
 
             {/* Google Sign-In / Authenticated User Pill & Sign Out Controls */}
             {user?.isLoggedIn ? (
-              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0" ref={userMenuRef}>
+              <div className="flex items-center gap-2 shrink-0" ref={userMenuRef}>
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setShowUserMenu(!showUserMenu)}
                     aria-expanded={showUserMenu}
                     aria-label={user.name || 'Account menu'}
-                    className="flex items-center gap-1 min-h-[36px] px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] transition text-[10.5px] sm:text-xs font-semibold shadow-sm shrink-0"
+                    className="flex items-center gap-1.5 min-h-[46px] px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#F9F3E6] transition text-xs sm:text-sm font-semibold shadow-xs shrink-0"
                     title={user.email}
                   >
                     <img
                       src={user.avatar}
                       alt={user.name}
-                      className="w-5 h-5 rounded-full border border-[#D4AF37] object-cover shrink-0"
+                      className="w-5 h-5 rounded-full border border-[#B08942] object-cover shrink-0"
                     />
                     <span className="hidden md:inline max-w-[80px] truncate font-medium">
                       {user.name.split(' ')[0]}
                     </span>
-                    <ChevronDown className="w-3 h-3 text-[#5C4D3C] dark:text-[#D4AF37] shrink-0" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#3F2E1D] dark:text-[#CFA649] shrink-0" />
                   </button>
 
                   {/* Sleek User Profile & Logout Dropdown with High z-index & no clipping */}
                   {showUserMenu && (
-                    <div className="absolute right-0 top-full mt-1.5 w-56 sm:w-64 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border-2 border-[#D4AF37] shadow-2xl p-2 z-[999] animate-fade-in text-xs">
-                      <div className="px-2.5 py-2 border-b border-[#E4D5B7] dark:border-[#443525] mb-1">
-                        <p className="font-bold text-[#231A12] dark:text-[#FFFDF7] truncate">{user.name}</p>
-                        <p className="text-[10.5px] text-[#574838] dark:text-[#A89886] font-mono truncate">{user.email}</p>
+                    <div className="absolute right-0 top-full mt-1.5 w-56 sm:w-64 rounded-xl bg-[#FFFDF9] dark:bg-[#211B15] border-[1.5px] border-[#7A5428] dark:border-[#B89242] shadow-2xl p-2 z-[999] animate-fade-in text-xs">
+                      <div className="px-2.5 py-2 border-b border-[#D9C6A5] dark:border-[#443525] mb-1">
+                        <p className="font-bold text-[#24180C] dark:text-[#FFFDF9] truncate">{user.name}</p>
+                        <p className="text-[11px] text-[#5E4B38] dark:text-[#A89886] font-mono truncate">{user.email}</p>
                       </div>
                       <button
                         type="button"
@@ -195,7 +195,7 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                           setShowUserMenu(false);
                           setShowVaultModal(true);
                         }}
-                        className="w-full text-left px-2.5 py-2 rounded-lg text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] flex items-center gap-2 transition"
+                        className="w-full text-left px-3 py-2 rounded-lg text-[#3F2E1D] dark:text-[#E6D7C3] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] flex items-center gap-2 transition"
                       >
                         <span>📂</span>
                         <span>
@@ -210,9 +210,9 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                           setShowUserMenu(false);
                           setShowLoginModal(true);
                         }}
-                        className="w-full text-left px-2.5 py-2 rounded-lg text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] flex items-center gap-2 transition"
+                        className="w-full text-left px-3 py-2 rounded-lg text-[#3F2E1D] dark:text-[#E6D7C3] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A] flex items-center gap-2 transition"
                       >
-                        <User className="w-3.5 h-3.5 text-[#B87314]" />
+                        <User className="w-3.5 h-3.5 text-[#5C3A16] dark:text-[#CFA649]" />
                         <span>{language === 'hi' ? 'खाता विवरण (Account)' : 'Account Details'}</span>
                       </button>
                       <button
@@ -221,7 +221,7 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                           setShowUserMenu(false);
                           await signOut();
                         }}
-                        className="w-full text-left px-2.5 py-2 mt-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 border border-rose-500/30 flex items-center gap-2 transition font-bold"
+                        className="w-full text-left px-3 py-2 mt-1 rounded-lg bg-rose-500/10 text-rose-700 dark:text-rose-400 hover:bg-rose-500/20 border border-rose-500/30 flex items-center gap-2 transition font-bold"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>{language === 'hi' ? 'लॉगआउट करें (Sign Out)' : 'Sign Out'}</span>
@@ -230,15 +230,15 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                   )}
                 </div>
 
-                {/* Direct Visible 1-Click Sign-Out Button for effortless mobile/desktop sign-out */}
+                {/* Direct Visible 1-Click Sign-Out Button (Primary Action) */}
                 <button
                   type="button"
                   onClick={signOut}
                   aria-label={language === 'hi' ? 'साइन आउट' : 'Sign Out'}
                   title={language === 'hi' ? 'साइन आउट करें' : 'Sign Out'}
-                  className="min-h-[36px] px-2 py-1 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-[10.5px] sm:text-xs font-bold transition flex items-center gap-1 active:scale-95 shrink-0"
+                  className="min-h-[46px] px-3.5 py-2 rounded-xl bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] border border-[#B08942] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 active:scale-95 shrink-0 shadow-xs"
                 >
-                  <LogOut className="w-3.5 h-3.5" />
+                  <LogOut className="w-4 h-4" />
                   <span className="hidden sm:inline">{language === 'hi' ? 'लॉग आउट' : 'Sign Out'}</span>
                 </button>
               </div>
@@ -247,14 +247,14 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                 type="button"
                 onClick={handleGoogleClick}
                 disabled={isSigningIn || isLoading}
-                className="flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl text-[10.5px] sm:text-xs font-semibold bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] text-[#231A12] dark:text-[#FFFDF7] border border-[#D4AF37] transition shadow-sm active:scale-95 disabled:opacity-70 shrink-0"
+                className="flex items-center gap-2 min-h-[46px] px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] text-[#24180C] dark:text-[#F9F3E6] border-[1.5px] border-[#7A5428] dark:border-[#B89242] transition shadow-xs active:scale-95 disabled:opacity-70 shrink-0"
                 title={language === 'hi' ? 'Google से लॉगिन करें' : 'Sign in with Google'}
               >
                 {isSigningIn ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#B87314]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#5C3A16] dark:text-[#CFA649]" />
                 ) : (
                   /* Official Google 'G' Icon */
-                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                     <path
                       fill="#4285F4"
                       d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.9c2.28-2.1 3.645-5.2 3.645-9.15z"
@@ -283,24 +283,24 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
             <button
               type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-1.5 sm:p-2 rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] text-[#5C4D3C] dark:text-[#D4AF37] hover:scale-105 transition shrink-0 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center"
+              className="min-h-[46px] min-w-[46px] rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] hover:bg-[#F3E9D6] dark:hover:bg-[#342A21] border-[1.5px] border-[#7A5428] dark:border-[#B89242] text-[#24180C] dark:text-[#CFA649] transition shrink-0 flex items-center justify-center"
               aria-label="Toggle Theme"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
               {mounted ? (
-                theme === 'dark' ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                theme === 'dark' ? <Sun className="w-4 h-4 shrink-0" /> : <Moon className="w-4 h-4 shrink-0" />
               ) : (
-                <div className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <div className="w-4 h-4" />
               )}
             </button>
 
-            {/* Export PDF Button (hidden on mobile, flex on md) */}
+            {/* Export PDF Button (Primary Action Button) */}
             <button
               type="button"
               onClick={onOpenReport}
-              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] hover:bg-[#E4D5B7] dark:hover:bg-[#443525] text-[#231A12] dark:text-[#FFFDF7] border border-[#E4D5B7] dark:border-[#443525] transition shrink-0"
+              className="min-h-[46px] hidden md:flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#5C3A16] hover:bg-[#472C10] text-[#FFFDF9] border border-[#B08942] dark:bg-[#CFA649] dark:hover:bg-[#DFB85C] dark:text-[#16120E] transition shrink-0 shadow-xs"
             >
-              <Download className="w-3.5 h-3.5 text-[#B87314]" />
+              <Download className="w-4 h-4 text-[#FFFDF9] dark:text-[#16120E]" />
               <span>{t('exportPdf', language)}</span>
             </button>
           </div>

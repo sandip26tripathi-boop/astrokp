@@ -26,15 +26,15 @@ export default function KPDataTable() {
     kpMatrix;
 
   return (
-    <div className="w-full max-w-full overflow-hidden bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] rounded-2xl p-4 sm:p-6 shadow-sandalwood">
+    <div className="w-full max-w-full overflow-hidden bg-[#FFFDF9] dark:bg-[#211B15] border border-[#D9C6A5] dark:border-[#443525] rounded-2xl p-4 sm:p-6 shadow-sm">
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E4D5B7] dark:border-[#443525]">
+      <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#D9C6A5] dark:border-[#443525]">
         <button
           onClick={() => setActiveTab('planets')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          className={`min-h-[40px] flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
             activeTab === 'planets'
-              ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-              : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16]'
+              ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+              : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
           }`}
         >
           <Compass className="w-4 h-4" />
@@ -43,10 +43,10 @@ export default function KPDataTable() {
 
         <button
           onClick={() => setActiveTab('cusps')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          className={`min-h-[40px] flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
             activeTab === 'cusps'
-              ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
-              : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16]'
+              ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+              : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
           }`}
         >
           <Layers className="w-4 h-4" />
@@ -55,10 +55,10 @@ export default function KPDataTable() {
 
         <button
           onClick={() => setActiveTab('significators')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          className={`min-h-[40px] flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
             activeTab === 'significators'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+              : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
           }`}
         >
           <Sparkles className="w-4 h-4" />
@@ -67,10 +67,10 @@ export default function KPDataTable() {
 
         <button
           onClick={() => setActiveTab('rp')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          className={`min-h-[40px] flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
             activeTab === 'rp'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+              : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -79,10 +79,10 @@ export default function KPDataTable() {
 
         <button
           onClick={() => setActiveTab('dasha')}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          className={`min-h-[40px] flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
             activeTab === 'dasha'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-[#5C3A16] text-[#FFFDF9] dark:bg-[#CFA649] dark:text-[#16120E] shadow-sm'
+              : 'text-[#3F2E1D] dark:text-[#E6D7C3] hover:text-[#24180C] dark:hover:text-[#FFFDF9] hover:bg-[#F3E9D6] dark:hover:bg-[#28211A]'
           }`}
         >
           <Clock className="w-4 h-4" />
