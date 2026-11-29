@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, ShieldCheck, FileText, AlertTriangle } from 'lucide-react';
+import { X, ShieldCheck, FileText, AlertTriangle, Phone, Mail, MessageSquare, MapPin } from 'lucide-react';
 
-export type LegalTab = 'privacy' | 'terms' | 'disclaimer';
+export type LegalTab = 'privacy' | 'terms' | 'disclaimer' | 'contact';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -84,7 +84,7 @@ export default function LegalModal({
           <button
             type="button"
             onClick={() => setActiveTab('disclaimer')}
-            className={`flex-1 min-w-[120px] py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${
+            className={`flex-1 min-w-[100px] py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5 ${
               activeTab === 'disclaimer'
                 ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
                 : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#231A12]'
@@ -92,6 +92,19 @@ export default function LegalModal({
           >
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
             <span>{isHi ? 'अस्वीकरण' : 'Disclaimer'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('contact')}
+            className={`flex-1 min-w-[100px] py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5 ${
+              activeTab === 'contact'
+                ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
+                : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#231A12]'
+            }`}
+          >
+            <Phone className="w-3.5 h-3.5 shrink-0" />
+            <span>{isHi ? 'संपर्क करें' : 'Contact Us'}</span>
           </button>
         </div>
 
@@ -177,6 +190,93 @@ export default function LegalModal({
                     : 'This system is created solely for educational, personal reflection, and exploratory purposes. Astrological timings do not constitute guaranteed financial, medical, psychiatric, or legal advice. For any life-altering professional decisions, always consult licensed, qualified practitioners.'}
                 </p>
               </div>
+            </div>
+          )}
+
+          {activeTab === 'contact' && (
+            <div className="space-y-4 animate-fade-in">
+              <div className="flex items-center gap-2 border-b border-[#E4D5B7] dark:border-[#443525] pb-2">
+                <Phone className="w-4 h-4 text-[#B87314]" />
+                <h4 className="text-sm sm:text-base font-bold font-serif text-[#B87314] dark:text-[#D4AF37]">
+                  {isHi ? 'संपर्क करें (Contact Us)' : 'Contact Us'}
+                </h4>
+              </div>
+
+              {/* Researcher / Architect Card */}
+              <div className="p-4 rounded-2xl bg-[#F3E8D2]/60 dark:bg-[#2A1F16]/60 border border-[#E4D5B7] dark:border-[#443525] space-y-2.5">
+                <div>
+                  <h5 className="font-bold text-sm sm:text-base text-[#231A12] dark:text-[#FFFDF7]">
+                    {isHi ? 'संदीप के. त्रिपाठी' : 'Sandeep K. Tripathi'}
+                  </h5>
+                  <p className="text-xs font-semibold text-[#B87314] dark:text-[#D4AF37]">
+                    {isHi
+                      ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता | वेल्थ एवं बिज़नेस ग्रोथ आर्किटेक्ट'
+                      : 'Sandeep K. Tripathi — Astro-Vastu Researcher | Wealth & Business Growth Architect'}
+                  </p>
+                </div>
+
+                <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] leading-relaxed">
+                  {isHi
+                    ? 'किसी भी तकनीकी सहायता, कस्पल शोध प्रश्नों या व्यक्तिगत संवाद के लिए आप नीचे दिए गए आधिकारिक माध्यमों पर संपर्क कर सकते हैं:'
+                    : 'For technical assistance, cuspal research queries, or direct communication, feel free to connect via the official channels below:'}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                  {/* Phone */}
+                  <a
+                    href="tel:+919039757766"
+                    className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] transition group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#FAF4E6] dark:bg-[#2A1F16] flex items-center justify-center text-[#B87314] shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-[#8A7967]">{isHi ? 'फोन कॉल' : 'Direct Call'}</p>
+                      <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7] group-hover:text-[#B87314] transition truncate">
+                        +91 9039757766
+                      </p>
+                    </div>
+                  </a>
+
+                  {/* WhatsApp */}
+                  <a
+                    href="https://wa.me/919039757766"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#4A6B53] transition group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#4A6B53]/15 flex items-center justify-center text-[#4A6B53] shrink-0">
+                      <MessageSquare className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-[#8A7967]">WhatsApp</p>
+                      <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7] group-hover:text-[#4A6B53] transition truncate">
+                        +91 9039757766
+                      </p>
+                    </div>
+                  </a>
+
+                  {/* Email */}
+                  <a
+                    href="mailto:ask.sandeepktripathi@gmail.com"
+                    className="sm:col-span-2 flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] transition group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#FAF4E6] dark:bg-[#2A1F16] flex items-center justify-center text-[#B87314] shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-[#8A7967]">{isHi ? 'ईमेल पता' : 'Email Address'}</p>
+                      <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7] group-hover:text-[#B87314] transition truncate">
+                        ask.sandeepktripathi@gmail.com
+                      </p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-[#8A7967] text-center">
+                vedicwisdom.world • {isHi ? 'शास्त्रीय ज्योतिष की गहराई, आधुनिक AI की सटीकता।' : 'Ancient Jyotish Wisdom, Modern AI Precision.'}
+              </p>
             </div>
           )}
         </div>

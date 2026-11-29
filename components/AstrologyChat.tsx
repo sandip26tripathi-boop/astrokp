@@ -29,6 +29,9 @@ import {
   Cpu,
   Loader2,
   Lock,
+  Activity,
+  ShieldCheck,
+  TrendingUp,
 } from 'lucide-react';
 
 function formatDashaDisplay(dasha: any, isEn: boolean = false): string {
@@ -579,64 +582,104 @@ export default function AstrologyChat() {
 
   const PRESET_CHIPS = [
     {
-      id: 'career',
-      icon: Briefcase,
-      labelEn: 'Career Window',
-      labelHi: 'करियर समय (१०वां भाव)',
-      promptEn:
-        'Evaluate my career trajectory and promotion window based on the 10th and 6th Cusp Sub-Lords and active Dasha.',
-      promptHi:
-        '१०वें एवं ६वें भाव के उप-स्वामी तथा वर्तमान दशा के आधार पर मेरे करियर एवं पदोन्नति का सटीक विश्लेषण करें।',
-    },
-    {
       id: 'marriage',
       icon: Heart,
-      labelEn: 'Marriage Timing',
-      labelHi: 'विवाह मुहूर्त (७वां भाव)',
+      labelEn: 'When will I get married?',
+      labelHi: 'मेरी शादी कब होगी?',
       promptEn:
-        'Does the 7th Cusp Sub-Lord promise marriage (2, 7, 11) or show separation/negation (1, 6, 10)? When is marriage indicated?',
+        'When will I get married? Analyze marriage timing, spouse characteristics, and marital harmony based on my 7th cusp sub-lord and active Dasha.',
       promptHi:
-        '७वें भाव के उप-स्वामी के आधार पर मेरे विवाह योग का विश्लेषण करें। विवाह की संभावित तिथि क्या है?',
+        'मेरी शादी कब होगी? ७वें भाव के उप-स्वामी और वर्तमान दशा के आधार पर विवाह के समय और वैवाहिक जीवन का विश्लेषण करें।',
+    },
+    {
+      id: 'career_business',
+      icon: Briefcase,
+      labelEn: 'Which career or business is best for me?',
+      labelHi: 'मेरे लिए सबसे अच्छा करियर या बिज़नेस क्या रहेगा?',
+      promptEn:
+        'Which career or business is best for me? Evaluate suitable professions, job vs business prospects, and success factors based on my 10th, 6th, and 7th houses.',
+      promptHi:
+        'मेरे लिए सबसे अच्छा करियर या बिज़नेस क्या रहेगा? १०वें, ६वें और ७वें भाव के आधार पर नौकरी बनाम व्यवसाय और अनुकूल कार्यक्षेत्र का विश्लेषण करें।',
+    },
+    {
+      id: 'child',
+      icon: Baby,
+      labelEn: 'When will we be blessed with a child?',
+      labelHi: 'संतान सुख कब प्राप्त होगा?',
+      promptEn:
+        'When will we be blessed with a child? Assess childbirth promise and timing using the 5th and 11th cusp sub-lords and active Dasha.',
+      promptHi:
+        'संतान सुख कब प्राप्त होगा? ५वें एवं ११वें भाव के उप-स्वामी और दशा के आधार पर संतान प्राप्ति के योग एवं समय का विश्लेषण करें।',
     },
     {
       id: 'wealth',
       icon: Coins,
-      labelEn: 'Financial Inflow',
-      labelHi: 'धन लाभ (२रा व ११वां)',
+      labelEn: 'How will my financial growth and wealth be?',
+      labelHi: 'मेरी आर्थिक स्थिति और धन-लाभ कैसा रहेगा?',
       promptEn:
-        'Analyze wealth accumulation, windfall gain, and business liquidity from the 2nd and 11th Cusp Sub-Lords.',
+        'How will my financial growth and wealth be? Analyze wealth accumulation, earnings, and financial stability from the 2nd and 11th houses.',
       promptHi:
-        '२रे एवं ११वें भाव के उप-स्वामी के अनुसार मेरी आर्थिक स्थिति एवं धन लाभ का विश्लेषण करें।',
+        'मेरी आर्थिक स्थिति और धन-लाभ कैसा रहेगा? २रे और ११वें भाव के अनुसार धन संचय, आमदनी और आर्थिक समृद्धि का विश्लेषण करें।',
     },
     {
       id: 'property',
       icon: Home,
-      labelEn: 'Property Purchase',
-      labelHi: 'संपत्ति क्रय योग (४था भाव)',
+      labelEn: 'When will I buy my own house or property?',
+      labelHi: 'अपना घर या प्रॉपर्टी खरीदने का योग कब है?',
       promptEn:
-        'Evaluate real estate or vehicle purchase prospects from the 4th and 11th Cusp Sub-Lords.',
+        'When will I buy my own house or property? Evaluate real estate, vehicle, and land purchase prospects from the 4th and 11th houses.',
       promptHi:
-        '४थे एवं ११वें भाव के उप-स्वामी के अनुसार भूमि, मकान एवं वाहन प्राप्ति का योग बताएं।',
+        'अपना घर या प्रॉपर्टी खरीदने का योग कब है? ४थे और ११वें भाव के आधार पर भूमि, मकान और संपत्ति क्रय के योग बताएं।',
     },
     {
       id: 'foreign',
       icon: Plane,
-      labelEn: 'Foreign Travel & PR',
-      labelHi: 'विदेश यात्रा (३-९-१२ भाव)',
+      labelEn: 'Are there chances of foreign travel or settlement?',
+      labelHi: 'विदेश यात्रा या विदेश में बसने के क्या योग हैं?',
       promptEn:
-        'Evaluate overseas relocation and settlement prospects from the 3rd, 9th, and 12th Cusp Sub-Lords.',
+        'Are there chances of foreign travel or settlement? Evaluate overseas travel, work, and settlement prospects from the 3rd, 9th, and 12th houses.',
       promptHi:
-        '३रे, ९वें एवं १२वें भाव के उप-स्वामी के आधार पर विदेश यात्रा एवं निवास का योग बताएं।',
+        'विदेश यात्रा या विदेश में बसने के क्या योग हैं? ३रे, ९वें और १२वें भाव के आधार पर विदेश यात्रा, शिक्षा या स्थायी निवास के योग बताएं।',
     },
     {
-      id: 'childbirth',
-      icon: Baby,
-      labelEn: 'Childbirth Window',
-      labelHi: 'संतान योग (५वां भाव)',
+      id: 'promotion',
+      icon: TrendingUp,
+      labelEn: 'How is my upcoming year for job change or promotion?',
+      labelHi: 'नौकरी में प्रमोशन या बदलाव कब होगा?',
       promptEn:
-        'Assess childbirth promise and timing using the 5th and 11th Cusp Sub-Lords.',
+        'How is my upcoming year for job change or promotion? Evaluate job promotion, appraisal, or career shift timing in the upcoming period.',
       promptHi:
-        '५वें भाव के उप-स्वामी के अनुसार संतान प्राप्ति के योग एवं समय का विश्लेषण करें।',
+        'नौकरी में प्रमोशन या बदलाव कब होगा? आने वाले समय में पदोन्नति, स्थानांतरण या नई नौकरी के योग का विश्लेषण करें।',
+    },
+    {
+      id: 'health',
+      icon: Activity,
+      labelEn: 'How will my health and mental peace remain?',
+      labelHi: 'मेरा स्वास्थ्य और मानसिक शांति कैसी रहेगी?',
+      promptEn:
+        'How will my health and mental peace remain? Analyze physical vitality, mental peace, and precautions indicated by the 1st, 6th, and 8th houses.',
+      promptHi:
+        'मेरा स्वास्थ्य और मानसिक शांति कैसी रहेगी? १ले, ६ठे और ८वें भाव के आधार पर स्वास्थ्य, मानसिक शांति और आवश्यक सावधानियों का विश्लेषण करें।',
+    },
+    {
+      id: 'obstacles',
+      icon: ShieldCheck,
+      labelEn: 'When will my current financial or career obstacles end?',
+      labelHi: 'वर्तमान समस्याएं और रुकावटें कब दूर होंगी?',
+      promptEn:
+        'When will my current financial or career obstacles end? Analyze the timing of relief from active challenges and upcoming favorable transit/dasha.',
+      promptHi:
+        'वर्तमान समस्याएं और रुकावटें कब दूर होंगी? चल रही कठिनाइयों से मुक्ति का समय और आने वाले शुभ समय का विश्लेषण करें।',
+    },
+    {
+      id: 'remedies',
+      icon: Sparkles,
+      labelEn: 'What simple remedies should I follow right now?',
+      labelHi: 'अभी मुझे कौन-से सरल उपाय करने चाहिए?',
+      promptEn:
+        'What simple remedies should I follow right now? Provide practical, authentic Vedic and Astro-Vastu remedies for planetary pacification.',
+      promptHi:
+        'अभी मुझे कौन-से सरल उपाय करने चाहिए? वर्तमान दशा और ग्रह शांति के लिए व्यावहारिक और सरल वैदिक एवं वास्तु उपाय बताएं।',
     },
   ];
 
@@ -871,14 +914,14 @@ export default function AstrologyChat() {
           e.preventDefault();
           handleSend();
         }}
-        className="sticky bottom-0 z-20 p-2.5 sm:p-3 border-t border-[#E4D5B7] dark:border-[#443525] flex items-center gap-2 bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 backdrop-blur-md"
+        className="sticky bottom-0 z-20 p-2 sm:p-3 border-t border-[#E4D5B7] dark:border-[#443525] flex items-center gap-1.5 sm:gap-2 bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 backdrop-blur-md w-full min-w-0"
       >
         <button
           type="button"
           disabled={isLoading}
           onClick={toggleSpeechRecognition}
           title={isListening ? 'Stop listening' : 'Start voice input'}
-          className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border transition disabled:opacity-50 ${
+          className={`shrink-0 min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center rounded-xl border transition disabled:opacity-50 ${
             isListening
               ? 'bg-[#C2592B] text-white border-[#C2592B] animate-pulse'
               : 'bg-[#FFFDF7] dark:bg-[#231A12] text-[#5C4D3C] dark:text-[#D8C39E] border-[#E4D5B7] dark:border-[#443525] hover:text-[#B87314]'
@@ -887,28 +930,30 @@ export default function AstrologyChat() {
           {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
         </button>
 
-        <input
-          ref={chatInputRef}
-          type="text"
-          value={inputMessage}
-          autoFocus
-          onChange={(e) => setInputMessage(e.target.value)}
-          placeholder={
-            isListening
-              ? language === 'hi'
-                ? 'सुन रहा हूँ... बोलिए...'
-                : 'Listening... Speak now...'
-              : language === 'hi'
-              ? 'अपनी शंका पूछें (उदा. क्या मुझे इस वर्ष पदोन्नति मिलेगी?)...'
-              : 'Ask specific question (e.g., When will I get a job promotion?)...'
-          }
-          className="flex-1 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] text-base sm:text-xs text-[#231A12] dark:text-[#FFFDF7] placeholder:text-[#8A7967] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
-        />
+        <div className="flex-1 min-w-0">
+          <input
+            ref={chatInputRef}
+            type="text"
+            value={inputMessage}
+            autoFocus
+            onChange={(e) => setInputMessage(e.target.value)}
+            placeholder={
+              isListening
+                ? language === 'hi'
+                  ? 'सुन रहा हूँ... बोलिए...'
+                  : 'Listening... Speak now...'
+                : language === 'hi'
+                ? 'अपनी शंका पूछें (उदा. मेरी शादी कब होगी?)...'
+                : 'Ask specific question (e.g., When will I get married?)...'
+            }
+            className="w-full min-w-0 min-h-[44px] px-3 sm:px-4 py-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] text-base sm:text-xs text-[#231A12] dark:text-[#FFFDF7] placeholder:text-[#8A7967] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+          />
+        </div>
 
         <button
           type="submit"
           disabled={!inputMessage.trim() || isLoading}
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] font-bold transition disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-[#B87314]/25"
+          className="shrink-0 min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center rounded-xl bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] font-bold transition disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-[#B87314]/25"
         >
           <Send className="w-4 h-4" />
         </button>

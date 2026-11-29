@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useTheme } from 'next-themes';
 import { useAstrologyStore } from '@/store/useAstrologyStore';
 import { useAuth } from '@/context/AuthContext';
@@ -20,9 +21,10 @@ import {
   Loader2,
   ChevronDown,
 } from 'lucide-react';
-import LoginModal from './LoginModal';
-import SavedKundlisModal from './SavedKundlisModal';
 import TriangleLogo from './TriangleLogo';
+
+const LoginModal = dynamic(() => import('./LoginModal'), { ssr: false });
+const SavedKundlisModal = dynamic(() => import('./SavedKundlisModal'), { ssr: false });
 
 interface NavbarProps {
   onOpenReport: () => void;
@@ -83,21 +85,21 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 border-b border-[#E4D5B7] dark:border-[#443525] transition-colors shadow-sandalwood overflow-visible box-border">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-[64px] py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 overflow-visible box-border">
+      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 border-b border-[#E4D5B7] dark:border-[#443525] transition-colors shadow-sandalwood overflow-hidden box-border">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 min-h-[56px] sm:min-h-[64px] py-1.5 sm:py-3 flex items-center justify-between gap-1 sm:gap-4 overflow-hidden box-border">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink min-w-0">
             <TriangleLogo size="sm" />
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1 sm:gap-1.5">
-                <span className="font-serif font-black text-sm sm:text-xl tracking-tight text-[#231A12] dark:text-[#FFFDF7]">
+                <span className="font-serif font-black text-sm sm:text-xl tracking-tight text-[#231A12] dark:text-[#FFFDF7] truncate">
                   VedicWisdom
                 </span>
-                <span className="text-[8px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.2 rounded bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525]">
+                <span className="text-[7.5px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.2 rounded bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] shrink-0">
                   PRO
                 </span>
               </div>
-              <div className="hidden sm:block">
+              <div className="hidden md:block">
                 <p className="text-[9.5px] sm:text-[10px] font-medium text-[#5C4D3C] dark:text-[#D8C39E] leading-tight">
                   Ancient Jyotish Wisdom, Modern AI Precision.
                 </p>
@@ -109,13 +111,13 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Language Switcher */}
-            <div className="flex items-center rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] p-0.5 sm:p-1">
+            <div className="flex items-center rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] p-0.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setLanguage('en')}
-                className={`px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition ${
+                className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10.5px] sm:text-xs font-semibold rounded-lg transition ${
                   language === 'en'
                     ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
                     : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
@@ -126,7 +128,7 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => setLanguage('hi')}
-                className={`px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-lg transition ${
+                className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10.5px] sm:text-xs font-semibold rounded-lg transition ${
                   language === 'hi'
                     ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
                     : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
@@ -140,38 +142,38 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
             <button
               type="button"
               onClick={() => setShowVaultModal(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] text-[11px] sm:text-xs font-semibold shadow-sm transition active:scale-95"
+              className="flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] text-[10.5px] sm:text-xs font-semibold shadow-sm transition active:scale-95 shrink-0"
               title={language === 'hi' ? 'मेरी सुरक्षित कुंडलियाँ (Vault)' : 'Saved Kundlis Vault'}
             >
-              <span>📂</span>
+              <span className="text-sm">📂</span>
               <span className="hidden sm:inline">
                 {language === 'hi' ? 'कुंडलियाँ' : 'Kundlis'}
               </span>
               {savedKundlis.length > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[9.5px] bg-[#B87314] text-[#FFFDF7] font-bold">
+                <span className="px-1 py-0.2 rounded-full text-[9px] bg-[#B87314] text-[#FFFDF7] font-bold">
                   {savedKundlis.length}
                 </span>
               )}
             </button>
 
-            {/* Google Sign-In / Authenticated User Pill (Directly next to Language Toggle) */}
+            {/* Google Sign-In / Authenticated User Pill */}
             {user?.isLoggedIn ? (
-              <div className="relative" ref={userMenuRef}>
+              <div className="relative shrink-0" ref={userMenuRef}>
                 <button
                   type="button"
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] transition text-xs font-semibold shadow-sm"
+                  className="flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] transition text-[10.5px] sm:text-xs font-semibold shadow-sm shrink-0"
                   title={user.email}
                 >
                   <img
                     src={user.avatar}
                     alt={user.name}
-                    className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#D4AF37] object-cover shrink-0"
+                    className="w-5 h-5 rounded-full border border-[#D4AF37] object-cover shrink-0"
                   />
-                  <span className="hidden sm:inline max-w-[85px] truncate font-medium">
+                  <span className="hidden md:inline max-w-[80px] truncate font-medium">
                     {user.name.split(' ')[0]}
                   </span>
-                  <ChevronDown className="w-3 h-3 text-[#5C4D3C] dark:text-[#D4AF37]" />
+                  <ChevronDown className="w-3 h-3 text-[#5C4D3C] dark:text-[#D4AF37] shrink-0" />
                 </button>
 
                 {/* Sleek User Profile & Logout Dropdown */}
@@ -226,7 +228,7 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                 type="button"
                 onClick={handleGoogleClick}
                 disabled={isSigningIn || isLoading}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] text-[#231A12] dark:text-[#FFFDF7] border border-[#D4AF37] transition shadow-sm active:scale-95 disabled:opacity-70"
+                className="flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl text-[10.5px] sm:text-xs font-semibold bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] text-[#231A12] dark:text-[#FFFDF7] border border-[#D4AF37] transition shadow-sm active:scale-95 disabled:opacity-70 shrink-0"
                 title={language === 'hi' ? 'Google से लॉगिन करें' : 'Sign in with Google'}
               >
                 {isSigningIn ? (
@@ -252,10 +254,7 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                     />
                   </svg>
                 )}
-                <span className="hidden xs:inline sm:inline">
-                  {language === 'hi' ? 'Google लॉगिन' : 'Sign in with Google'}
-                </span>
-                <span className="inline xs:hidden sm:hidden">
+                <span className="hidden sm:inline">
                   {language === 'hi' ? 'लॉगिन' : 'Login'}
                 </span>
               </button>
@@ -265,13 +264,14 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
             <button
               type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-1.5 sm:p-2 rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] text-[#5C4D3C] dark:text-[#D4AF37] hover:scale-105 transition"
+              className="p-1.5 sm:p-2 rounded-xl bg-[#F3E8D2] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] text-[#5C4D3C] dark:text-[#D4AF37] hover:scale-105 transition shrink-0 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center"
               aria-label="Toggle Theme"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
               {mounted ? (
-                theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />
+                theme === 'dark' ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               ) : (
-                <div className="w-4 h-4" />
+                <div className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               )}
             </button>
 
@@ -279,18 +279,18 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenReport}
-              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] hover:bg-[#E4D5B7] dark:hover:bg-[#443525] text-[#231A12] dark:text-[#FFFDF7] border border-[#E4D5B7] dark:border-[#443525] transition"
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] hover:bg-[#E4D5B7] dark:hover:bg-[#443525] text-[#231A12] dark:text-[#FFFDF7] border border-[#E4D5B7] dark:border-[#443525] transition shrink-0"
             >
               <Download className="w-3.5 h-3.5 text-[#B87314]" />
               <span>{t('exportPdf', language)}</span>
             </button>
 
-            {/* Locked Premium Features Button */}
-            <div className="relative">
+            {/* Locked Premium Features Button (hidden on small mobile screens to prevent clipping) */}
+            <div className="relative hidden sm:block shrink-0">
               <button
                 type="button"
                 onClick={handleLockedClick}
-                className="flex items-center gap-1 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#8A7967] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] hover:text-[#5C4D3C] transition shadow-sm group"
+                className="flex items-center gap-1 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-[10.5px] sm:text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#8A7967] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] hover:text-[#5C4D3C] transition shadow-sm group shrink-0"
                 title={language === 'hi' ? 'प्रीमियम सुविधाएं (शीघ्र उपलब्ध)' : 'Premium Features (Coming Soon)'}
                 aria-label="Premium Features - Locked"
               >

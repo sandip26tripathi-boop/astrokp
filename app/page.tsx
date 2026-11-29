@@ -2,15 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import RulingPlanetsBar from '@/components/RulingPlanetsBar';
 import KundliForm from '@/components/KundliForm';
-import ChartViewer from '@/components/ChartViewer';
-import EventChecklist from '@/components/EventChecklist';
-import BTRWorkspace from '@/components/BTRWorkspace';
-import KPDataTable from '@/components/KPDataTable';
 import AstrologyChat from '@/components/AstrologyChat';
-import ReportView from '@/components/ReportView';
 import PanditJiIcon from '@/components/PanditJiIcon';
 import AutoRecoveryBoundary from '@/components/AutoRecoveryBoundary';
 import LegalModal, { LegalTab } from '@/components/LegalModal';
@@ -36,7 +32,62 @@ import {
   GraduationCap,
   BookOpen,
   Lock,
+  Phone,
+  Mail,
+  MessageSquare,
+  Loader2,
 } from 'lucide-react';
+
+// Code-split below-the-fold heavy computation & canvas components for 90%+ PageSpeed
+const ChartViewer = dynamic(() => import('@/components/ChartViewer'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-64 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+      <p>Loading Kundli Charts...</p>
+    </div>
+  ),
+});
+
+const EventChecklist = dynamic(() => import('@/components/EventChecklist'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+      <p>Loading Event Checklist...</p>
+    </div>
+  ),
+});
+
+const BTRWorkspace = dynamic(() => import('@/components/BTRWorkspace'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+      <p>Loading BTR Workspace...</p>
+    </div>
+  ),
+});
+
+const KPDataTable = dynamic(() => import('@/components/KPDataTable'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+      <p>Loading Cuspal Tables...</p>
+    </div>
+  ),
+});
+
+const ReportView = dynamic(() => import('@/components/ReportView'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-72 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl p-6 text-center text-xs text-[#8A7967]">
+      <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
+      <p>Preparing High-Precision PDF Report...</p>
+    </div>
+  ),
+});
 
 export default function Home() {
   const { kpMatrix, language } = useAstrologyStore();
@@ -145,7 +196,36 @@ export default function Home() {
           </AutoRecoveryBoundary>
         </div>
 
-        {/* Section 2: Astrological Calculations & Charts Suite (Hidden by default; opens on demand) */}
+        {/* Section 2: VedicWisdom AI Assistant (Chatbot - placed directly beneath Birth Details) */}
+        <div className="w-full space-y-4 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
+                <PanditJiIcon size={28} />
+                {language === 'hi' ? 'VedicWisdom (ज्योतिषीय परामर्श)' : 'VedicWisdom (Astrological Guidance)'}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E]">
+                {language === 'hi'
+                  ? 'अपनी जन्मकुंडली, ग्रहीय स्थिति, कस्पल सब-लॉर्ड एवं विंशोत्तरी दशा पर सीधे प्रश्न पूछें।'
+                  : 'Inquire directly against your computed planetary positions, D1 chart, Cusps, and Dasha periods.'}
+              </p>
+            </div>
+
+            <button
+              onClick={() => setShowReport(true)}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F3E8D2] hover:bg-[#E4D5B7] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] transition"
+            >
+              <Download className="w-3.5 h-3.5 text-[#B87314]" />
+              {t('exportPdf', language)}
+            </button>
+          </div>
+
+          <AutoRecoveryBoundary moduleName="AstrologyChat">
+            <AstrologyChat />
+          </AutoRecoveryBoundary>
+        </div>
+
+        {/* Section 3: Astrological Calculations & Charts Suite (Hidden by default; opens on demand) */}
         <div id="chart-viewer-section" className="w-full pt-1">
           <div
             onClick={() => setShowCalculations(!showCalculations)}
@@ -274,33 +354,6 @@ export default function Home() {
           )}
         </div>
 
-        {/* Section 4: VedicWisdom AI Assistant */}
-        <div className="w-full space-y-4 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
-                <PanditJiIcon size={28} />
-                {language === 'hi' ? 'VedicWisdom (ज्योतिषीय परामर्श)' : 'VedicWisdom (Astrological Guidance)'}
-              </h2>
-              <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E]">
-                Inquires against your computed planetary positions, D1 chart, Cusps, and Dasha periods.
-              </p>
-            </div>
-
-            <button
-              onClick={() => setShowReport(true)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F3E8D2] hover:bg-[#E4D5B7] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] transition"
-            >
-              <Download className="w-3.5 h-3.5 text-[#B87314]" />
-              {t('exportPdf', language)}
-            </button>
-          </div>
-
-          <AutoRecoveryBoundary moduleName="AstrologyChat">
-            <AstrologyChat />
-          </AutoRecoveryBoundary>
-        </div>
-
         {/* Section 5: Legal Disclaimer Box */}
         <div className="w-full pt-4">
           <div className="p-4 sm:p-5 rounded-2xl bg-[#F3E8D2]/40 dark:bg-[#1A140E]/60 border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FAF4E6] space-y-2 shadow-sm">
@@ -356,7 +409,7 @@ export default function Home() {
                     : 'Built upon years of rigorous research in classical Vedic, KP, and Parashari astrology alongside spatial energy dynamics (AstroVastu). Conceived by Sandeep K. Tripathi to bridge ancient astronomical mathematics with modern computational intelligence—delivering structured, logic-driven insights for strategic life and executive decisions.'}
                 </p>
 
-                {/* Expertise Badges */}
+                {/* Expertise Badges & Direct Contact */}
                 <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7]">
                   <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF7] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] shadow-sm flex items-center gap-1">
                     <span>🔭</span>
@@ -370,6 +423,33 @@ export default function Home() {
                     <span>📈</span>
                     <span>{language === 'hi' ? 'वेल्थ एवं बिज़नेस ग्रोथ' : 'Wealth & Business Growth'}</span>
                   </span>
+                </div>
+
+                {/* Direct Contact Links */}
+                <div className="pt-3 border-t border-[#E4D5B7]/60 dark:border-[#443525]/60 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs">
+                  <a
+                    href="tel:+919039757766"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] font-semibold transition shadow-sm active:scale-95"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#B87314]" />
+                    <span>+91 9039757766</span>
+                  </a>
+                  <a
+                    href="https://wa.me/919039757766"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#4A6B53] text-[#231A12] dark:text-[#FFFDF7] font-semibold transition shadow-sm active:scale-95"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5 text-[#4A6B53]" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href="mailto:ask.sandeepktripathi@gmail.com"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] font-semibold transition shadow-sm active:scale-95"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#B87314]" />
+                    <span>ask.sandeepktripathi@gmail.com</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -506,6 +586,14 @@ export default function Home() {
               className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
             >
               {language === 'hi' ? 'अस्वीकरण (Disclaimer)' : 'Disclaimer'}
+            </button>
+            <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
+            <button
+              type="button"
+              onClick={() => openLegalModal('contact')}
+              className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition font-semibold"
+            >
+              {language === 'hi' ? 'संपर्क करें (Contact Us)' : 'Contact Us'}
             </button>
           </div>
         </div>
