@@ -127,12 +127,16 @@ export function calculateAyanamsa(julianDay: number, type: AyanamsaType = 'KP_NE
     // Precession approx 50.2388475" / year = 0.013955235° / year
     const diffYears = year - 1900.0;
     return 22.3755 + (diffYears * 50.2388475) / 3600.0;
+  } else if (type === 'RAMAN') {
+    // B.V. Raman Ayanamsa: On 1900.0 Raman was approx 21° 00' 40" = 21.011111°
+    const diffYears = year - 1900.0;
+    return 21.011111 + (diffYears * 50.2388475) / 3600.0;
   } else if (type === 'KP_OLD') {
     // KP Old Ayanamsa
     const diffYears = year - 1900.0;
     return 22.361111 + (diffYears * 50.2388475) / 3600.0;
   } else {
-    // Lahiri (Chitra Paksha) Ayanamsa
+    // Lahiri (Chitrapaksha — Standard Vedic) Ayanamsa
     return 23.85694 + (T * 1.396971) + (T * T * 0.000308);
   }
 }

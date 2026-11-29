@@ -695,11 +695,13 @@ export default function AstrologyChat() {
           <PanditJiIcon size={40} />
           <div>
             <h3 className="text-base sm:text-lg font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
-              {language === 'hi' ? 'VedicWisdom (ज्योतिषीय परामर्श)' : 'VedicWisdom (Vedic AI Consult)'}
+              {language === 'hi' ? 'वैदिकविज़डम AI मार्गदर्शक' : 'VedicWisdom AI Guide'}
               <span className="w-2 h-2 rounded-full bg-[#4A6B53] animate-pulse" />
             </h3>
             <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E]">
-              {language === 'hi' ? 'वैदिक, पराशरी एवं नक्षत्र आधारित प्रामाणिक फलादेश' : 'Vedic & Parashari Astrological Guidance'}
+              {language === 'hi'
+                ? 'शास्त्रीय ज्योतिष नियमों पर आधारित विश्लेषणात्मक AI सहायक।'
+                : 'AI-powered analytical assistant based on classical Jyotish rules.'}
             </p>
           </div>
         </div>
@@ -832,8 +834,8 @@ export default function AstrologyChat() {
                     index === 0 &&
                       (msg.content.includes('Gemini Astro') || msg.content.includes('VedicWisdom'))
                       ? language === 'hi'
-                        ? 'नमस्ते! मैं VedicWisdom हूँ। आप क्या मार्गदर्शन चाहते हैं?'
-                        : 'Namaste! I am VedicWisdom. How may I guide you today?'
+                        ? 'नमस्ते! मैं वैदिकविज़डम AI मार्गदर्शक हूँ। आप अपनी कुंडली के बारे में क्या जानना चाहते हैं?'
+                        : 'Namaste! I am VedicWisdom AI Guide. How may I assist with your birth chart today?'
                       : msg.content,
                     (q) => handleSend(q)
                   )
@@ -871,7 +873,7 @@ export default function AstrologyChat() {
             <PanditJiIcon size={28} />
             <div className="bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl p-3 sm:p-3.5 text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E] flex items-center gap-2 border border-[#E4D5B7] dark:border-[#443525]">
               <Sparkles className="w-4 h-4 text-[#B87314] animate-spin" />
-              <span>{language === 'hi' ? 'VedicWisdom गणना कर रहे हैं...' : 'VedicWisdom is evaluating kundli coordinates...'}</span>
+              <span>{language === 'hi' ? 'वैदिकविज़डम AI गणना कर रहा है...' : 'VedicWisdom AI Guide is evaluating kundli coordinates...'}</span>
             </div>
           </div>
         )}

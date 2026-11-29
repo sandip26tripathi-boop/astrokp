@@ -38,7 +38,17 @@ export function getKPAyanamsha(date: Date): number {
 }
 
 /**
- * 3. KP Old Ayanamsha
+ * 3. Raman Ayanamsha (B.V. Raman Standard)
+ * Epoch J2000.0 = 22° 24' 34.0" = 22.4094444°
+ * Annual precession: 50.2388475" / year
+ */
+export function getRamanAyanamsha(date: Date): number {
+  const t = Astronomy.MakeTime(date).ut / 36525.0;
+  return 22.4094444 + (5023.88475 * t) / 3600.0;
+}
+
+/**
+ * 4. KP Old Ayanamsha
  * Epoch J2000.0 = 23° 46' 07" = 23.76861111°
  */
 export function getKPOldAyanamsha(date: Date): number {
@@ -350,6 +360,8 @@ export function calculateAccurateKundli(
   let ayanamsha: number;
   if (mode === 'LAHIRI') {
     ayanamsha = getLahiriAyanamsha(utcDate);
+  } else if (mode === 'RAMAN') {
+    ayanamsha = getRamanAyanamsha(utcDate);
   } else if (mode === 'KP_OLD') {
     ayanamsha = getKPOldAyanamsha(utcDate);
   } else {

@@ -116,10 +116,10 @@ export default function LegalModal({
                 <ShieldCheck className="w-4 h-4 text-[#B87314]" />
                 <span>{isHi ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy'}</span>
               </h4>
-              <p>
+              <p className="font-medium text-[#231A12] dark:text-[#FFFDF7]">
                 {isHi
-                  ? 'VedicWisdom (vedicwisdom.world) पर आपकी व्यक्तिगत गोपनीयता हमारे लिए सर्वोच्च प्राथमिकता है। उपयोगकर्ता की जन्म तिथि, जन्म समय, जन्म स्थान तथा सहेजी गई कुंडलियाँ केवल व्यक्तिगत ज्योतिषीय फलादेश एवं सटीक कस्पल विश्लेषण उत्पन्न करने हेतु उनके सुरक्षित निजी खाते में संग्रहीत की जाती हैं।'
-                  : 'At VedicWisdom (vedicwisdom.world), your personal privacy is our utmost priority. User birth details (date, time, place of birth) and saved Kundlis are stored securely under their private authenticated account solely to generate personalized astrological calculations and precise cuspal insights.'}
+                  ? '🔒 आपका जन्म विवरण केवल आपकी कुंडली सुरक्षित रखने और विश्लेषण उत्पन्न करने हेतु आपके निजी Google खाते (Firebase) में सुरक्षित रहता है। यह डेटा सत्र के दौरान Google Gemini AI द्वारा प्रोसेस होता है और कभी भी किसी तीसरे पक्ष को बेचा या साझा नहीं किया जाता है।'
+                  : '🔒 Your birth details are stored securely in your private Google-authenticated account (Firebase) solely to save your charts and generate your requested analysis. Birth data is processed via Google Gemini AI for your session and is never sold or shared with third parties.'}
               </p>
               <div className="p-3.5 rounded-xl bg-[#F3E8D2]/60 dark:bg-[#2A1F16]/60 border border-[#E4D5B7] dark:border-[#443525] space-y-1.5 text-xs">
                 <p className="font-semibold text-[#231A12] dark:text-[#FFFDF7]">
@@ -210,8 +210,8 @@ export default function LegalModal({
                   </h5>
                   <p className="text-xs font-semibold text-[#B87314] dark:text-[#D4AF37]">
                     {isHi
-                      ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता | वेल्थ एवं बिज़नेस ग्रोथ आर्किटेक्ट'
-                      : 'Sandeep K. Tripathi — Astro-Vastu Researcher | Wealth & Business Growth Architect'}
+                      ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता एवं ऐप्लिकेशन डेवलपर (शिक्षा एवं शास्त्रीय ज्योतिष/केपी अनुसंधान में २५+ वर्षों का अनुभव)'
+                      : 'Sandeep K. Tripathi — Astro-Vastu Researcher & Application Developer (25+ years in education & classical Jyotish/KP research)'}
                   </p>
                 </div>
 

@@ -1,4 +1,4 @@
-export type AyanamsaType = 'KP_NEW' | 'KP_OLD' | 'LAHIRI';
+export type AyanamsaType = 'LAHIRI' | 'KP_NEW' | 'RAMAN' | 'KP_OLD';
 export type Language = 'en' | 'hi';
 
 export interface ChartInput {

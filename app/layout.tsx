@@ -11,25 +11,7 @@ export const metadata: Metadata = {
   },
   description:
     'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.',
-  keywords: [
-    'VedicWisdom',
-    'Personal AI Astrologer',
-    'Ancient Jyotish Wisdom',
-    'Modern AI Precision',
-    'Exact Event Timing Astrology',
-    'KP Astrology Online',
-    'Precise Kundli Analysis',
-    'Parashari Jyotish AI',
-    'Online Astrology Consultation',
-    'Vedic Astrology',
-    'Kundli Generator',
-    'Janam Kundali',
-    'Vimshottari Dasha',
-    'Placidus Cusps',
-    'Bhava Chalit Kundli',
-    'Gochar Transit Today',
-  ],
-  authors: [{ name: 'Sandeep K. Tripathi — Astro-Vastu Researcher | Wealth & Business Growth Architect' }],
+  authors: [{ name: 'Sandeep K. Tripathi — Astro-Vastu Researcher & Application Developer' }],
   creator: 'VedicWisdom',
   publisher: 'VedicWisdom',
   alternates: {
@@ -54,7 +36,7 @@ export const metadata: Metadata = {
     siteName: 'VedicWisdom',
     images: [
       {
-        url: '/images/pandit-ji.jpg',
+        url: '/images/sandeep-tripathi.jpg',
         width: 800,
         height: 800,
         alt: 'VedicWisdom - Ancient Jyotish Wisdom, Modern AI Precision',
@@ -69,7 +51,7 @@ export const metadata: Metadata = {
     title: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
     description:
       'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.',
-    images: ['/images/pandit-ji.jpg'],
+    images: ['/images/sandeep-tripathi.jpg'],
   },
   category: 'Astrology & Horoscope',
 };

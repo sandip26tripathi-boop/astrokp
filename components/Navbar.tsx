@@ -284,25 +284,6 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
               <Download className="w-3.5 h-3.5 text-[#B87314]" />
               <span>{t('exportPdf', language)}</span>
             </button>
-
-            {/* Locked Premium Features Button (hidden on small mobile screens to prevent clipping) */}
-            <div className="relative hidden sm:block shrink-0">
-              <button
-                type="button"
-                onClick={handleLockedClick}
-                className="flex items-center gap-1 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-[10.5px] sm:text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#8A7967] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] hover:text-[#5C4D3C] transition shadow-sm group shrink-0"
-                title={language === 'hi' ? 'प्रीमियम सुविधाएं (शीघ्र उपलब्ध)' : 'Premium Features (Coming Soon)'}
-                aria-label="Premium Features - Locked"
-              >
-                <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#B87314] group-hover:scale-110 transition-transform" />
-                <span className="hidden md:inline font-medium">
-                  {language === 'hi' ? 'प्रीमियम' : 'Premium'}
-                </span>
-                <span className="text-[8.5px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold uppercase tracking-wider">
-                  Soon
-                </span>
-              </button>
-            </div>
           </div>
         </div>
 

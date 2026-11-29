@@ -8,14 +8,20 @@ import { MapPin, ChevronDown, ChevronUp, RefreshCw } from 'lucide-react';
 
 export default function RulingPlanetsBar() {
   const { input, language } = useAstrologyStore();
-  const [liveRP, setLiveRP] = useState<RulingPlanets | null>(null);
+  const [liveRP, setLiveRP] = useState<RulingPlanets | null>(() => {
+    try {
+      return getLiveRulingPlanets(28.6139, 77.209, 5.5);
+    } catch {
+      return null;
+    }
+  });
   const [isExpanded, setIsExpanded] = useState(false);
   const [currentTime, setCurrentTime] = useState<string>('');
   const [mounted, setMounted] = useState(false);
 
   const refreshLiveRP = () => {
-    const lat = input.latitude || 21.90;
-    const lng = input.longitude || 77.90;
+    const lat = input.latitude || 28.6139;
+    const lng = input.longitude || 77.209;
     const tz = input.timezone || 5.5;
     const rp = getLiveRulingPlanets(lat, lng, tz);
     setLiveRP(rp);
@@ -34,9 +40,9 @@ export default function RulingPlanetsBar() {
       <div className="w-full bg-[#231A12] text-[#FFFDF7] border-b border-[#D4AF37]/30 px-3 py-2 min-h-[40px] box-border flex items-center justify-between text-xs overflow-visible">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#4A6B53]/25 text-[#7CAE89] border border-[#4A6B53]/40 text-[9px] font-bold uppercase tracking-wider">
-            <span>LIVE RP</span>
+            <span>{language === 'hi' ? 'शासक ग्रह' : 'Ruling Planets'}</span>
           </div>
-          <span className="text-[#8A7967] text-[10px] font-mono">Syncing live planetary clock...</span>
+          <span className="text-[#8A7967] text-[10px] font-mono">{language === 'hi' ? 'खगोलीय गणना सक्रिय...' : 'Live Astro Clock Active'}</span>
         </div>
       </div>
     );
@@ -53,7 +59,7 @@ export default function RulingPlanetsBar() {
         <div className="flex items-center gap-1.5 shrink-0">
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#4A6B53]/25 text-[#7CAE89] border border-[#4A6B53]/40 text-[9px] font-bold uppercase tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-[#7CAE89] animate-ping" />
-            <span>RP HUD</span>
+            <span>{language === 'hi' ? 'शासक ग्रह' : 'Ruling Planets'}</span>
           </div>
 
           <div className="hidden sm:flex items-center gap-1 text-[#D8C39E] text-[11px] font-mono">

@@ -307,10 +307,10 @@ export default function ChartViewer() {
           </h3>
           <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] font-semibold border border-[#E4D5B7] dark:border-[#443525]">
             {chartMode === 'dual'
-              ? (language === 'hi' ? 'D1 लग्न + भाव चलित (Dual)' : 'D1 Lagna + Bhava Chalit')
+              ? (language === 'hi' ? 'D1 राशि चक्र + केपी भाव चार्ट' : 'D1 Rashi + KP Bhava Chart')
               : chartMode === 'rashi'
-              ? (language === 'hi' ? 'D1 लग्न कुंडली' : 'D1 Lagna Chart')
-              : (language === 'hi' ? 'भाव चलित कुंडली' : 'Bhava Chalit Chart')}
+              ? (language === 'hi' ? 'D1 राशि चक्र (वैदिक लग्न चार्ट)' : 'D1 Rashi (Vedic Lagna Chart)')
+              : (language === 'hi' ? 'केपी प्लासिडस कस्प्स एवं भाव चार्ट' : 'KP Placidus House Cusps & Bhava Chart')}
           </span>
         </div>
 
@@ -327,7 +327,7 @@ export default function ChartViewer() {
                   : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
               }`}
             >
-              {language === 'hi' ? 'दोनों (D1 + भाव चलित)' : 'Dual View'}
+              {language === 'hi' ? 'दोनों (D1 + केपी भाव)' : 'Dual View'}
             </button>
             <button
               type="button"
@@ -338,7 +338,7 @@ export default function ChartViewer() {
                   : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
               }`}
             >
-              D1 Lagna
+              {language === 'hi' ? 'D1 राशि चक्र' : 'D1 Rashi'}
             </button>
             <button
               type="button"
@@ -349,7 +349,7 @@ export default function ChartViewer() {
                   : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
               }`}
             >
-              Bhava Chalit
+              {language === 'hi' ? 'केपी भाव चार्ट' : 'KP Bhava Chart'}
             </button>
           </div>
 
@@ -391,7 +391,7 @@ export default function ChartViewer() {
               <div className="w-full flex items-center justify-between mb-3 px-1">
                 <span className="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-amber-500" />
-                  D1 लग्न / राशि कुंडली (Vedic D1 Lagna Chart)
+                  {language === 'hi' ? 'D1 राशि चक्र (वैदिक लग्न चार्ट)' : 'D1 Rashi (Vedic Lagna Chart)'}
                 </span>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                   Lagna: {ascCusp.signName}
@@ -419,12 +419,12 @@ export default function ChartViewer() {
               </div>
             </div>
 
-            {/* Chart 2: Bhava Chalit Chart */}
-            <div className="flex flex-col items-center p-3 sm:p-4 rounded-2xl bg-slate-50/50 dark:bg-slate-900/40 border border-amber-500/20">
+            {/* Chart 2: KP Placidus House Cusps & Bhava Chart */}
+            <div className="flex flex-col items-center p-3 sm:p-4 rounded-2xl bg-[#FAF4E6]/50 dark:bg-[#1A140E]/60 border border-[#E4D5B7] dark:border-[#443525]">
               <div className="w-full flex items-center justify-between mb-3 px-1">
                 <span className="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                   <Compass className="w-4 h-4 text-amber-500" />
-                  भाव चलित / कस्पल कुंडली (Bhava Chalit Chart)
+                  {language === 'hi' ? 'केपी प्लासिडस कस्प्स एवं भाव चार्ट' : 'KP Placidus House Cusps & Bhava Chart'}
                 </span>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                   Placidus Cusps

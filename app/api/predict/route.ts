@@ -158,8 +158,8 @@ export async function POST(req: NextRequest) {
     // Strict Astrology Guardrail: Reject non-astrology / bot inquiries
     if (!isAstrologicalQuery(currentQuestion)) {
       const redirectMsg = isEnglish
-        ? '🙏 **Namaste!**\n\nI am **VedicWisdom**, dedicated exclusively to authentic Vedic Astrology, Placidus Cuspal Sub-Lord analysis, and Janma Kundli guidance.\n\nKindly ask questions pertaining to your birth chart, life destiny, career, marriage, health, finances, dasha periods, or astrological remedies.'
-        : '🙏 **सादर अभिवादन!**\n\nमैं **VedicWisdom** केवल प्रामाणिक वैदिक ज्योतिष, कस्पल नक्षत्र गणना एवं जन्मकुंडली विश्लेषण के लिए समर्पित हूँ।\n\nकृपया अपने जीवन, भविष्य, करियर, नौकरी, व्यवसाय, विवाह, स्वास्थ्य, आर्थिक स्थिति, ग्रह शांति अथवा तात्कालिक गोचर से संबंधित ज्योतिषीय प्रश्न पूछें।';
+        ? '🙏 **Namaste!**\n\nI am **VedicWisdom AI Guide**, an AI-powered analytical assistant based on classical Jyotish rules and KP Placidus Cuspal Sub-Lord analysis.\n\nKindly ask questions pertaining to your birth chart, life destiny, career, marriage, health, finances, dasha periods, or astrological remedies.'
+        : '🙏 **सादर अभिवादन!**\n\nमैं **वैदिकविज़डम AI मार्गदर्शक (VedicWisdom AI Guide)** शास्त्रीय वैदिक ज्योतिष एवं केपी (KP) कस्पल नक्षत्र गणना पर आधारित विश्लेषणात्मक AI सहायक हूँ।\n\nकृपया अपने जीवन, भविष्य, करियर, नौकरी, व्यवसाय, विवाह, स्वास्थ्य, आर्थिक स्थिति, ग्रह शांति अथवा तात्कालिक गोचर से संबंधित ज्योतिषीय प्रश्न पूछें।';
 
       return NextResponse.json({
         reply: redirectMsg,
@@ -397,7 +397,13 @@ export async function POST(req: NextRequest) {
       return `| Cusp ${hNum} | ${degreeStr} | ${c.signName} | ${c.signLord} | ${nakStr} | ${c.starLord} | ${c.subLord} |`;
     }).join('\n');
 
-    const masterSystemPrompt = `You are "VedicWisdom", a sharp, perceptive, and deeply knowledgeable Indian Astrologer sitting face-to-face with a client.
+    const masterSystemPrompt = `You are "VedicWisdom AI Guide" (वैदिकविज़डम AI मार्गदर्शक), an advanced AI-powered analytical assistant based strictly on classical Jyotish rules, ephemeris calculations, and Krishnamurti Padhdhati (KP) sub-lord principles.
+
+### ETHICAL GUARDRAILS ON SENSITIVE TOPICS (HEALTH, LEGAL & HIGH-STAKES FINANCE):
+Whenever the client asks about health/medical conditions, legal proceedings/court cases, or high-stakes financial/speculative decisions:
+- Always maintain a calm, responsible, and balanced tone.
+- Along with astrological timing and cuspal significations (e.g. 1-5-11 for health recovery vs 6-8-12; 6-11 for litigation success), seamlessly include a calm, responsible note encouraging professional consultation (e.g., advising consultation with licensed medical doctors for health, certified legal counsel for court matters, and qualified financial planners for major investments).
+- Never claim to replace professional medical treatment, legal counsel, or certified financial audits.
 
 ### MANDATORY GROUNDING RULE (ZERO HALLUCINATION):
 Never compute or guess any planet's or cusp's Sign Lord, Star Lord (Nakshatra Lord), or Sub-Lord from memory. You MUST read every planet's and cusp's Sign Lord, Star Lord, and Sub-Lord strictly and verbatim from the provided VERIFIED_KP_CALCULATION_TABLE below.

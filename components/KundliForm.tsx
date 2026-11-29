@@ -167,22 +167,31 @@ export default function KundliForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!localInput.dateOfBirth || !localInput.timeOfBirth || !cityQuery.trim()) {
+    if (!localInput.dateOfBirth || !localInput.timeOfBirth) {
       alert(
         language === 'hi'
-          ? 'कृपया अपनी जन्म तिथि, जन्म समय एवं जन्म स्थान भरें।'
-          : 'Please enter Date of Birth, Time of Birth, and Birth Place.'
+          ? 'कृपया अपनी जन्म तिथि एवं जन्म समय भरें।'
+          : 'Please enter Date of Birth and Time of Birth.'
+      );
+      return;
+    }
+
+    if (!cityQuery.trim() && !localInput.placeName) {
+      alert(
+        language === 'hi'
+          ? 'कृपया अपना जन्म स्थान खोजें अथवा "Use Current GPS Location" पर क्लिक करें।'
+          : 'Please search your Birth Place or click "Use Current GPS Location".'
       );
       return;
     }
 
     const rawWhatsapp = (localInput.whatsapp || localInput.phone || '').trim();
     const digitsOnly = rawWhatsapp.replace(/\D/g, '');
-    if (!digitsOnly || digitsOnly.length < 10) {
+    if (rawWhatsapp && digitsOnly.length < 10) {
       alert(
         language === 'hi'
-          ? 'कृपया एक मान्य व्हाट्सएप नंबर (उदा. +91 9876543210) दर्ज करें।'
-          : 'Please enter a valid WhatsApp number (e.g. +91 9876543210).'
+          ? 'यदि आप व्हाट्सएप नंबर दर्ज कर रहे हैं, तो कृपया एक मान्य १० अंकों का नंबर भरें।'
+          : 'If entering a WhatsApp number, please enter a valid 10-digit number.'
       );
       return;
     }
@@ -371,18 +380,20 @@ export default function KundliForm() {
           <div>
             <label className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-[#4A6B53]" />
-              <span>{language === 'hi' ? 'व्हाट्सएप नंबर' : 'WhatsApp'}</span>
-              <span className="text-[#B87314]">*</span>
+              <span>
+                {language === 'hi'
+                  ? 'व्हाट्सएप नंबर (वैकल्पिक)'
+                  : 'WhatsApp Number (Optional — for report updates)'}
+              </span>
             </label>
             <input
               type="tel"
-              required
               value={localInput.whatsapp || ''}
               onChange={(e) => {
                 const val = e.target.value;
                 setLocalInput({ ...localInput, whatsapp: val, phone: val });
               }}
-              placeholder={language === 'hi' ? '+91 9876543210' : '+91 9876543210'}
+              placeholder={language === 'hi' ? '+91 9876543210 (वैकल्पिक)' : '+91 9876543210 (Optional)'}
               className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] font-mono transition"
             />
           </div>
@@ -474,8 +485,8 @@ export default function KundliForm() {
               onFocus={() => setShowCityDropdown(true)}
               placeholder={
                 language === 'hi'
-                  ? 'जन्म स्थान खोजें (उदा. दिल्ली, मुंबई, इंदौर, भोपाल, लखनऊ, लंदन...)'
-                  : 'Search ANY city, town or village (e.g. Delhi, Mumbai, London)...'
+                  ? 'शहर, कस्बा या गाँव खोजें (उदा. मुंबई, दिल्ली, इंदौर, भोपाल, लखनऊ)...'
+                  : 'Search city, town, or village (e.g. Mumbai, Delhi, London)...'
               }
               className="w-full pl-10 pr-10 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
             />
@@ -519,8 +530,16 @@ export default function KundliForm() {
           )}
           {/* Active coordinates status badge */}
           <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#5C4D3C] dark:text-[#D8C39E] font-mono">
-            <span>📍 Lat: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.latitude).toFixed(2)}°</strong>, Lon: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.longitude).toFixed(2)}°</strong>, TZ: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.timezone) >= 0 ? `+${localInput.timezone}` : localInput.timezone}</strong></span>
-            <span className="text-[10px] text-[#4A6B53] font-semibold flex items-center gap-1">✓ Active Coordinates</span>
+            {Number(localInput.latitude) !== 0 || Number(localInput.longitude) !== 0 ? (
+              <>
+                <span>📍 Lat: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.latitude).toFixed(2)}°</strong>, Lon: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.longitude).toFixed(2)}°</strong>, TZ: <strong className="text-[#B87314] dark:text-[#D4AF37]">{Number(localInput.timezone) >= 0 ? `+${localInput.timezone}` : localInput.timezone}</strong></span>
+                <span className="text-[10px] text-[#4A6B53] font-semibold flex items-center gap-1">✓ {language === 'hi' ? 'सक्रिय निर्देशांक' : 'Active Coordinates'}</span>
+              </>
+            ) : (
+              <span className="text-[#C2592B] dark:text-amber-400 font-sans text-xs">
+                {language === 'hi' ? '⚠️ कृपया शहर खोजें या "Use Current GPS Location" चुनें' : '⚠️ Please search city or click "Use Current GPS Location"'}
+              </span>
+            )}
           </div>
         </div>
 
@@ -531,7 +550,8 @@ export default function KundliForm() {
             <input
               type="number"
               step="0.0001"
-              value={localInput.latitude}
+              value={localInput.latitude || ''}
+              placeholder="0.0000"
               onChange={(e) =>
                 setLocalInput({ ...localInput, latitude: parseFloat(e.target.value) || 0 })
               }
@@ -543,7 +563,8 @@ export default function KundliForm() {
             <input
               type="number"
               step="0.0001"
-              value={localInput.longitude}
+              value={localInput.longitude || ''}
+              placeholder="0.0000"
               onChange={(e) =>
                 setLocalInput({ ...localInput, longitude: parseFloat(e.target.value) || 0 })
               }
@@ -555,7 +576,7 @@ export default function KundliForm() {
             <input
               type="number"
               step="0.25"
-              value={localInput.timezone}
+              value={localInput.timezone || 5.5}
               onChange={(e) =>
                 setLocalInput({ ...localInput, timezone: parseFloat(e.target.value) || 0 })
               }
@@ -576,11 +597,11 @@ export default function KundliForm() {
               onChange={(e) =>
                 setLocalInput({ ...localInput, ayanamsa: e.target.value as AyanamsaType })
               }
-              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+              className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition font-medium"
             >
-              <option value="KP_NEW">{t('kpNewAyanamsa', language)}</option>
-              <option value="KP_OLD">{t('kpOldAyanamsa', language)}</option>
               <option value="LAHIRI">{t('lahiriAyanamsa', language)}</option>
+              <option value="KP_NEW">{t('kpNewAyanamsa', language)}</option>
+              <option value="RAMAN">{t('ramanAyanamsa', language)}</option>
             </select>
           </div>
 
@@ -651,6 +672,18 @@ export default function KundliForm() {
             </>
           )}
         </button>
+
+        {/* Subtle Plain-Language Privacy & Data Storage Disclosure */}
+        <div className="mt-3 text-center">
+          <p className="text-[11px] sm:text-xs text-[#8A7967] dark:text-[#A89886] leading-relaxed max-w-2xl mx-auto flex items-center justify-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#4A6B53] shrink-0" />
+            <span>
+              {language === 'hi'
+                ? '🔒 आपका जन्म विवरण केवल आपकी कुंडली सुरक्षित रखने और विश्लेषण उत्पन्न करने हेतु आपके निजी Google खाते (Firebase) में सुरक्षित रहता है। यह डेटा सत्र के दौरान Google Gemini AI द्वारा प्रोसेस होता है और कभी भी किसी तीसरे पक्ष को बेचा या साझा नहीं किया जाता है।'
+                : '🔒 Your birth details are stored securely in your private Google-authenticated account (Firebase) solely to save your charts and generate your requested analysis. Birth data is processed via Google Gemini AI for your session and is never sold or shared with third parties.'}
+            </span>
+          </p>
+        </div>
       </form>
 
       <SavedKundlisModal isOpen={showVaultModal} onClose={() => setShowVaultModal(false)} />

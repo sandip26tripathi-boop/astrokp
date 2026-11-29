@@ -89,9 +89,14 @@ const ReportView = dynamic(() => import('@/components/ReportView'), {
   ),
 });
 
+const SampleAnalysisModal = dynamic(() => import('@/components/SampleAnalysisModal'), {
+  ssr: false,
+});
+
 export default function Home() {
   const { kpMatrix, language } = useAstrologyStore();
   const [showReport, setShowReport] = useState(false);
+  const [showSampleModal, setShowSampleModal] = useState(false);
   const [showCalculations, setShowCalculations] = useState(false);
   const [activeCalcTab, setActiveCalcTab] = useState<'chart' | 'events' | 'matrix' | 'btr'>('chart');
   const [legalModalOpen, setLegalModalOpen] = useState(false);
@@ -133,17 +138,16 @@ export default function Home() {
 
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-10">
-        {/* Semantic Server-Rendered Crawler Header for Googlebot & SEO Crawlers */}
-        <section className="sr-only" aria-label="SEO Summary">
-          <h1>VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision</h1>
-          <h2>Personal AI Astrologer | Exact Event Timing &amp; Kundli</h2>
+        {/* Semantic Server-Rendered Crawler Summary for Googlebot & SEO Crawlers */}
+        <div className="sr-only" aria-label="SEO Summary">
+          <h2>Personal AI Astrologer | Authentic Ephemeris Calculations &amp; Kundli</h2>
           <p>
             Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.
           </p>
           <p>
-            सटीक खगोलीय गणना, कस्पल सब-लॉर्ड विश्लेषण एवं वास्तविक समय गोचर आधारित प्रामाणिक ज्योतिषीय मार्गदर्शन।
+            सटीक खगोलीय गणना और शास्त्रीय वैदिक एवं केपी (KP) विश्लेषण।
           </p>
-        </section>
+        </div>
 
         {/* Hero Section */}
         <div className="text-center space-y-2.5 sm:space-y-4 max-w-3xl mx-auto pt-1 sm:pt-2">
@@ -168,24 +172,32 @@ export default function Home() {
 
           <p className="text-sm sm:text-base text-[#5C4D3C] dark:text-[#D8C39E] max-w-2xl mx-auto leading-relaxed px-1">
             {language === 'hi'
-              ? 'वैदिक लग्न चक्र, भाव चलित, विंशोत्तरी महादशा-अंतर्दशा एवं वास्तविक गोचर आधारित १००% प्रामाणिक विश्लेषण व VedicWisdom फलादेश।'
-              : 'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.'}
+              ? 'सटीक खगोलीय गणना और शास्त्रीय वैदिक एवं केपी (KP) विश्लेषण आधारित VedicWisdom फलादेश।'
+              : 'Authentic Ephemeris Calculations & Rule-Based Vedic/KP Insights powered by VedicWisdom.'}
           </p>
 
-          {/* Quick Metrics Bar */}
-          <div className="pt-1 sm:pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-medium text-[#5C4D3C] dark:text-[#D8C39E]">
+          {/* Quick Metrics Bar & Sample Analysis Trigger */}
+          <div className="pt-2 sm:pt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-[#5C4D3C] dark:text-[#D8C39E]">
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B87314]" />
               <span>{language === 'hi' ? 'वैदिक अयनांश' : 'Vedic Ayanamsa'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B87314]" />
-              <span>{language === 'hi' ? 'लग्न व भाव चलित' : 'D1 & Bhava Chalit'}</span>
+              <span>{language === 'hi' ? 'लग्न व भाव कस्प्स' : 'D1 & Bhava Cusps'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B87314]" />
-              <span>{language === 'hi' ? 'VedicWisdom परामर्श' : 'VedicWisdom Voice'}</span>
+              <span>{language === 'hi' ? 'वैदिकविज़डम AI मार्गदर्शक' : 'VedicWisdom AI Guide'}</span>
             </div>
+            <button
+              type="button"
+              onClick={() => setShowSampleModal(true)}
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B87314]/10 hover:bg-[#B87314]/20 border border-[#B87314]/30 text-[#B87314] dark:text-[#D4AF37] font-bold text-xs transition active:scale-95 shadow-sm"
+            >
+              <span>👁️</span>
+              <span>{language === 'hi' ? 'उदाहरण विश्लेषण देखें' : 'View Sample Analysis'}</span>
+            </button>
           </div>
         </div>
 
@@ -202,12 +214,12 @@ export default function Home() {
             <div>
               <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-2">
                 <PanditJiIcon size={28} />
-                {language === 'hi' ? 'VedicWisdom (ज्योतिषीय परामर्श)' : 'VedicWisdom (Astrological Guidance)'}
+                {language === 'hi' ? 'वैदिकविज़डम AI मार्गदर्शक' : 'VedicWisdom AI Guide'}
               </h2>
               <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E]">
                 {language === 'hi'
-                  ? 'अपनी जन्मकुंडली, ग्रहीय स्थिति, कस्पल सब-लॉर्ड एवं विंशोत्तरी दशा पर सीधे प्रश्न पूछें।'
-                  : 'Inquire directly against your computed planetary positions, D1 chart, Cusps, and Dasha periods.'}
+                  ? 'शास्त्रीय ज्योतिष नियमों पर आधारित विश्लेषणात्मक AI सहायक।'
+                  : 'AI-powered analytical assistant based on classical Jyotish rules.'}
               </p>
             </div>
 
@@ -245,8 +257,8 @@ export default function Home() {
                 </h2>
                 <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E] mt-0.5">
                   {language === 'hi'
-                    ? 'D1 लग्न चक्र, भाव चलित, ग्रह स्थितियां, कस्पल सब-लॉर्ड एवं इवेंट टाइमिंग स्कोर देखने के लिए खोलें'
-                    : 'Click to view D1 Lagna, Bhava Chalit, Placidus Cusps, Planet Longitudes & Event Verification'}
+                    ? 'D1 राशि चक्र, केपी प्लासिडस कस्प्स, ग्रह स्थितियां एवं इवेंट वेरिफिकेशन देखने के लिए खोलें'
+                    : 'Click to view D1 Rashi, KP Placidus Cusps, Planet Longitudes & Event Verification'}
                 </p>
               </div>
             </div>
@@ -280,7 +292,7 @@ export default function Home() {
                     }`}
                   >
                     <Compass className="w-4 h-4" />
-                    <span>{language === 'hi' ? 'कुंडली चक्र (D1 & भाव चलित)' : 'Kundli Charts (D1 & Bhava)'}</span>
+                    <span>{language === 'hi' ? 'D1 राशि व केपी भाव चार्ट' : 'D1 Rashi & KP Bhava Charts'}</span>
                   </button>
 
                   <button
@@ -399,8 +411,13 @@ export default function Home() {
                 </h3>
                 <p className="text-xs sm:text-sm font-semibold text-[#B87314] dark:text-[#D4AF37] tracking-wide">
                   {language === 'hi'
-                    ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता | वेल्थ एवं बिज़नेस ग्रोथ आर्किटेक्ट'
-                    : 'Sandeep K. Tripathi — Astro-Vastu Researcher | Wealth & Business Growth Architect'}
+                    ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता एवं ऐप्लिकेशन डेवलपर'
+                    : 'Sandeep K. Tripathi — Astro-Vastu Researcher & Application Developer'}
+                </p>
+                <p className="text-[11px] sm:text-xs text-[#8A7967] dark:text-[#A89886] font-medium">
+                  {language === 'hi'
+                    ? '(शिक्षा एवं शास्त्रीय ज्योतिष/केपी अनुसंधान में २५+ वर्षों का अनुभव)'
+                    : '(25+ years in education & classical Jyotish/KP research)'}
                 </p>
 
                 <p className="text-sm sm:text-base text-[#231A12] dark:text-[#FAF4E6] leading-relaxed max-w-3xl">
@@ -455,95 +472,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        {/* Section 7: Astrological Modules (Locked / Coming Soon) */}
-        <div className="pt-6 border-t border-[#E4D5B7] dark:border-[#443525]">
-          <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-[#F3E8D2] dark:bg-[#2A1F16] text-[#8A7967] border border-[#E4D5B7] dark:border-[#443525] mb-2">
-              <Lock className="w-3 h-3 text-[#B87314]" />
-              <span>{language === 'hi' ? '🔒 लॉक मॉड्यूल - शीघ्र उपलब्ध' : '🔒 Locked Modules - Coming Soon'}</span>
-            </div>
-            <h3 className="text-lg sm:text-xl font-bold font-serif text-[#231A12] dark:text-[#FFFDF7]">
-              Commercial-Grade Astrological Modules
-            </h3>
-            <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] mt-1">
-              {language === 'hi'
-                ? 'स्विट्जरलैंड एफिमिरिस और प्लासिडस कस्पल गणना पर आधारित व्यावसायिक मॉड्यूल (जल्द लॉन्च हो रहे हैं)।'
-                : 'Enterprise-grade astrological calculation engines (Launching Soon).'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            {/* Module 1: Corporate & Financial */}
-            <div className="relative p-5 rounded-2xl bg-[#F3E8D2] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] shadow-sandalwood opacity-95 select-none">
-              <div className="flex items-center justify-between mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFFDF7] dark:bg-[#2A1F16] text-[#B87314] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525] flex items-center justify-center">
-                  <Briefcase className="w-5 h-5" />
-                </div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFFDF7] dark:bg-[#2A1F16] text-[#8A7967] border border-[#E4D5B7] dark:border-[#443525]">
-                  <Lock className="w-2.5 h-2.5 text-[#8A7967]" />
-                  <span>Locked</span>
-                </span>
-              </div>
-              <h4 className="text-sm font-bold text-[#231A12] dark:text-[#FFFDF7] mb-1">
-                Corporate & Financial Astrology
-              </h4>
-              <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] leading-relaxed mb-3">
-                B2B executive chart audits, startup incorporation timing, and business partnership analysis.
-              </p>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8A7967]">
-                <Lock className="w-3.5 h-3.5 text-[#8A7967]" />
-                <span>{language === 'hi' ? 'मॉड्यूल लॉक है • शीघ्र उपलब्ध' : 'Locked • Launching Soon'}</span>
-              </div>
-            </div>
-
-            {/* Module 2: Vedic Kundli Matching & Marriage */}
-            <div className="relative p-5 rounded-2xl bg-[#F3E8D2] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] shadow-sandalwood opacity-95 select-none">
-              <div className="flex items-center justify-between mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFFDF7] dark:bg-[#2A1F16] text-[#C2592B] border border-[#E4D5B7] dark:border-[#443525] flex items-center justify-center">
-                  <Heart className="w-5 h-5" />
-                </div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFFDF7] dark:bg-[#2A1F16] text-[#8A7967] border border-[#E4D5B7] dark:border-[#443525]">
-                  <Lock className="w-2.5 h-2.5 text-[#8A7967]" />
-                  <span>Locked</span>
-                </span>
-              </div>
-              <h4 className="text-sm font-bold text-[#231A12] dark:text-[#FFFDF7] mb-1">
-                Vedic Kundli Matching & Marriage
-              </h4>
-              <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] leading-relaxed mb-3">
-                Evaluates mutual planetary compatibility, 7th house promise, and relationship timing beyond traditional Guna Milan.
-              </p>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8A7967]">
-                <Lock className="w-3.5 h-3.5 text-[#8A7967]" />
-                <span>{language === 'hi' ? 'मॉड्यूल लॉक है • शीघ्र उपलब्ध' : 'Locked • Launching Soon'}</span>
-              </div>
-            </div>
-
-            {/* Module 3: Horary 1–249 Prashna Engine */}
-            <div className="relative p-5 rounded-2xl bg-[#F3E8D2] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] shadow-sandalwood opacity-95 select-none">
-              <div className="flex items-center justify-between mb-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFFDF7] dark:bg-[#2A1F16] text-[#4A6B53] border border-[#E4D5B7] dark:border-[#443525] flex items-center justify-center">
-                  <TrendingUp className="w-5 h-5" />
-                </div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FFFDF7] dark:bg-[#2A1F16] text-[#8A7967] border border-[#E4D5B7] dark:border-[#443525]">
-                  <Lock className="w-2.5 h-2.5 text-[#8A7967]" />
-                  <span>Locked</span>
-                </span>
-              </div>
-              <h4 className="text-sm font-bold text-[#231A12] dark:text-[#FFFDF7] mb-1">
-                Horary 1–249 Prashna Engine
-              </h4>
-              <p className="text-xs text-[#5C4D3C] dark:text-[#D8C39E] leading-relaxed mb-3">
-                Instant answers to urgent questions without birth time using authentic sub-lord boundary mathematics.
-              </p>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8A7967]">
-                <Lock className="w-3.5 h-3.5 text-[#8A7967]" />
-                <span>{language === 'hi' ? 'मॉड्यूल लॉक है • शीघ्र उपलब्ध' : 'Locked • Launching Soon'}</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </main>
 
       <footer className="w-full border-t border-[#E4D5B7] dark:border-[#443525] py-6 text-xs text-[#5C4D3C] dark:text-[#D8C39E] bg-[#FFFDF7]/60 dark:bg-[#1A140E]/60">
@@ -554,8 +482,8 @@ export default function Home() {
             </p>
             <p className="text-[#B87314] dark:text-[#D4AF37] text-xs sm:text-sm font-medium">
               {language === 'hi'
-                ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता | वेल्थ एवं बिज़नेस ग्रोथ आर्किटेक्ट'
-                : 'Sandeep K. Tripathi — Astro-Vastu Researcher | Wealth & Business Growth Architect'}
+                ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता एवं ऐप्लिकेशन डेवलपर'
+                : 'Sandeep K. Tripathi — Astro-Vastu Researcher & Application Developer'}
             </p>
             <p className="text-[11px] text-[#8A7967] pt-0.5">
               © {new Date().getFullYear()} VedicWisdom (vedicwisdom.world). High-Precision Astrological Intelligence. All rights reserved.
@@ -605,6 +533,16 @@ export default function Home() {
         initialTab={activeLegalTab}
         language={language}
         onClose={() => setLegalModalOpen(false)}
+      />
+
+      {/* Sample Astrological Analysis Preview Modal */}
+      <SampleAnalysisModal
+        isOpen={showSampleModal}
+        onClose={() => setShowSampleModal(false)}
+        language={language}
+        onTryNow={() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
     </div>
   );
