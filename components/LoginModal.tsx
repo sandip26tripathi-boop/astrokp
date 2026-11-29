@@ -326,7 +326,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
               {/* Subtle Divider */}
               <div className="relative flex py-1 items-center">
                 <div className="flex-grow border-t border-[#E4D5B7] dark:border-[#443525]" />
-                <span className="flex-shrink mx-3 text-[10.5px] uppercase tracking-wider text-[#8A7967] font-semibold">
+                <span className="flex-shrink mx-3 text-[10.5px] uppercase tracking-wider text-[#574838] dark:text-[#A89886] font-semibold">
                   {language === 'hi' ? 'अथवा ईमेल से' : 'or with email'}
                 </span>
                 <div className="flex-grow border-t border-[#E4D5B7] dark:border-[#443525]" />
@@ -335,12 +335,14 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
               {/* Form Input Alternative */}
               <form onSubmit={handleSubmitLogin} className="space-y-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
+                  <label htmlFor="clientName" className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
                     {language === 'hi' ? 'आपका पूरा नाम (Full Name)' : 'Full Name'}
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-[#8A7967] absolute left-3 top-2.5" />
+                    <User className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3 top-2.5" />
                     <input
+                      id="clientName"
+                      aria-label={language === 'hi' ? 'पूरा नाम' : 'Full Name'}
                       type="text"
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
@@ -351,12 +353,14 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
+                  <label htmlFor="clientEmail" className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
                     {language === 'hi' ? 'Gmail पता (Gmail Address)' : 'Gmail Address'} <span className="text-amber-600">*</span>
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-[#8A7967] absolute left-3 top-2.5" />
+                    <Mail className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3 top-2.5" />
                     <input
+                      id="clientEmail"
+                      aria-label="Gmail Address"
                       type="email"
                       required
                       value={clientEmail}
@@ -368,14 +372,16 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
+                  <label htmlFor="clientPhone" className="block text-[11px] font-semibold text-[#5C4D3C] dark:text-[#D8C39E] mb-1">
                     {language === 'hi'
                       ? 'मोबाइल / WhatsApp (वैकल्पिक)'
                       : 'Phone / WhatsApp (Optional)'}
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[#8A7967] absolute left-3 top-2.5" />
+                    <Phone className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3 top-2.5" />
                     <input
+                      id="clientPhone"
+                      aria-label={language === 'hi' ? 'मोबाइल या व्हाट्सएप नंबर' : 'Phone or WhatsApp Number'}
                       type="tel"
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
@@ -415,7 +421,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
               )}
 
               {/* Security & Vedic Platform Notice */}
-              <div className="pt-2 border-t border-[#E4D5B7] dark:border-[#443525] text-[10.5px] text-[#8A7967] dark:text-[#A89886] space-y-0.5 leading-relaxed">
+              <div className="pt-2 border-t border-[#E4D5B7] dark:border-[#443525] text-[10.5px] text-[#574838] dark:text-[#A89886] space-y-0.5 leading-relaxed">
                 <div className="flex items-center gap-1.5 text-[#5C4D3C] dark:text-[#D8C39E] font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                   <span>

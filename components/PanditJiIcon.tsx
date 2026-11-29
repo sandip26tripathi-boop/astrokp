@@ -12,7 +12,7 @@ export default function PanditJiIcon({ className = 'w-9 h-9', size = 36 }: Pandi
     <div
       className={`relative rounded-full overflow-hidden shrink-0 flex items-center justify-center shadow-sm border border-[#D4AF37] bg-gradient-to-tr from-[#FAF4E6] via-[#FFFDF7] to-[#F3E8D2] dark:from-[#231A12] dark:via-[#1A140E] dark:to-[#2A1F16] ${className}`}
       style={{ width: size, height: size }}
-      title="VedicWisdom AI Guide"
+      aria-hidden="true"
     >
       <svg
         viewBox="0 0 100 100"

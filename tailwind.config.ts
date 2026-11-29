@@ -18,7 +18,7 @@ const config: Config = {
           borderMuted: '#D8C39E',  // Soft Umber / Client Chat Border
           text: '#231A12',        // Deep Espresso Charcoal (Primary Headings & Body Text)
           textSub: '#5C4D3C',     // Warm Umber Brown (Secondary Subtitles & Labels)
-          textMuted: '#8A7967',   // Soft Taupe (Muted Metadata / Timestamps)
+          textMuted: '#574838',   // Darkened Warm Umber Taupe for WCAG AA (>= 4.5:1 on #FAF4E6)
           accent: '#B87314',      // Royal Saffron-Gold / Haldi-Chandan (Primary CTA)
           accentHover: '#9A5E0D', // Royal Saffron Hover
           accentText: '#FFFDF7',  // Button Text
@@ -38,7 +38,7 @@ const config: Config = {
           goldMuted: '#9A5E0D',
           ruby: '#C2592B',
           emerald: '#4A6B53',
-          amethyst: '#8A7967',
+          amethyst: '#A89886',
         },
         ivory: {
           bg: '#FAF4E6',

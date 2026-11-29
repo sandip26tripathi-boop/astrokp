@@ -129,7 +129,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(1)}
         />
-        <text x="200" y="32" textAnchor="middle" className="text-[12px] fill-[#8A7967] font-extrabold">
+        <text x="200" y="32" textAnchor="middle" className="text-[12px] fill-[#574838] dark:fill-[#D8C39E] font-extrabold">
           {mode === 'rashi' ? ascSignId : cusps[0]?.signId}
         </text>
         <text x="200" y="52" textAnchor="middle" className="text-[11px] font-bold fill-[#231A12] dark:fill-[#FAF4E6]">
@@ -146,7 +146,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(2)}
         />
-        <text x="100" y="26" textAnchor="middle" className="text-[11px] fill-[#8A7967] font-bold">
+        <text x="100" y="26" textAnchor="middle" className="text-[11px] fill-[#574838] dark:fill-[#D8C39E] font-bold">
           {mode === 'rashi' ? getHouseRashi(2) : cusps[1]?.signId}
         </text>
         <g transform="translate(100, 60)">
@@ -160,7 +160,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(3)}
         />
-        <text x="25" y="80" textAnchor="middle" className="text-[11px] fill-[#8A7967] font-bold">
+        <text x="25" y="80" textAnchor="middle" className="text-[11px] fill-[#574838] dark:fill-[#D8C39E] font-bold">
           {mode === 'rashi' ? getHouseRashi(3) : cusps[2]?.signId}
         </text>
         <g transform="translate(45, 125)">
@@ -174,7 +174,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(4)}
         />
-        <text x="35" y="205" textAnchor="middle" className="text-[12px] fill-[#8A7967] font-extrabold">
+        <text x="35" y="205" textAnchor="middle" className="text-[12px] fill-[#574838] dark:fill-[#D8C39E] font-extrabold">
           {mode === 'rashi' ? getHouseRashi(4) : cusps[3]?.signId}
         </text>
         <g transform="translate(105, 200)">
@@ -188,7 +188,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(5)}
         />
-        <text x="25" y="325" textAnchor="middle" className="text-[11px] fill-[#8A7967] font-bold">
+        <text x="25" y="325" textAnchor="middle" className="text-[11px] fill-[#574838] dark:fill-[#D8C39E] font-bold">
           {mode === 'rashi' ? getHouseRashi(5) : cusps[4]?.signId}
         </text>
         <g transform="translate(45, 275)">
@@ -202,7 +202,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(6)}
         />
-        <text x="100" y="382" textAnchor="middle" className="text-[12px] fill-[#8A7967] font-extrabold">
+        <text x="100" y="382" textAnchor="middle" className="text-[12px] fill-[#574838] dark:fill-[#D8C39E] font-extrabold">
           {mode === 'rashi' ? getHouseRashi(6) : cusps[5]?.signId}
         </text>
         <g transform="translate(100, 340)">
@@ -216,7 +216,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(7)}
         />
-        <text x="200" y="380" textAnchor="middle" className="text-[12px] fill-[#8A7967] font-extrabold">
+        <text x="200" y="380" textAnchor="middle" className="text-[12px] fill-[#574838] dark:fill-[#D8C39E] font-extrabold">
           {mode === 'rashi' ? getHouseRashi(7) : cusps[6]?.signId}
         </text>
         <g transform="translate(200, 285)">
@@ -230,7 +230,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(8)}
         />
-        <text x="300" y="382" textAnchor="middle" className="text-[11px] fill-[#8A7967] font-bold">
+        <text x="300" y="382" textAnchor="middle" className="text-[11px] fill-[#574838] dark:fill-[#D8C39E] font-bold">
           {mode === 'rashi' ? getHouseRashi(8) : cusps[7]?.signId}
         </text>
         <g transform="translate(300, 340)">
@@ -244,7 +244,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(9)}
         />
-        <text x="375" y="325" textAnchor="middle" className="text-[11px] fill-[#8A7967] font-bold">
+        <text x="375" y="325" textAnchor="middle" className="text-[11px] fill-[#574838] dark:fill-[#D8C39E] font-bold">
           {mode === 'rashi' ? getHouseRashi(9) : cusps[8]?.signId}
         </text>
         <g transform="translate(355, 275)">
@@ -258,7 +258,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(10)}
         />
-        <text x="365" y="205" textAnchor="middle" className="text-[12px] fill-[#8A7967] font-extrabold">
+        <text x="365" y="205" textAnchor="middle" className="text-[12px] fill-[#574838] dark:fill-[#D8C39E] font-extrabold">
           {mode === 'rashi' ? getHouseRashi(10) : cusps[9]?.signId}
         </text>
         <g transform="translate(295, 200)">
@@ -272,7 +272,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(11)}
         />
-        <text x="375" y="80" textAnchor="middle" className="text-[11px] fill-[#8A7967] font-bold">
+        <text x="375" y="80" textAnchor="middle" className="text-[11px] fill-[#574838] dark:fill-[#D8C39E] font-bold">
           {mode === 'rashi' ? getHouseRashi(11) : cusps[10]?.signId}
         </text>
         <g transform="translate(355, 125)">
@@ -286,7 +286,7 @@ export default function ChartViewer() {
           className="cursor-pointer hover:fill-[#B87314]/10 transition"
           onClick={() => setSelectedHouse(12)}
         />
-        <text x="300" y="26" textAnchor="middle" className="text-[11px] fill-[#8A7967] font-bold">
+        <text x="300" y="26" textAnchor="middle" className="text-[11px] fill-[#574838] dark:fill-[#D8C39E] font-bold">
           {mode === 'rashi' ? getHouseRashi(12) : cusps[11]?.signId}
         </text>
         <g transform="translate(300, 60)">
@@ -634,7 +634,7 @@ function renderSouthIndianBoxes(
       <text x="200" y="190" textAnchor="middle" className="text-xs font-serif font-bold fill-[#B87314]">
         SOUTH INDIAN VEDIC
       </text>
-      <text x="200" y="210" textAnchor="middle" className="text-[10px] fill-[#8A7967]">
+      <text x="200" y="210" textAnchor="middle" className="text-[10px] fill-[#574838] dark:fill-[#D8C39E]">
         {chartMode === 'bhava' ? 'Bhava Chalit Occupants' : 'Rashi (D1) Fixed Signs'}
       </text>
 

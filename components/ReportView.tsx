@@ -413,7 +413,7 @@ export default function ReportView({ onClose }: ReportViewProps) {
             <div className="flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/sandeep-tripathi.jpg"
+                src="/images/sandeep-tripathi.webp"
                 alt={language === 'hi' ? 'संदीप के. त्रिपाठी' : 'Sandeep K. Tripathi'}
                 className="w-7 h-7 rounded-full object-cover border border-amber-400"
               />
@@ -423,8 +423,8 @@ export default function ReportView({ onClose }: ReportViewProps) {
             </div>
             <span>
               {language === 'hi'
-                ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता | वेल्थ एवं बिज़नेस ग्रोथ आर्किटेक्ट'
-                : 'Sandeep K. Tripathi — Astro-Vastu Researcher | Wealth & Business Growth Architect'}
+                ? 'संदीप के. त्रिपाठी — ज्योतिष शोधकर्ता एवं ऐप डेवलपर (वैदिक एवं केपी ज्योतिष शोध में 10+ वर्षों का अनुभव)'
+                : 'Sandeep K. Tripathi — Astrology Researcher & App Developer (10+ years of experience in Vedic & KP Jyotish research)'}
             </span>
           </div>
         </div>

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: 'VedicWisdom',
     images: [
       {
-        url: '/images/sandeep-tripathi.jpg',
+        url: '/images/sandeep-tripathi.webp',
         width: 800,
         height: 800,
         alt: 'VedicWisdom - Ancient Jyotish Wisdom, Modern AI Precision',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
     description:
       'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.',
-    images: ['/images/sandeep-tripathi.jpg'],
+    images: ['/images/sandeep-tripathi.webp'],
   },
   category: 'Astrology & Horoscope',
 };
@@ -91,7 +91,7 @@ export default function RootLayout({
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       name: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
-      image: 'https://www.vedicwisdom.world/images/pandit-ji.jpg',
+      image: 'https://www.vedicwisdom.world/images/sandeep-tripathi.webp',
       url: 'https://www.vedicwisdom.world/',
       priceRange: 'Free / ₹0',
       address: {
@@ -101,7 +101,7 @@ export default function RootLayout({
       founder: {
         '@type': 'Person',
         name: 'Sandeep K. Tripathi',
-        jobTitle: 'Astro-Vastu Researcher | Wealth & Business Growth Architect',
+        jobTitle: 'Astrology Researcher & App Developer (10+ years of experience in Vedic & KP Jyotish research)',
       },
     },
   ];

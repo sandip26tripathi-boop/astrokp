@@ -83,7 +83,7 @@ export default function SampleAnalysisModal({
           <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF4E6] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525]">
             <span className="text-base">💬</span>
             <div>
-              <p className="text-[10px] uppercase font-bold text-[#8A7967]">
+              <p className="text-[10px] uppercase font-bold text-[#574838] dark:text-[#A89886]">
                 {isHi ? 'उपयोगकर्ता का प्रश्न (User Query):' : 'Sample User Question:'}
               </p>
               <p className="font-semibold text-sm text-[#231A12] dark:text-[#FFFDF7] mt-0.5">
@@ -136,7 +136,7 @@ export default function SampleAnalysisModal({
 
         {/* Footer Actions */}
         <div className="p-3.5 sm:p-4 border-t border-[#E4D5B7] dark:border-[#443525] bg-[#FAF4E6]/50 dark:bg-[#15100B] flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span className="text-[11px] text-[#8A7967]">
+          <span className="text-[11px] text-[#574838] dark:text-[#A89886]">
             {isHi ? '१००% निःशुल्क • कोई क्रेडिट कार्ड आवश्यक नहीं' : 'Free to Explore • Instant Calculation'}
           </span>
           <div className="flex items-center gap-2">

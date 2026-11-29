@@ -266,15 +266,15 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
                       {/* DOB & TOB */}
                       <div className="space-y-1 text-xs text-[#5C4D3C] dark:text-[#D8C39E] mb-2">
                         <div className="flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-[#8A7967]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#574838] dark:text-[#A89886]" />
                           <span>{record.dob}</span>
-                          <span className="text-[#8A7967]">•</span>
-                          <Clock className="w-3.5 h-3.5 text-[#8A7967]" />
+                          <span className="text-[#574838] dark:text-[#A89886]">•</span>
+                          <Clock className="w-3.5 h-3.5 text-[#574838] dark:text-[#A89886]" />
                           <span>{record.tob || '12:00'}</span>
                         </div>
                         {record.pob && (
                           <div className="flex items-center gap-1.5 truncate">
-                            <MapPin className="w-3.5 h-3.5 text-[#8A7967] shrink-0" />
+                            <MapPin className="w-3.5 h-3.5 text-[#574838] dark:text-[#A89886] shrink-0" />
                             <span className="truncate">{record.pob}</span>
                           </div>
                         )}
@@ -306,7 +306,7 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
                         disabled={deletingId === record.id}
                         onClick={(e) => handleDelete(record, e)}
                         title={language === 'hi' ? 'हटाएं' : 'Delete'}
-                        className="p-1 rounded-lg text-[#8A7967] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition"
+                        className="p-1 rounded-lg text-[#574838] dark:text-[#A89886] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition"
                       >
                         {deletingId === record.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-500" />
@@ -324,7 +324,7 @@ export default function SavedKundlisModal({ isOpen, onClose }: SavedKundlisModal
 
         {/* Footer info */}
         <div className="p-3 border-t border-[#E4D5B7] dark:border-[#443525] bg-[#FAF4E6]/50 dark:bg-[#1A140E]/30 text-center">
-          <p className="text-[11px] text-[#8A7967] dark:text-[#A89886]">
+          <p className="text-[11px] text-[#574838] dark:text-[#A89886]">
             {language === 'hi'
               ? 'कुंडलियाँ Cloud Firestore में स्वचालित रूप से एन्क्रिप्टेड रूप में सुरक्षित रहती हैं।'
               : 'All charts are securely stored & encrypted under your private Google account.'}

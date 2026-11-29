@@ -363,11 +363,13 @@ export default function KundliForm() {
         {/* Name, WhatsApp & Gender */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div className="md:col-span-2">
-            <label className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
+            <label htmlFor="fullName" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-[#B87314]" />
               {t('fullName', language)}
             </label>
             <input
+              id="fullName"
+              aria-label={t('fullName', language)}
               type="text"
               required
               value={localInput.name}
@@ -378,7 +380,7 @@ export default function KundliForm() {
           </div>
 
           <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
+            <label htmlFor="whatsapp" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-[#4A6B53]" />
               <span>
                 {language === 'hi'
@@ -387,6 +389,8 @@ export default function KundliForm() {
               </span>
             </label>
             <input
+              id="whatsapp"
+              aria-label={language === 'hi' ? 'व्हाट्सएप नंबर (वैकल्पिक)' : 'WhatsApp Number (Optional)'}
               type="tel"
               value={localInput.whatsapp || ''}
               onChange={(e) => {
@@ -399,10 +403,12 @@ export default function KundliForm() {
           </div>
 
           <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5">
+            <label htmlFor="gender" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5">
               {t('gender', language)}
             </label>
             <select
+              id="gender"
+              aria-label={t('gender', language)}
               value={localInput.gender}
               onChange={(e) =>
                 setLocalInput({ ...localInput, gender: e.target.value as 'male' | 'female' | 'other' })
@@ -419,11 +425,13 @@ export default function KundliForm() {
         {/* Date & Time */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
+            <label htmlFor="dateOfBirth" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-[#B87314]" />
               {t('dateOfBirth', language)}
             </label>
             <input
+              id="dateOfBirth"
+              aria-label={t('dateOfBirth', language)}
               type="date"
               required
               value={localInput.dateOfBirth}
@@ -433,11 +441,13 @@ export default function KundliForm() {
           </div>
 
           <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
+            <label htmlFor="timeOfBirth" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-[#B87314]" />
               {t('timeOfBirth', language)} (24-Hour)
             </label>
             <input
+              id="timeOfBirth"
+              aria-label={t('timeOfBirth', language)}
               type="time"
               required
               step="1"
@@ -451,7 +461,7 @@ export default function KundliForm() {
         {/* Dynamic Place Autocomplete & GPS Detection */}
         <div className="relative">
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
+            <label htmlFor="birthPlace" className="text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#B87314]" />
               {t('birthPlace', language)}
             </label>
@@ -460,6 +470,7 @@ export default function KundliForm() {
               type="button"
               onClick={handleDetectCurrentLocation}
               disabled={isDetectingLocation}
+              aria-label="Use Current GPS Location"
               className="text-[11px] font-semibold text-[#B87314] hover:text-[#9A5E0D] dark:text-[#D4AF37] flex items-center gap-1 transition"
             >
               {isDetectingLocation ? (
@@ -478,6 +489,8 @@ export default function KundliForm() {
 
           <div className="relative">
             <input
+              id="birthPlace"
+              aria-label={t('birthPlace', language)}
               type="text"
               required
               value={cityQuery}
@@ -490,7 +503,7 @@ export default function KundliForm() {
               }
               className="w-full pl-10 pr-10 py-2.5 text-base sm:text-sm rounded-xl bg-[#FAF4E6]/50 dark:bg-[#1A140E] border border-[#E4D5B7] dark:border-[#443525] text-[#231A12] dark:text-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
             />
-            <Search className="w-4 h-4 text-[#8A7967] absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-[#574838] dark:text-[#A89886] absolute left-3.5 top-3.5" />
 
             {isSearchingPlaces && (
               <Loader2 className="w-4 h-4 text-[#B87314] animate-spin absolute right-3.5 top-3.5" />
@@ -546,8 +559,10 @@ export default function KundliForm() {
         {/* Lat / Lon / Timezone coordinates preview with manual adjustment */}
         <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-[#F3E8D2]/40 dark:bg-[#1A140E]/60 border border-[#E4D5B7] dark:border-[#443525] text-[11px] text-[#5C4D3C] dark:text-[#D8C39E]">
           <div>
-            <span className="text-[#8A7967] block">{t('latitude', language)}</span>
+            <label htmlFor="latitude" className="text-[#574838] dark:text-[#D8C39E] block">{t('latitude', language)}</label>
             <input
+              id="latitude"
+              aria-label={t('latitude', language)}
               type="number"
               step="0.0001"
               value={localInput.latitude || ''}
@@ -559,8 +574,10 @@ export default function KundliForm() {
             />
           </div>
           <div>
-            <span className="text-[#8A7967] block">{t('longitude', language)}</span>
+            <label htmlFor="longitude" className="text-[#574838] dark:text-[#D8C39E] block">{t('longitude', language)}</label>
             <input
+              id="longitude"
+              aria-label={t('longitude', language)}
               type="number"
               step="0.0001"
               value={localInput.longitude || ''}
@@ -572,8 +589,10 @@ export default function KundliForm() {
             />
           </div>
           <div>
-            <span className="text-[#8A7967] block">{t('timezone', language)}</span>
+            <label htmlFor="timezone" className="text-[#574838] dark:text-[#D8C39E] block">{t('timezone', language)}</label>
             <input
+              id="timezone"
+              aria-label={t('timezone', language)}
               type="number"
               step="0.25"
               value={localInput.timezone || 5.5}
@@ -588,11 +607,13 @@ export default function KundliForm() {
         {/* Ayanamsa & Horary Switch */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div>
-            <label className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
+            <label htmlFor="ayanamsa" className="block text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] mb-1.5 flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-[#B87314]" />
               {t('ayanamsa', language)}
             </label>
             <select
+              id="ayanamsa"
+              aria-label={t('ayanamsa', language)}
               value={localInput.ayanamsa}
               onChange={(e) =>
                 setLocalInput({ ...localInput, ayanamsa: e.target.value as AyanamsaType })
@@ -607,11 +628,13 @@ export default function KundliForm() {
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
+              <label htmlFor="isHorary" className="text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-[#B87314]" />
                 {t('horaryToggle', language)}
               </label>
               <input
+                id="isHorary"
+                aria-label={t('horaryToggle', language)}
                 type="checkbox"
                 checked={localInput.isHorary}
                 onChange={(e) => setLocalInput({ ...localInput, isHorary: e.target.checked })}
@@ -622,6 +645,8 @@ export default function KundliForm() {
             {localInput.isHorary ? (
               <div className="space-y-1">
                 <input
+                  id="horaryNumber"
+                  aria-label={language === 'hi' ? 'प्रश्नावली बीज संख्या (1-249)' : 'Prashna horary seed number (1-249)'}
                   type="number"
                   min="1"
                   max="249"
@@ -675,7 +700,7 @@ export default function KundliForm() {
 
         {/* Subtle Plain-Language Privacy & Data Storage Disclosure */}
         <div className="mt-3 text-center">
-          <p className="text-[11px] sm:text-xs text-[#8A7967] dark:text-[#A89886] leading-relaxed max-w-2xl mx-auto flex items-center justify-center gap-1.5">
+          <p className="text-[11px] sm:text-xs text-[#574838] dark:text-[#A89886] leading-relaxed max-w-2xl mx-auto flex items-center justify-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#4A6B53] shrink-0" />
             <span>
               {language === 'hi'

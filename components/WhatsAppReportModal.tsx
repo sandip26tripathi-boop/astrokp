@@ -209,15 +209,15 @@ export default function WhatsAppReportModal({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 border-t border-[#E4D5B7] dark:border-[#443525] text-[11px]">
             <div>
-              <span className="text-[#8A7967] block">{isHi ? 'लग्न:' : 'Lagna:'}</span>
+              <span className="text-[#574838] dark:text-[#A89886] block">{isHi ? 'लग्न:' : 'Lagna:'}</span>
               <strong className="text-[#B87314] dark:text-[#D4AF37]">{highlights.lagna}</strong>
             </div>
             <div>
-              <span className="text-[#8A7967] block">{isHi ? 'राशि:' : 'Rashi:'}</span>
+              <span className="text-[#574838] dark:text-[#A89886] block">{isHi ? 'राशि:' : 'Rashi:'}</span>
               <strong className="text-[#B87314] dark:text-[#D4AF37]">{highlights.rashi}</strong>
             </div>
             <div>
-              <span className="text-[#8A7967] block">{isHi ? 'नक्षत्र:' : 'Nakshatra:'}</span>
+              <span className="text-[#574838] dark:text-[#A89886] block">{isHi ? 'नक्षत्र:' : 'Nakshatra:'}</span>
               <strong className="text-[#B87314] dark:text-[#D4AF37]">{highlights.nakshatra}</strong>
             </div>
           </div>
@@ -246,13 +246,15 @@ export default function WhatsAppReportModal({
               <Phone className="w-3.5 h-3.5 text-[#4A6B53]" />
               {isHi ? 'व्हाट्सएप नंबर (WhatsApp Number)' : 'Recipient WhatsApp Number'}
             </span>
-            <span className="text-[10px] text-[#8A7967] font-normal">
+            <span className="text-[10px] text-[#574838] dark:text-[#A89886] font-normal">
               {isHi ? 'देश कोड सहित (उदा. +91)' : 'With country code (+91)'}
             </span>
           </label>
           <div className="relative">
             <input
               type="tel"
+              id="whatsapp-report-phone"
+              aria-label={isHi ? 'व्हाट्सएप नंबर' : 'Recipient WhatsApp Number'}
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
               placeholder="+91 9876543210"
@@ -324,7 +326,7 @@ export default function WhatsAppReportModal({
         </div>
 
         {/* Footer Attribution */}
-        <div className="pt-2 border-t border-[#E4D5B7] dark:border-[#443525] text-[10.5px] text-[#8A7967] text-center leading-relaxed">
+        <div className="pt-2 border-t border-[#E4D5B7] dark:border-[#443525] text-[10.5px] text-[#574838] dark:text-[#A89886] text-center leading-relaxed">
           <p>
             {isHi
               ? 'संरचना: संदीप के. त्रिपाठी • शास्त्रीय ज्योतिषीय शोध एवं आधुनिक AI सटीकता • vedicwisdom.world'

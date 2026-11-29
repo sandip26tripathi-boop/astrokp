@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import RulingPlanetsBar from '@/components/RulingPlanetsBar';
@@ -42,7 +43,7 @@ import {
 const ChartViewer = dynamic(() => import('@/components/ChartViewer'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-64 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+    <div className="w-full h-64 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
       <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
       <p>Loading Kundli Charts...</p>
     </div>
@@ -52,7 +53,7 @@ const ChartViewer = dynamic(() => import('@/components/ChartViewer'), {
 const EventChecklist = dynamic(() => import('@/components/EventChecklist'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
       <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
       <p>Loading Event Checklist...</p>
     </div>
@@ -62,7 +63,7 @@ const EventChecklist = dynamic(() => import('@/components/EventChecklist'), {
 const BTRWorkspace = dynamic(() => import('@/components/BTRWorkspace'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
       <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
       <p>Loading BTR Workspace...</p>
     </div>
@@ -72,7 +73,7 @@ const BTRWorkspace = dynamic(() => import('@/components/BTRWorkspace'), {
 const KPDataTable = dynamic(() => import('@/components/KPDataTable'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#8A7967]">
+    <div className="w-full h-56 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl border border-[#E4D5B7] dark:border-[#443525] p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
       <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
       <p>Loading Cuspal Tables...</p>
     </div>
@@ -82,7 +83,7 @@ const KPDataTable = dynamic(() => import('@/components/KPDataTable'), {
 const ReportView = dynamic(() => import('@/components/ReportView'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-72 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl p-6 text-center text-xs text-[#8A7967]">
+    <div className="w-full h-72 flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#1A140E] rounded-2xl p-6 text-center text-xs text-[#574838] dark:text-[#A89886]">
       <Loader2 className="w-6 h-6 animate-spin text-[#B87314] mb-2" />
       <p>Preparing High-Precision PDF Report...</p>
     </div>
@@ -139,7 +140,7 @@ export default function Home() {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-10">
         {/* Semantic Server-Rendered Crawler Summary for Googlebot & SEO Crawlers */}
-        <div className="sr-only" aria-label="SEO Summary">
+        <div className="sr-only">
           <h2>Personal AI Astrologer | Authentic Ephemeris Calculations &amp; Kundli</h2>
           <p>
             Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.
@@ -239,9 +240,20 @@ export default function Home() {
 
         {/* Section 3: Astrological Calculations & Charts Suite (Hidden by default; opens on demand) */}
         <div id="chart-viewer-section" className="w-full pt-1">
-          <div
+          <button
+            type="button"
             onClick={() => setShowCalculations(!showCalculations)}
-            className="w-full flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] cursor-pointer transition shadow-sandalwood group select-none"
+            aria-expanded={showCalculations}
+            aria-label={
+              showCalculations
+                ? language === 'hi'
+                  ? 'गणनाएं छुपाएं'
+                  : 'Hide Calculations'
+                : language === 'hi'
+                ? 'गणनाएं देखें'
+                : 'View Calculations'
+            }
+            className="w-full text-left flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] cursor-pointer transition shadow-sandalwood group select-none min-h-[44px]"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] flex items-center justify-center shrink-0 border border-[#E4D5B7] dark:border-[#443525] group-hover:scale-105 transition-transform">
@@ -264,7 +276,7 @@ export default function Home() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525]">
+              <span className="min-h-[36px] flex items-center text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full bg-[#F3E8D2] text-[#B87314] dark:bg-[#2A1F16] dark:text-[#D4AF37] border border-[#E4D5B7] dark:border-[#443525]">
                 {showCalculations
                   ? (language === 'hi' ? 'गणनाएं छुपाएं ▲' : 'Hide Calculations ▲')
                   : (language === 'hi' ? 'गणनाएं देखें ▼' : 'View Calculations ▼')}
@@ -275,7 +287,7 @@ export default function Home() {
                 <ChevronDown className="w-5 h-5 text-[#B87314]" />
               )}
             </div>
-          </div>
+          </button>
 
           {showCalculations && (
             <div className="mt-4 space-y-6 animate-fade-in">
@@ -389,11 +401,15 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
               {/* Profile Avatar / Photo */}
               <div className="relative shrink-0">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-[#B87314] via-[#D4AF37] to-[#9A5E0D] p-1 shadow-md shadow-[#B87314]/20">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/sandeep-tripathi.jpg"
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-[#B87314] via-[#D4AF37] to-[#9A5E0D] p-1 shadow-md shadow-[#B87314]/20 overflow-hidden">
+                  <Image
+                    src="/images/sandeep-tripathi.webp"
                     alt={language === 'hi' ? 'संदीप के. त्रिपाठी' : 'Sandeep K. Tripathi'}
+                    width={160}
+                    height={160}
+                    sizes="160px"
+                    quality={75}
+                    loading="lazy"
                     className="w-full h-full object-cover rounded-xl"
                   />
                 </div>
@@ -411,13 +427,13 @@ export default function Home() {
                 </h3>
                 <p className="text-xs sm:text-sm font-semibold text-[#B87314] dark:text-[#D4AF37] tracking-wide">
                   {language === 'hi'
-                    ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता एवं ऐप्लिकेशन डेवलपर'
-                    : 'Sandeep K. Tripathi — Astro-Vastu Researcher & Application Developer'}
+                    ? 'संदीप के. त्रिपाठी — ज्योतिष शोधकर्ता एवं ऐप डेवलपर'
+                    : 'Sandeep K. Tripathi — Astrology Researcher & App Developer'}
                 </p>
-                <p className="text-[11px] sm:text-xs text-[#8A7967] dark:text-[#A89886] font-medium">
+                <p className="text-[11px] sm:text-xs text-[#574838] dark:text-[#A89886] font-medium">
                   {language === 'hi'
-                    ? '(शिक्षा एवं शास्त्रीय ज्योतिष/केपी अनुसंधान में २५+ वर्षों का अनुभव)'
-                    : '(25+ years in education & classical Jyotish/KP research)'}
+                    ? '(वैदिक एवं केपी ज्योतिष शोध में 10+ वर्षों का अनुभव)'
+                    : '(10+ years of experience in Vedic & KP Jyotish research)'}
                 </p>
 
                 <p className="text-sm sm:text-base text-[#231A12] dark:text-[#FAF4E6] leading-relaxed max-w-3xl">
@@ -426,7 +442,7 @@ export default function Home() {
                     : 'Built upon years of rigorous research in classical Vedic, KP, and Parashari astrology alongside spatial energy dynamics (AstroVastu). Conceived by Sandeep K. Tripathi to bridge ancient astronomical mathematics with modern computational intelligence—delivering structured, logic-driven insights for strategic life and executive decisions.'}
                 </p>
 
-                {/* Expertise Badges & Direct Contact */}
+                {/* Expertise Badges */}
                 <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm font-semibold text-[#231A12] dark:text-[#FFFDF7]">
                   <span className="px-2.5 py-1 rounded-lg bg-[#FFFDF7] dark:bg-[#2A1F16] border border-[#E4D5B7] dark:border-[#443525] shadow-sm flex items-center gap-1">
                     <span>🔭</span>
@@ -440,33 +456,6 @@ export default function Home() {
                     <span>📈</span>
                     <span>{language === 'hi' ? 'वेल्थ एवं बिज़नेस ग्रोथ' : 'Wealth & Business Growth'}</span>
                   </span>
-                </div>
-
-                {/* Direct Contact Links */}
-                <div className="pt-3 border-t border-[#E4D5B7]/60 dark:border-[#443525]/60 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs">
-                  <a
-                    href="tel:+919039757766"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] font-semibold transition shadow-sm active:scale-95"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#B87314]" />
-                    <span>+91 9039757766</span>
-                  </a>
-                  <a
-                    href="https://wa.me/919039757766"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#4A6B53] text-[#231A12] dark:text-[#FFFDF7] font-semibold transition shadow-sm active:scale-95"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5 text-[#4A6B53]" />
-                    <span>WhatsApp</span>
-                  </a>
-                  <a
-                    href="mailto:ask.sandeepktripathi@gmail.com"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#E4D5B7] dark:border-[#443525] hover:border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] font-semibold transition shadow-sm active:scale-95"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#B87314]" />
-                    <span>ask.sandeepktripathi@gmail.com</span>
-                  </a>
                 </div>
               </div>
             </div>
@@ -482,10 +471,10 @@ export default function Home() {
             </p>
             <p className="text-[#B87314] dark:text-[#D4AF37] text-xs sm:text-sm font-medium">
               {language === 'hi'
-                ? 'संदीप के. त्रिपाठी — एस्ट्रो-वास्तु शोधकर्ता एवं ऐप्लिकेशन डेवलपर'
-                : 'Sandeep K. Tripathi — Astro-Vastu Researcher & Application Developer'}
+                ? 'संदीप के. त्रिपाठी — ज्योतिष शोधकर्ता एवं ऐप डेवलपर (वैदिक एवं केपी ज्योतिष शोध में 10+ वर्षों का अनुभव)'
+                : 'Sandeep K. Tripathi — Astrology Researcher & App Developer (10+ years of experience in Vedic & KP Jyotish research)'}
             </p>
-            <p className="text-[11px] text-[#8A7967] pt-0.5">
+            <p className="text-[11px] text-[#574838] dark:text-[#A89886] pt-0.5">
               © {new Date().getFullYear()} VedicWisdom (vedicwisdom.world). High-Precision Astrological Intelligence. All rights reserved.
             </p>
           </div>
@@ -514,14 +503,6 @@ export default function Home() {
               className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition"
             >
               {language === 'hi' ? 'अस्वीकरण (Disclaimer)' : 'Disclaimer'}
-            </button>
-            <span className="text-[#D8C39E] dark:text-[#443525]">•</span>
-            <button
-              type="button"
-              onClick={() => openLegalModal('contact')}
-              className="hover:text-[#B87314] dark:hover:text-[#D4AF37] hover:underline transition font-semibold"
-            >
-              {language === 'hi' ? 'संपर्क करें (Contact Us)' : 'Contact Us'}
             </button>
           </div>
         </div>

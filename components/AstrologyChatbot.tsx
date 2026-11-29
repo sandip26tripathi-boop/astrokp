@@ -502,6 +502,8 @@ export default function AstrologyChatbot() {
       >
         <input
           ref={chatInputRef}
+          id="chat-bot-input"
+          aria-label={t('chatPlaceholder', language)}
           type="text"
           value={inputMessage}
           autoFocus
@@ -511,6 +513,7 @@ export default function AstrologyChatbot() {
         />
         <button
           type="submit"
+          aria-label={language === 'hi' ? 'संदेश भेजें' : 'Send message'}
           disabled={!inputMessage.trim() || isLoading}
           className="p-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-amber-500/20"
         >

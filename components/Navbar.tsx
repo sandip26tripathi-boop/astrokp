@@ -85,8 +85,8 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 border-b border-[#E4D5B7] dark:border-[#443525] transition-colors shadow-sandalwood overflow-hidden box-border">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 min-h-[56px] sm:min-h-[64px] py-1.5 sm:py-3 flex items-center justify-between gap-1 sm:gap-4 overflow-hidden box-border">
+      <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#FFFDF7]/95 dark:bg-[#1A140E]/95 border-b border-[#E4D5B7] dark:border-[#443525] transition-colors shadow-sandalwood overflow-visible box-border">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 min-h-[56px] sm:min-h-[64px] py-1.5 sm:py-3 flex items-center justify-between gap-1 sm:gap-4 overflow-visible box-border">
           {/* Logo & Brand */}
           <div className="flex items-center gap-1.5 sm:gap-3 shrink min-w-0">
             <TriangleLogo size="sm" />
@@ -117,7 +117,8 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => setLanguage('en')}
-                className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10.5px] sm:text-xs font-semibold rounded-lg transition ${
+                aria-label="Switch language to English"
+                className={`min-h-[36px] min-w-[36px] px-2 py-1 text-xs font-semibold rounded-lg flex items-center justify-center transition ${
                   language === 'en'
                     ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
                     : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
@@ -128,7 +129,8 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => setLanguage('hi')}
-                className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10.5px] sm:text-xs font-semibold rounded-lg transition ${
+                aria-label="हिंदी भाषा चुनें"
+                className={`min-h-[36px] min-w-[36px] px-2 py-1 text-xs font-semibold rounded-lg flex items-center justify-center transition ${
                   language === 'hi'
                     ? 'bg-[#B87314] text-[#FFFDF7] shadow-sm'
                     : 'text-[#5C4D3C] dark:text-[#D8C39E] hover:text-[#231A12] dark:hover:text-[#FFFDF7]'
@@ -142,7 +144,8 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
             <button
               type="button"
               onClick={() => setShowVaultModal(true)}
-              className="flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] text-[10.5px] sm:text-xs font-semibold shadow-sm transition active:scale-95 shrink-0"
+              aria-label={language === 'hi' ? 'मेरी सुरक्षित कुंडलियाँ' : 'Saved Kundlis Vault'}
+              className="flex items-center gap-1 min-h-[36px] px-2 sm:px-2.5 py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] text-[10.5px] sm:text-xs font-semibold shadow-sm transition active:scale-95 shrink-0"
               title={language === 'hi' ? 'मेरी सुरक्षित कुंडलियाँ (Vault)' : 'Saved Kundlis Vault'}
             >
               <span className="text-sm">📂</span>
@@ -156,72 +159,88 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
               )}
             </button>
 
-            {/* Google Sign-In / Authenticated User Pill */}
+            {/* Google Sign-In / Authenticated User Pill & Sign Out Controls */}
             {user?.isLoggedIn ? (
-              <div className="relative shrink-0" ref={userMenuRef}>
+              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0" ref={userMenuRef}>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setShowUserMenu(!showUserMenu)}
+                    aria-expanded={showUserMenu}
+                    aria-label={user.name || 'Account menu'}
+                    className="flex items-center gap-1 min-h-[36px] px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] transition text-[10.5px] sm:text-xs font-semibold shadow-sm shrink-0"
+                    title={user.email}
+                  >
+                    <img
+                      src={user.avatar}
+                      alt={user.name}
+                      className="w-5 h-5 rounded-full border border-[#D4AF37] object-cover shrink-0"
+                    />
+                    <span className="hidden md:inline max-w-[80px] truncate font-medium">
+                      {user.name.split(' ')[0]}
+                    </span>
+                    <ChevronDown className="w-3 h-3 text-[#5C4D3C] dark:text-[#D4AF37] shrink-0" />
+                  </button>
+
+                  {/* Sleek User Profile & Logout Dropdown with High z-index & no clipping */}
+                  {showUserMenu && (
+                    <div className="absolute right-0 top-full mt-1.5 w-56 sm:w-64 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border-2 border-[#D4AF37] shadow-2xl p-2 z-[999] animate-fade-in text-xs">
+                      <div className="px-2.5 py-2 border-b border-[#E4D5B7] dark:border-[#443525] mb-1">
+                        <p className="font-bold text-[#231A12] dark:text-[#FFFDF7] truncate">{user.name}</p>
+                        <p className="text-[10.5px] text-[#574838] dark:text-[#A89886] font-mono truncate">{user.email}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowUserMenu(false);
+                          setShowVaultModal(true);
+                        }}
+                        className="w-full text-left px-2.5 py-2 rounded-lg text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] flex items-center gap-2 transition"
+                      >
+                        <span>📂</span>
+                        <span>
+                          {language === 'hi'
+                            ? `सुरक्षित कुंडलियाँ (${savedKundlis.length})`
+                            : `Saved Kundlis (${savedKundlis.length})`}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowUserMenu(false);
+                          setShowLoginModal(true);
+                        }}
+                        className="w-full text-left px-2.5 py-2 rounded-lg text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] flex items-center gap-2 transition"
+                      >
+                        <User className="w-3.5 h-3.5 text-[#B87314]" />
+                        <span>{language === 'hi' ? 'खाता विवरण (Account)' : 'Account Details'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setShowUserMenu(false);
+                          await signOut();
+                        }}
+                        className="w-full text-left px-2.5 py-2 mt-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 border border-rose-500/30 flex items-center gap-2 transition font-bold"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>{language === 'hi' ? 'लॉगआउट करें (Sign Out)' : 'Sign Out'}</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Direct Visible 1-Click Sign-Out Button for effortless mobile/desktop sign-out */}
                 <button
                   type="button"
-                  onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] border border-[#D4AF37] text-[#231A12] dark:text-[#FFFDF7] transition text-[10.5px] sm:text-xs font-semibold shadow-sm shrink-0"
-                  title={user.email}
+                  onClick={signOut}
+                  aria-label={language === 'hi' ? 'साइन आउट' : 'Sign Out'}
+                  title={language === 'hi' ? 'साइन आउट करें' : 'Sign Out'}
+                  className="min-h-[36px] px-2 py-1 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-[10.5px] sm:text-xs font-bold transition flex items-center gap-1 active:scale-95 shrink-0"
                 >
-                  <img
-                    src={user.avatar}
-                    alt={user.name}
-                    className="w-5 h-5 rounded-full border border-[#D4AF37] object-cover shrink-0"
-                  />
-                  <span className="hidden md:inline max-w-[80px] truncate font-medium">
-                    {user.name.split(' ')[0]}
-                  </span>
-                  <ChevronDown className="w-3 h-3 text-[#5C4D3C] dark:text-[#D4AF37] shrink-0" />
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">{language === 'hi' ? 'लॉग आउट' : 'Sign Out'}</span>
                 </button>
-
-                {/* Sleek User Profile & Logout Dropdown */}
-                {showUserMenu && (
-                  <div className="absolute right-0 mt-1.5 w-52 sm:w-60 rounded-xl bg-[#FFFDF7] dark:bg-[#1E1710] border border-[#D4AF37] shadow-xl p-2 z-50 animate-fade-in text-xs">
-                    <div className="px-2.5 py-2 border-b border-[#E4D5B7] dark:border-[#443525] mb-1">
-                      <p className="font-bold text-[#231A12] dark:text-[#FFFDF7] truncate">{user.name}</p>
-                      <p className="text-[10.5px] text-[#5C4D3C] dark:text-[#D8C39E] font-mono truncate">{user.email}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowUserMenu(false);
-                        setShowVaultModal(true);
-                      }}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] flex items-center gap-2 transition"
-                    >
-                      <span>📂</span>
-                      <span>
-                        {language === 'hi'
-                          ? `सुरक्षित कुंडलियाँ (${savedKundlis.length})`
-                          : `Saved Kundlis (${savedKundlis.length})`}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowUserMenu(false);
-                        setShowLoginModal(true);
-                      }}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-[#5C4D3C] dark:text-[#D8C39E] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] flex items-center gap-2 transition"
-                    >
-                      <User className="w-3.5 h-3.5 text-[#B87314]" />
-                      <span>{language === 'hi' ? 'खाता विवरण (Account)' : 'Account Details'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        setShowUserMenu(false);
-                        await signOut();
-                      }}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2 transition font-semibold"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>{language === 'hi' ? 'लॉगआउट करें (Sign Out)' : 'Sign Out'}</span>
-                    </button>
-                  </div>
-                )}
               </div>
             ) : (
               <button

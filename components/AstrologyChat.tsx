@@ -711,6 +711,7 @@ export default function AstrologyChat() {
           <button
             type="button"
             onClick={() => setShowWhatsAppReportModal(true)}
+            aria-label={language === 'hi' ? 'व्हाट्सएप पर रिपोर्ट प्राप्त करें' : 'Send Report on WhatsApp'}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#4A6B53]/10 hover:bg-[#4A6B53]/20 border border-[#4A6B53]/30 text-[#4A6B53] dark:text-emerald-400 font-bold text-xs transition shadow-sm"
             title={language === 'hi' ? 'व्हाट्सएप पर रिपोर्ट प्राप्त करें' : 'Send Report on WhatsApp'}
           >
@@ -723,16 +724,18 @@ export default function AstrologyChat() {
           <button
             type="button"
             onClick={clearChat}
+            aria-label={language === 'hi' ? 'चैट इतिहास साफ़ करें' : 'Clear Chat History'}
             title="Clear Chat History"
-            className="p-1.5 rounded-lg text-[#8A7967] hover:text-[#C2592B] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+            className="p-1.5 rounded-lg text-[#574838] dark:text-[#A89886] hover:text-[#C2592B] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
           >
             <Trash2 className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
+            aria-label={isExpanded ? 'Collapse Chat Window' : 'Expand Chat Window'}
             title={isExpanded ? 'Collapse' : 'Expand'}
-            className="p-1.5 rounded-lg text-[#8A7967] hover:text-[#231A12] dark:hover:text-[#FFFDF7] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
+            className="p-1.5 rounded-lg text-[#574838] dark:text-[#A89886] hover:text-[#231A12] dark:hover:text-[#FFFDF7] hover:bg-[#F3E8D2] dark:hover:bg-[#2A1F16] transition"
           >
             {isExpanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -843,7 +846,7 @@ export default function AstrologyChat() {
                 <div
                   suppressHydrationWarning
                   className={`text-[10.5px] sm:text-xs mt-1.5 ${
-                    isUser ? 'text-[#8A7967]' : 'text-[#8A7967]'
+                    isUser ? 'text-[#574838] dark:text-[#A89886]' : 'text-[#574838] dark:text-[#A89886]'
                   }`}
                 >
                   {isMounted && msg.timestamp
@@ -922,6 +925,15 @@ export default function AstrologyChat() {
           type="button"
           disabled={isLoading}
           onClick={toggleSpeechRecognition}
+          aria-label={
+            isListening
+              ? language === 'hi'
+                ? 'आवाज़ पहचानना रोकें'
+                : 'Stop voice input'
+              : language === 'hi'
+              ? 'आवाज़ द्वारा पूछें'
+              : 'Start voice input'
+          }
           title={isListening ? 'Stop listening' : 'Start voice input'}
           className={`shrink-0 min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center rounded-xl border transition disabled:opacity-50 ${
             isListening
@@ -935,6 +947,8 @@ export default function AstrologyChat() {
         <div className="flex-1 min-w-0">
           <input
             ref={chatInputRef}
+            id="chat-query-input"
+            aria-label={language === 'hi' ? 'अपनी शंका पूछें' : 'Ask specific astrological question'}
             type="text"
             value={inputMessage}
             autoFocus
@@ -948,12 +962,13 @@ export default function AstrologyChat() {
                 ? 'अपनी शंका पूछें (उदा. मेरी शादी कब होगी?)...'
                 : 'Ask specific question (e.g., When will I get married?)...'
             }
-            className="w-full min-w-0 min-h-[44px] px-3 sm:px-4 py-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] text-base sm:text-xs text-[#231A12] dark:text-[#FFFDF7] placeholder:text-[#8A7967] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
+            className="w-full min-w-0 min-h-[44px] px-3 sm:px-4 py-2.5 rounded-xl bg-[#FFFDF7] dark:bg-[#231A12] border border-[#E4D5B7] dark:border-[#443525] text-base sm:text-xs text-[#231A12] dark:text-[#FFFDF7] placeholder:text-[#574838] dark:placeholder:text-[#A89886] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 focus:border-[#D4AF37] transition"
           />
         </div>
 
         <button
           type="submit"
+          aria-label={language === 'hi' ? 'संदेश भेजें' : 'Send message'}
           disabled={!inputMessage.trim() || isLoading}
           className="shrink-0 min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center rounded-xl bg-[#B87314] hover:bg-[#9A5E0D] text-[#FFFDF7] font-bold transition disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-[#B87314]/25"
         >
@@ -1090,7 +1105,7 @@ export default function AstrologyChat() {
               </button>
             </div>
 
-            <p className="text-[10.5px] text-[#8A7967] dark:text-[#A89886] leading-tight">
+            <p className="text-[10.5px] text-[#574838] dark:text-[#A89886] leading-tight">
               {language === 'hi'
                 ? 'लॉगिन के तुरंत बाद आपका उत्तर प्रदर्शित हो जाएगा तथा कुंडली सुरक्षित सहेजी जाएगी।'
                 : 'Your reading will display immediately upon login and your chart will be safely preserved.'}

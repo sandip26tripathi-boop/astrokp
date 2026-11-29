@@ -42,7 +42,7 @@ export default function RulingPlanetsBar() {
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#4A6B53]/25 text-[#7CAE89] border border-[#4A6B53]/40 text-[9px] font-bold uppercase tracking-wider">
             <span>{language === 'hi' ? 'शासक ग्रह' : 'Ruling Planets'}</span>
           </div>
-          <span className="text-[#8A7967] text-[10px] font-mono">{language === 'hi' ? 'खगोलीय गणना सक्रिय...' : 'Live Astro Clock Active'}</span>
+          <span className="text-[#D8C39E] text-[10px] font-mono">{language === 'hi' ? 'खगोलीय गणना सक्रिय...' : 'Live Astro Clock Active'}</span>
         </div>
       </div>
     );
@@ -65,25 +65,25 @@ export default function RulingPlanetsBar() {
           <div className="hidden sm:flex items-center gap-1 text-[#D8C39E] text-[11px] font-mono">
             <MapPin className="w-3 h-3 text-[#D4AF37]" />
             <span className="truncate max-w-[120px] lg:max-w-none">{placeDisplay}</span>
-            <span className="text-[#8A7967]">({currentTime})</span>
+            <span className="text-[#D8C39E]">({currentTime})</span>
           </div>
         </div>
 
         {/* Center: Live RP Keys (Horizontally scrollable on mobile) */}
         <div className="flex items-center gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar py-0.5 text-xs sm:text-xs font-medium">
           <div className="flex items-center gap-1 bg-[#1A140E] px-2 py-0.5 rounded-md border border-[#443525] shrink-0">
-            <span className="text-[#8A7967]">{language === 'hi' ? 'वार:' : 'Day:'}</span>
+            <span className="text-[#D8C39E]">{language === 'hi' ? 'वार:' : 'Day:'}</span>
             <strong className="text-[#D4AF37]">{liveRP.dayLord}</strong>
           </div>
 
           <div className="flex items-center gap-1 bg-[#1A140E] px-2 py-0.5 rounded-md border border-[#443525] shrink-0">
-            <span className="text-[#8A7967]">{language === 'hi' ? 'चन्द्र:' : 'Moon:'}</span>
+            <span className="text-[#D8C39E]">{language === 'hi' ? 'चन्द्र:' : 'Moon:'}</span>
             <span className="text-[#FAF4E6]">{liveRP.moonSignLord}</span>
             <span className="text-[#D4AF37] font-semibold">({liveRP.moonStarLord})</span>
           </div>
 
           <div className="flex items-center gap-1 bg-[#1A140E] px-2 py-0.5 rounded-md border border-[#443525] shrink-0">
-            <span className="text-[#8A7967]">{language === 'hi' ? 'लग्न:' : 'Lagna:'}</span>
+            <span className="text-[#D8C39E]">{language === 'hi' ? 'लग्न:' : 'Lagna:'}</span>
             <span className="text-[#FAF4E6]">{liveRP.lagnaSignLord}</span>
             <span className="text-[#D4AF37] font-semibold">({liveRP.lagnaStarLord})</span>
             <span className="text-[#7CAE89] font-bold">[{liveRP.lagnaSubLord}]</span>
@@ -102,22 +102,24 @@ export default function RulingPlanetsBar() {
           <button
             type="button"
             onClick={refreshLiveRP}
+            aria-label="Recalculate Live Ruling Planets"
             title="Recalculate Live RP"
-            className="p-1 rounded-md text-[#8A7967] hover:text-[#D4AF37] transition"
+            className="min-h-[36px] min-w-[36px] flex items-center justify-center p-1 rounded-md text-[#D8C39E] hover:text-[#D4AF37] transition"
           >
-            <RefreshCw className="w-3 h-3" />
+            <RefreshCw className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="flex items-center gap-0.5 text-xs text-[#D4AF37] hover:underline font-semibold"
+            aria-label={isExpanded ? 'Hide RP Rules' : 'RP Prashna Guide'}
+            className="min-h-[36px] px-2 py-1 flex items-center gap-1 text-xs text-[#D4AF37] hover:underline font-semibold"
           >
             <span className="hidden sm:inline">{isExpanded ? 'Hide Rules' : 'RP Prashna Guide'}</span>
-            <span className="sm:hidden">{isExpanded ? '▲' : '▼'}</span>
+            <span className="sm:hidden text-sm font-bold">{isExpanded ? '▲' : '▼'}</span>
             {isExpanded ? (
-              <ChevronUp className="w-3 h-3 hidden sm:inline" />
+              <ChevronUp className="w-3.5 h-3.5 hidden sm:inline" />
             ) : (
-              <ChevronDown className="w-3 h-3 hidden sm:inline" />
+              <ChevronDown className="w-3.5 h-3.5 hidden sm:inline" />
             )}
           </button>
         </div>

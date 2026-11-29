@@ -44,7 +44,7 @@ export default function Error({
           <p className="text-xs sm:text-sm text-[#5C4D3C] dark:text-[#D8C39E] mt-1.5 leading-relaxed">
             एक क्षणिक विसंगति उत्पन्न हुई थी। वैदिक विज़डम के स्व-उपचार इंजन ने इसे सुरक्षित रूप से नियंत्रित कर लिया है।
           </p>
-          <p className="text-[11px] text-[#8A7967] dark:text-[#A89886] mt-1">
+          <p className="text-[11px] text-[#574838] dark:text-[#A89886] mt-1">
             A temporary glitch was safely caught by the VedicWisdom Self-Healing Guardian.
           </p>
         </div>
@@ -69,7 +69,7 @@ export default function Error({
           </button>
         </div>
 
-        <p className="text-[10px] text-[#8A7967] dark:text-[#A89886] pt-1">
+        <p className="text-[10px] text-[#574838] dark:text-[#A89886] pt-1">
           VedicWisdom High-Precision Resilient Architecture • vedicwisdom.world
         </p>
       </div>
