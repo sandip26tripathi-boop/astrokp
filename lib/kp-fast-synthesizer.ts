@@ -232,8 +232,8 @@ export function synthesizeFastKPAnswer(
     Number((kpMatrix as any)?.longitude ?? (kpMatrix as any)?.meta?.longitude ?? 77.209),
     new Date()
   );
-  const defaultTimingHi = liveRP.eventTimingWindowHi || 'आगामी २ से ४ महीनों के भीतर';
-  const defaultTimingEn = liveRP.eventTimingWindow || 'within the next 2 to 4 months';
+  const defaultTimingHi = liveRP.eventTimingWindowHi || `वर्तमान ${mahaHi}–${antarHi} दशा अवधि के दौरान`;
+  const defaultTimingEn = liveRP.eventTimingWindow || `during the active ${mahaRaw}–${antarRaw} Dasha period`;
 
   // Check Bhavat Bhavam (Derived Houses) for family members & relatives
   const bhavatBhavam = resolveBhavatBhavam(userQuery, conversationHistory);
@@ -368,7 +368,7 @@ The active Vimshottari period (${mahaRaw} - ${antarRaw}) supports fruitful devel
 • **फल दाता (Star Lord):** नक्षत्र स्वामी द्वारा द्वितीय (धन), षष्ठम (सेवा) और एकादश (लाभ) भावों का समन्वय बन रहा है।
 • **अंतिम स्वीकृति (Sub-Lord):** उप-स्वामी कार्य सिद्धि और प्रगति को अंतिम स्वीकृति प्रदान करता है।
 
-वर्तमान में आप पर **${mahaHi} की महादशा में ${antarHi} की अंतर्दशा** चल रही है, जिसने पिछले कुछ समय से निर्णयों में थोड़ी अनिश्चितता अवश्य दी है। परंतु अब गोचर में देवगुरु बृहस्पति और शनि का प्रभाव आपके कर्म और उपचय भावों को अनुकूलता प्रदान कर रहा है। आने वाले **२ से ४ महीनों के भीतर** आपके कार्यक्षेत्र में एक सकारात्मक बदलाव, नई ज़िम्मेदारी अथवा उन्नति का ठोस अवसर सामने आएगा।`;
+वर्तमान में आप पर **${mahaHi} की महादशा में ${antarHi} की अंतर्दशा** चल रही है। इस दशा और गोचरीय बृहस्पति-शनि की स्थिति के अनुसार, आपके कार्यक्षेत्र में प्रगति और नए अवसर **${defaultTimingHi}** सक्रिय होते दिखाई दे रहे हैं।`;
 
       return attachFinalVerdict(
         content,
@@ -398,13 +398,13 @@ The active Vimshottari period (${mahaRaw} - ${antarRaw}) supports fruitful devel
 • **फल दाता (Result Giver):** नक्षत्र स्तर पर लाभ (११) और धन (२) भावों की सक्रियता अनुकूल है।
 • **अंतिम स्वीकृति (Sub-Lord):** उप-स्वामी धीरे-धीरे आर्थिक रुकावटों को दूर करने की अनुमति देता है।
 
-वर्तमान **${mahaHi} में ${antarHi}** के प्रभाव से अचानक कुछ अनपेक्षित खर्च सामने आए, जिससे वित्तीय दबाव महसूस हुआ। ग्रहों के आगामी संचरण के अनुसार, आने वाले **३ से ५ महीनों में** आपके लिए आय का नया माध्यम या फंसा हुआ धन वापस आने का मार्ग प्रशस्त होगा। इस अवधि के बाद धीरे-धीरे आर्थिक स्थिरता लौट आएगी।`;
+वर्तमान **${mahaHi} में ${antarHi}** की अंतर्दशा के प्रभाव से आर्थिक प्रवाह और खर्चों का संतुलन प्रभावित हो रहा है। के.पी. दशा व गोचर के अनुसार, आय और रुके हुए धन से जुड़े अवसर **${defaultTimingHi}** बनेंगे, जिसके बाद धीरे-धीरे आर्थिक स्थिरता आएगी।`;
 
       return attachFinalVerdict(
         content,
         false,
         'आर्थिक राहत एवं धन प्रवाह में अनुकूलता',
-        'आगामी ३ से ५ महीनों',
+        defaultTimingHi,
         'शुक्रवार को श्री सूक्त का पाठ करें अथवा किसी जरूरतमंद को भोजन कराएं'
       );
     }
@@ -428,13 +428,13 @@ The active Vimshottari period (${mahaRaw} - ${antarRaw}) supports fruitful devel
 • **फल दाता (Result Giver):** नक्षत्र स्वामी कुटुंब (२) और लाभ (११) भावों से जुड़कर वैवाहिक सुख की पुष्टि करता है।
 • **अंतिम स्वीकृति (Sub-Lord):** उप-स्वामी का प्रभाव बात पक्की होने का मार्ग प्रशस्त करता है।
 
-वर्तमान दशा के कारण कुछ गलतफहमियां या बात बनते-बनते रुकने का अनुभव हुआ होगा। गोचरीय गुरु का प्रभाव अब धीरे-धीरे अनुकूल हो रहा है। आगामी **४ से ७ महीनों के भीतर** एक सुयोग्य रिश्ते की बातचीत अंतिम रूप ले सकती है।${isDisputeOrDivorce ? ' वैवाहिक अनबन के मामले में अगले ३ महीने आवेश में कोई कठोर कदम न उठाएं, सुलह का मार्ग खुलेगा।' : ''}`;
+वर्तमान **${mahaHi}–${antarHi}** दशा और सप्तम भाव के उप-स्वामी **${c7CslHi}** के अनुसार, विवाह अथवा रिश्ते से जुड़ा ठोस निर्णय **${defaultTimingHi}** आकार ले सकता है।${isDisputeOrDivorce ? ' वैवाहिक अनबन के मामले में इस दशा अवधि के दौरान आवेश में कोई कठोर कदम न उठाएं और संवाद बनाए रखें।' : ''}`;
 
       return attachFinalVerdict(
         content,
         false,
         'विवाह योग में अनुकूलता एवं रिश्ते की परिपक्वता',
-        'आगामी ४ से ७ महीनों',
+        defaultTimingHi,
         'गुरुवार को भगवान विष्णु की आराधना करें तथा चने की दाल गाय को खिलाएं'
       );
     }
@@ -525,7 +525,7 @@ KP 3-Tier Signification:
 • **Result Giver (Star Lord):** The Star Lord aligns with houses 2 (wealth), 6 (service/competitive edge), and 11 (fulfillment of ambitions).
 • **Final Approval (Sub-Lord):** The Sub-Lord ratifies stability and progressive recognition.
 
-You are currently operating under the **${mahaRaw} Mahadasha and ${antarRaw} Antardasha**, which is preparing you for an upward shift. With transiting Jupiter and Saturn activating your career axis, you should expect positive developments, a fresh opening, or strategic promotion within the next **2 to 4 months**.`;
+You are currently operating under the **${mahaRaw} Mahadasha and ${antarRaw} Antardasha**. Based on your 10th/6th Cuspal Sub-Lords and active transit alignment, career developments or a role transition are indicated **${defaultTimingEn}**.`;
 
     return attachFinalVerdict(
       content,
@@ -544,13 +544,13 @@ KP 3-Tier Health Diagnosis:
 • **Result Giver (Star Lord):** Nakshatra connections to recovery houses (1 and 11) confirm strong recuperative power.
 • **Final Approval (Sub-Lord):** The Sub-Lord affirms that no chronic ailment is indicated.
 
-Under the current **${mahaRaw}-${antarRaw}** sub-period, temporary pitta or vata imbalances can manifest as fatigue. However, your recovery houses remain strong. You should anticipate a clear rejuvenation in vitality within the next **3 to 5 weeks**.`;
+Under the current **${mahaRaw}–${antarRaw}** period, temporary imbalances can manifest as fatigue, while your recovery houses (1, 5, 11) remain supportive. Gradual improvement in vitality is indicated **${defaultTimingEn}**.`;
 
     return attachFinalVerdict(
       content,
       true,
       'steady rejuvenation and energetic recovery',
-      'the next 3 to 5 weeks',
+      defaultTimingEn,
       'practice morning pranayama and chant the Mahamrityunjaya Mantra 11 times'
     );
   }
@@ -562,7 +562,7 @@ KP 3-Tier Overview:
 • **Result Giver (Star Lord):** Dasha periods activate key life sectors progressively.
 • **Final Approval (Sub-Lord):** Cuspal Sub-Lords govern the timing of fruition.
 
-Planetary transits of Saturn and Jupiter are reorganizing your focus toward long-term stability. Noticeable relief and progressive openings will materialize across the coming months.`;
+Planetary transits of Saturn and Jupiter alongside your **${mahaRaw}–${antarRaw}** Dasha are guiding your focus toward long-term stability, with developments aligning **${defaultTimingEn}**.`;
 
   return attachFinalVerdict(
     content,
