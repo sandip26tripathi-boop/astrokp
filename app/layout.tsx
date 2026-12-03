@@ -5,17 +5,26 @@ import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.vedicwisdom.world'),
+  applicationName: 'VedicWisdom',
   title: {
-    default: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
-    template: '%s | VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
+    default: 'VedicWisdom — Authentic Vedic & KP Astrology Insights',
+    template: '%s | VedicWisdom — Authentic Vedic & KP Astrology Insights',
   },
   description:
-    'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.',
+    'Generate Vedic D1 Rashi & KP Placidus Kundlis with Vimshottari Dasha, Bhavat Bhavam derived house analysis, and AI-powered astrological guidance by Sandeep K. Tripathi.',
   authors: [{ name: 'Sandeep K. Tripathi — Astro-Vastu Researcher & Application Developer' }],
   creator: 'VedicWisdom',
   publisher: 'VedicWisdom',
   alternates: {
     canonical: 'https://www.vedicwisdom.world/',
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
   robots: {
     index: true,
@@ -29,9 +38,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
+    title: 'VedicWisdom — Authentic Vedic & KP Astrology Insights',
     description:
-      'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.',
+      'Generate Vedic D1 Rashi & KP Placidus Kundlis with Vimshottari Dasha, Bhavat Bhavam derived house analysis, and AI-powered astrological guidance by Sandeep K. Tripathi.',
     url: 'https://www.vedicwisdom.world/',
     siteName: 'VedicWisdom',
     images: [
@@ -39,7 +48,7 @@ export const metadata: Metadata = {
         url: '/images/sandeep-tripathi.webp',
         width: 800,
         height: 800,
-        alt: 'VedicWisdom - Ancient Jyotish Wisdom, Modern AI Precision',
+        alt: 'VedicWisdom — Authentic Vedic & KP Astrology Insights',
       },
     ],
     locale: 'en_US',
@@ -48,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
+    title: 'VedicWisdom — Authentic Vedic & KP Astrology Insights',
     description:
-      'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.',
+      'Generate Vedic D1 Rashi & KP Placidus Kundlis with Vimshottari Dasha, Bhavat Bhavam derived house analysis, and AI-powered astrological guidance by Sandeep K. Tripathi.',
     images: ['/images/sandeep-tripathi.webp'],
   },
   category: 'Astrology & Horoscope',
@@ -74,13 +83,20 @@ export default function RootLayout({
   const jsonLd = [
     {
       '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'VedicWisdom',
+      alternateName: ['Vedic Wisdom', 'vedicwisdom.world'],
+      url: 'https://www.vedicwisdom.world/',
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
+      name: 'VedicWisdom — Authentic Vedic & KP Astrology Insights',
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'All',
       url: 'https://www.vedicwisdom.world/',
       description:
-        'Generate authentic Vedic D1 and Bhava Chalit Kundlis with exact planetary positions, Placidus Cusps, Vimshottari Dasha, and real-time AI astrological guidance by Sandeep K. Tripathi.',
+        'Generate Vedic D1 Rashi & KP Placidus Kundlis with Vimshottari Dasha, Bhavat Bhavam derived house analysis, and AI-powered astrological guidance by Sandeep K. Tripathi.',
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -90,7 +106,7 @@ export default function RootLayout({
     {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
-      name: 'VedicWisdom — Ancient Jyotish Wisdom, Modern AI Precision',
+      name: 'VedicWisdom — Authentic Vedic & KP Astrology Insights',
       image: 'https://www.vedicwisdom.world/images/sandeep-tripathi.webp',
       url: 'https://www.vedicwisdom.world/',
       priceRange: 'Free / ₹0',
