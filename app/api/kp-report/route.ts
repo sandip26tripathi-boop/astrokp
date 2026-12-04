@@ -137,7 +137,7 @@ ${activeDashaText}`;
       try {
         const timeoutPromise = new Promise<null>((resolve) => setTimeout(() => resolve(null), 15000));
         const aiCall = ai.models.generateContent({
-          model: 'gemini-2.5-flash',
+          model: 'gemini-3.5-flash-lite',
           contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
           config: {
             systemInstruction,

@@ -5,7 +5,7 @@ VedicWisdom KP SEO Content Agent
 Fetches trending public astrology questions (without login) from Reddit
 (r/vedicastrology, r/KPastrology) across Career, Marriage, Wealth, Health,
 and Children, applies classical KP Astrology rules from kp_rules.md using
-Google Gemini API (gemini-2.5-flash), and saves bilingual (Hindi + English)
+Google Gemini API (gemini-3.5-flash-lite), and saves bilingual (Hindi + English)
 SEO articles with Title, Meta Description, and FAQPage JSON-LD Schema into
 data/kp_insights.json.
 """
@@ -28,7 +28,7 @@ KP_RULES_PATH = BASE_DIR / "kp_rules.md"
 FALLBACK_KP_RULES_PATH = BASE_DIR / "lib" / "kp_rules.md"
 OUTPUT_PATH = BASE_DIR / "data" / "kp_insights.json"
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 USER_AGENT = "VedicWisdom-KP-SEO-Agent/1.0 (https://www.vedicwisdom.world)"
 
 MANDATORY_HI_CTA = (
@@ -196,7 +196,7 @@ def bucket_posts_by_category(
 
 
 def call_gemini_json(api_key: str, system_instruction: str, user_prompt: str) -> Any:
-    """Call Gemini 2.5 Flash returning structured JSON (SDK first, REST fallback)."""
+    """Call Gemini 3.5 Flash Lite returning structured JSON (SDK first, REST fallback)."""
     try:
         from google import genai  # type: ignore
         from google.genai import types  # type: ignore
@@ -276,7 +276,7 @@ def build_generation_prompt(
     buckets: dict[str, list[dict[str, Any]]],
     existing_titles: list[str],
 ) -> tuple[str, str]:
-    """Construct system instruction and user prompt for Gemini 2.5 Flash."""
+    """Construct system instruction and user prompt for Gemini 3.5 Flash Lite."""
     system_instruction = f"""You are a senior Krishnamurti Paddhati (KP) Astrology Researcher and Bilingual SEO Editor for VedicWisdom (www.vedicwisdom.world).
 
 Strictly ground every astrological explanation in the following KP ruleset (kp_rules.md):
