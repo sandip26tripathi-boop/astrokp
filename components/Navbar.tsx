@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useTheme } from 'next-themes';
 import { useAstrologyStore } from '@/store/useAstrologyStore';
@@ -14,6 +15,7 @@ import {
   Download,
   Crown,
   Compass,
+  BookOpen,
   User,
   LogIn,
   LogOut,
@@ -88,7 +90,7 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
       <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#FFFDF9]/95 dark:bg-[#16120E]/95 border-b border-[#D9C6A5] dark:border-[#443525] transition-colors shadow-sandalwood overflow-visible box-border">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 min-h-[58px] sm:min-h-[66px] py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 overflow-visible box-border">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink min-w-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink min-w-0 hover:opacity-90 transition">
             <TriangleLogo size="sm" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
@@ -108,10 +110,19 @@ export default function Navbar({ onOpenReport }: NavbarProps) {
                 </p>
               </div>
             </div>
-          </div>
+          </Link>
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* KP Insights Hub Link */}
+            <Link
+              href="/kp-insights"
+              className="min-h-[46px] hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#EBF5EE] hover:bg-[#D6EAD9] text-[#1F4D30] dark:bg-[#1E3828] dark:hover:bg-[#284B35] dark:text-[#A8E6BE] border-[1.5px] border-[#6B9977] dark:border-[#4E9F70] transition shrink-0"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>{language === 'hi' ? 'KP लेख' : 'KP Insights'}</span>
+            </Link>
+
             {/* Language Switcher */}
             <div className="min-h-[46px] flex items-center rounded-xl bg-[#FFFDF9] dark:bg-[#28211A] border-[1.5px] border-[#7A5428] dark:border-[#B89242] p-1 gap-1 shrink-0">
               <button
