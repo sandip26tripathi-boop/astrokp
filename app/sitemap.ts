@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getAllKPInsights } from '@/lib/kp-insights';
 
+export const dynamic = 'force-dynamic';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.vedicwisdom.world/';
   const { articles } = getAllKPInsights();
