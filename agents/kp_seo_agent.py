@@ -5,7 +5,7 @@ VedicWisdom KP SEO Content Agent
 Fetches trending public astrology questions (without login) from Reddit
 (r/vedicastrology, r/KPastrology) across Career, Marriage, Wealth, Health,
 and Children, applies classical KP Astrology rules from kp_rules.md using
-Google Gemini API (gemini-2.5-flash), and saves bilingual (Hindi + English)
+Google Gemini API (gemini-3.5-flash-lite), and saves bilingual (Hindi + English)
 SEO articles with Title, Meta Description, and FAQPage JSON-LD Schema into
 data/kp_insights.json.
 """
@@ -28,7 +28,7 @@ KP_RULES_PATH = BASE_DIR / "kp_rules.md"
 FALLBACK_KP_RULES_PATH = BASE_DIR / "lib" / "kp_rules.md"
 OUTPUT_PATH = BASE_DIR / "data" / "kp_insights.json"
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 USER_AGENT = "VedicWisdom-KP-SEO-Agent/1.0 (https://www.vedicwisdom.world)"
 
 MANDATORY_HI_CTA = (
