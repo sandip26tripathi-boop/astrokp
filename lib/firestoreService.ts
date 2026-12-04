@@ -16,6 +16,7 @@ import {
   orderBy,
   limit,
   serverTimestamp,
+  increment,
 } from 'firebase/firestore';
 import { getFirebaseDb } from './firebase';
 import { ChartInput, KPMatrix, GeminiConsultMessage } from '@/types/astrology';
@@ -318,5 +319,100 @@ export async function loadUserDataFromFirestore(uid: string): Promise<{
   } catch (error) {
     console.warn('Firestore loadUserData notice:', error);
     return { profile: null, latestKundli: null, chats: [] };
+  }
+}
+
+/**
+ * Reads user's remaining AI credits from users/{uid}
+ */
+export async function getUserAICredits(uid: string): Promise<number> {
+  const db = getFirebaseDb();
+  if (!db || !uid) return 0;
+  try {
+    const snap = await getDoc(doc(db, 'users', uid));
+    if (!snap.exists()) return 0;
+    return Number(snap.data()?.aiCredits || 0);
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Adds AI credits (+3 etc.) to users/{uid} and logs payment record
+ */
+export async function addUserAICredits(
+  uid: string,
+  creditsToAdd: number,
+  paymentRecord: Record<string, any>
+): Promise<number> {
+  const db = getFirebaseDb();
+  if (!db || !uid) return creditsToAdd;
+  try {
+    const userRef = doc(db, 'users', uid);
+    await setDoc(
+      userRef,
+      {
+        uid,
+        aiCredits: increment(creditsToAdd),
+        lastPaymentAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+    await addDoc(collection(db, 'users', uid, 'payments'), {
+      ...paymentRecord,
+      creditsAdded: creditsToAdd,
+      createdAt: serverTimestamp(),
+    });
+    const updated = await getDoc(userRef);
+    return Number(updated.data()?.aiCredits || creditsToAdd);
+  } catch (err) {
+    console.warn('Firestore addUserAICredits notice:', err);
+    return creditsToAdd;
+  }
+}
+
+/**
+ * Consumes 1 AI credit when asking a paid follow-up question
+ */
+export async function consumeUserAICredit(uid: string): Promise<{ ok: boolean; remaining: number }> {
+  const db = getFirebaseDb();
+  if (!db || !uid) return { ok: false, remaining: 0 };
+  try {
+    const userRef = doc(db, 'users', uid);
+    const snap = await getDoc(userRef);
+    const current = Number(snap.data()?.aiCredits || 0);
+    if (current <= 0) return { ok: false, remaining: 0 };
+    await setDoc(
+      userRef,
+      { aiCredits: increment(-1), lastQuestionAt: serverTimestamp() },
+      { merge: true }
+    );
+    return { ok: true, remaining: current - 1 };
+  } catch {
+    return { ok: false, remaining: 0 };
+  }
+}
+
+/**
+ * Records a completed KP PDF Report purchase in users/{uid}/payments
+ */
+export async function recordKPReportPurchase(
+  uid: string,
+  paymentRecord: Record<string, any>
+): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db || !uid) return;
+  try {
+    await setDoc(
+      doc(db, 'users', uid),
+      { uid, hasPurchasedPdfReport: true, lastPaymentAt: serverTimestamp() },
+      { merge: true }
+    );
+    await addDoc(collection(db, 'users', uid, 'payments'), {
+      ...paymentRecord,
+      createdAt: serverTimestamp(),
+    });
+  } catch (err) {
+    console.warn('Firestore recordKPReportPurchase notice:', err);
   }
 }
