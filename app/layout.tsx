@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.vedicwisdom.world/',
   },
+      verification: {
+    google: 'EiGKzc3lDECwpLwLBk1cTEijhMrhjC3Vk8e3PbRTAHg',
+  },
+  
   icons: {
     icon: [
       { url: '/favicon.ico' },
